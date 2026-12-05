@@ -556,6 +556,40 @@ header.hero,.top,main,footer{max-width:none!important}
 :root,:root[data-theme=dark]{--bg:#FFE27A}
 body{background-color:#FFE27A;background-image:radial-gradient(rgba(22,22,29,.18) 1.2px,transparent 1.5px)}
 .bgd{opacity:.35}
+/* MEDORA bergerak */
+header.hero h1 span{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+ header.hero h1 span{animation:wave3 2.4s ease-in-out infinite,shimmer 4s linear infinite;animation-delay:calc(var(--i)*.12s),calc(var(--i)*.25s)}
+ header.hero h1{animation:none!important}
+}
+@keyframes wave3{0%,60%,100%{transform:translateY(0) rotate(0) scale(1)}20%{transform:translateY(-10px) rotate(-6deg) scale(1.12)}40%{transform:translateY(2px) rotate(3deg) scale(.97)}}
+@keyframes shimmer{0%,70%,100%{color:var(--yel)}80%{color:#fff}90%{color:#7CF29A}}
+.fmgo{cursor:pointer;border-radius:8px;padding:8px 6px!important}.fmgo:hover,.fmgo:focus{background:#FFF3B8;outline:none}
+.fmgo .go{float:right;font-size:11.5px;font-weight:800;color:#fff;background:var(--blu);border:1.5px solid var(--k);border-radius:99px;padding:1px 8px;margin-left:6px}
+
+.founder{margin:16px auto 0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;background:#fff;border:1.5px solid var(--k);border-radius:16px;box-shadow:var(--s4);padding:12px 16px;max-width:420px}
+.founder b{font-family:var(--cf);font-weight:400;font-size:22px;letter-spacing:1px;color:var(--acc)}.founder span{font-size:12.5px;font-weight:700}.founder small{font-size:11px;color:var(--mut)}
+.fbadge{font-family:var(--cf);font-size:13px!important;letter-spacing:2px;background:var(--yel);border:1.5px solid var(--k);border-radius:99px;padding:1px 12px;box-shadow:var(--s2)}
+.cc .ccg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.cc label{display:grid;gap:3px;font-size:12.5px;font-weight:800}.cc label i{font-weight:500;color:var(--mut)}.cc input,.cc select{width:100%}
+.cc .ag{display:flex;gap:5px;align-items:center}
+.ccl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 6px;font-size:13px}
+.ccl a{border:1.5px solid var(--k);border-radius:99px;padding:4px 10px;background:var(--pri2);box-shadow:var(--s2);text-decoration:none;font-size:12.5px}
+
+/* info, cara bancuh, ubat saya */
+.dinfo{margin-top:10px;border:1.5px solid var(--k);border-radius:12px;background:#fff;padding:0 10px}
+.dinfo summary{font-weight:900;padding:9px 0;cursor:pointer}
+.dinfo ol{margin:0 0 8px 18px;padding:0;display:grid;gap:5px;font-size:14px}
+.itab{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:8px}.itab td{border-top:1px dashed #ccc;padding:6px 4px;vertical-align:top}.itab td:first-child{font-weight:800;white-space:nowrap;width:1%;padding-right:10px}
+.itab tr.hl td{background:#FFE1E3}
+.dlink{margin-top:8px;background:var(--pri2)!important}
+details.scn>summary{list-style:none;cursor:pointer}details.scn>summary::-webkit-details-marker{display:none}
+details.scn>summary h2{display:inline-block;margin:0!important}
+details.scn>summary::after{content:" ▾";font-weight:900;font-size:18px}details.scn[open]>summary::after{content:" ▴"}
+.udf .wide{display:grid;gap:3px;font-size:12.5px;font-weight:800;margin-top:6px}.udf .wide input{width:100%}
+.udf label{display:grid;gap:3px;font-size:12.5px;font-weight:800}.udf label i{font-weight:500;color:var(--mut)}.udf input,.udf select{width:100%}
+.udi{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px dashed #ccc;padding:6px 0}.udi .seg{margin-left:auto}
+.ucode{width:100%;min-height:110px;margin-top:8px;font-family:ui-monospace,monospace;font-size:11px;border:1.5px solid var(--k);border-radius:8px}
 </style>
 </head>
 <body>
@@ -566,7 +600,7 @@ body{background-color:#FFE27A;background-image:radial-gradient(rgba(22,22,29,.18
  <div class="sbar"><i></i></div><button class="sgo" id="sgo" type="button">▶ JOM MULA!</button><div class="stap">Tekan di mana-mana untuk masuk</div></div>
 <header class="hero">
   <div class="brand"><img class="hlogo" id="hlogo" alt="MEDORA logo"><div class="bt"><b>Dosing &amp; Reference</b><small>NAG KKM · Paediatric Protocol · Senarai lokum</small></div><span class="yr">2026</span></div>
-  <div class="h1row"><h1>MEDORA</h1><div class="tdrugs" aria-hidden="true"><span class="tdr" style="--d:0.0s"><svg viewBox="0 0 40 18"><rect x="2" y="2" width="36" height="14" rx="7" fill="#fff" stroke="#16161d" stroke-width="2.5"/><path d="M20 2h11a7 7 0 0 1 0 14H20Z" fill="#E63946" stroke="#16161d" stroke-width="2.5"/></svg></span><span class="tdr" style="--d:-0.45s"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="10.5" fill="#fff" stroke="#16161d" stroke-width="2.5"/><path d="M5 13h16" stroke="#16161d" stroke-width="2.5"/></svg></span><span class="tdr" style="--d:-0.9s"><svg viewBox="0 0 48 20"><rect x="8" y="5" width="26" height="10" rx="2" fill="#E0F2FE" stroke="#16161d" stroke-width="2.3"/><rect x="9" y="6" width="14" height="8" fill="#60A5FA"/><path d="M34 10h8M44 6v8M4 7v6M4 10h4M42 10h5" stroke="#16161d" stroke-width="2.3" stroke-linecap="round"/></svg></span><span class="tdr" style="--d:-1.35s"><svg viewBox="0 0 40 18"><rect x="2" y="2" width="36" height="14" rx="7" fill="#FFD23F" stroke="#16161d" stroke-width="2.5"/><path d="M20 2h11a7 7 0 0 1 0 14H20Z" fill="#22C55E" stroke="#16161d" stroke-width="2.5"/></svg></span><span class="tdr" style="--d:-1.8s"><svg viewBox="0 0 22 32"><rect x="7" y="2" width="8" height="5" fill="#16161d"/><path d="M5 9h12v19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z" fill="#F97316" stroke="#16161d" stroke-width="2.3"/><rect x="7" y="15" width="8" height="7" fill="#fff" stroke="#16161d" stroke-width="1.5"/></svg></span><span class="tdr" style="--d:-2.25s"><svg viewBox="0 0 16 34"><path d="M6 2h4v6l2 3v19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V11l2-3Z" fill="#fff" stroke="#16161d" stroke-width="2.2"/><rect x="4.5" y="18" width="7" height="6" fill="#22C55E"/></svg></span><span class="tdr" style="--d:-2.7s"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="10.5" fill="#FFD23F" stroke="#16161d" stroke-width="2.5"/><path d="M13 5v16" stroke="#16161d" stroke-width="2"/></svg></span></div></div>
+  <div class="h1row"><h1 aria-label="MEDORA"><span style="--i:0">M</span><span style="--i:1">E</span><span style="--i:2">D</span><span style="--i:3">O</span><span style="--i:4">R</span><span style="--i:5">A</span></h1><div class="tdrugs" aria-hidden="true"><span class="tdr" style="--d:0.0s"><svg viewBox="0 0 40 18"><rect x="2" y="2" width="36" height="14" rx="7" fill="#fff" stroke="#16161d" stroke-width="2.5"/><path d="M20 2h11a7 7 0 0 1 0 14H20Z" fill="#E63946" stroke="#16161d" stroke-width="2.5"/></svg></span><span class="tdr" style="--d:-0.45s"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="10.5" fill="#fff" stroke="#16161d" stroke-width="2.5"/><path d="M5 13h16" stroke="#16161d" stroke-width="2.5"/></svg></span><span class="tdr" style="--d:-0.9s"><svg viewBox="0 0 48 20"><rect x="8" y="5" width="26" height="10" rx="2" fill="#E0F2FE" stroke="#16161d" stroke-width="2.3"/><rect x="9" y="6" width="14" height="8" fill="#60A5FA"/><path d="M34 10h8M44 6v8M4 7v6M4 10h4M42 10h5" stroke="#16161d" stroke-width="2.3" stroke-linecap="round"/></svg></span><span class="tdr" style="--d:-1.35s"><svg viewBox="0 0 40 18"><rect x="2" y="2" width="36" height="14" rx="7" fill="#FFD23F" stroke="#16161d" stroke-width="2.5"/><path d="M20 2h11a7 7 0 0 1 0 14H20Z" fill="#22C55E" stroke="#16161d" stroke-width="2.5"/></svg></span><span class="tdr" style="--d:-1.8s"><svg viewBox="0 0 22 32"><rect x="7" y="2" width="8" height="5" fill="#16161d"/><path d="M5 9h12v19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z" fill="#F97316" stroke="#16161d" stroke-width="2.3"/><rect x="7" y="15" width="8" height="7" fill="#fff" stroke="#16161d" stroke-width="1.5"/></svg></span><span class="tdr" style="--d:-2.25s"><svg viewBox="0 0 16 34"><path d="M6 2h4v6l2 3v19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V11l2-3Z" fill="#fff" stroke="#16161d" stroke-width="2.2"/><rect x="4.5" y="18" width="7" height="6" fill="#22C55E"/></svg></span><span class="tdr" style="--d:-2.7s"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="10.5" fill="#FFD23F" stroke="#16161d" stroke-width="2.5"/><path d="M13 5v16" stroke="#16161d" stroke-width="2"/></svg></span></div></div>
   <p class="full">Medication Evidence-based Dosing Optimisation &amp; Reference Assistant</p>
   <div class="mascot" id="mascot" title="Hai! Saya Nurse Dora"><svg class="nurse" viewBox="0 0 130 160" aria-hidden="true">
  <g class="bob">
@@ -663,6 +697,7 @@ body{background-color:#FFE27A;background-image:radial-gradient(rgba(22,22,29,.18
 <footer>
   <div class="warnbox">Alat bantu sahaja. Data diekstrak daripada laman NAG KKM dan mungkin ada ralat penyalinan — sentiasa sahkan dos dengan guideline rasmi (pautan "Buka di NAG" pada setiap kad), fungsi buah pinggang/hati, alahan &amp; penilaian klinikal. Berat tidak disimpan — masukkan semula untuk setiap pesakit.</div>
   Sumber: <a href="https://sites.google.com/moh.gov.my/nag/home" target="_blank" rel="noopener">National Antimicrobial Guideline, Kementerian Kesihatan Malaysia</a> · Appendices (renal dosing, TDM vancomycin/aminoglycoside, IV→PO): <a href="https://sites.google.com/moh.gov.my/nag/appendices" target="_blank" rel="noopener">NAG Appendices</a>
+  <div class="founder"><span class="fbadge">FOUNDER</span><b>Dr Aneesa Binti Tharek</b><span>Hospital Tengku Permaisuri Norashikin (HTPN), Kajang</span><small>MEDORA © 2026</small></div>
 </footer>
 
 <script>
@@ -1162,7 +1197,9 @@ const DRUGS=[
  {id:"mdi",nm:"Salbutamol MDI + spacer",cls:"Bronkodilator (asma akut)",type:"oral",only:"paeds",noconc:1,
   ind:[{l:"< 6 tahun",txt:"4–6 sedutan (100 mcg) melalui spacer"},{l:"> 6 tahun",txt:"8–12 sedutan (100 mcg) melalui spacer"}],
   src:"Paediatric Protocols for Malaysian Hospitals 4th ed – Ch.32 Asthma.",note:"Nilai semula selepas setiap dos; rujuk segera jika tiada respons / tanda teruk."},
- {id:"gen",nm:"Pencairan umum",cls:"C1V1 = C2V2",type:"gen",src:"Formula pencairan standard."}
+ {id:"gen",nm:"Pencairan umum",cls:"C1V1 = C2V2",type:"gen",src:"Formula pencairan standard."},
+ {id:"flu",nm:"Cecair IV (maintenance, defisit, bolus)",cls:"Holliday-Segar",type:"fluid",src:"Holliday-Segar (1957); Paediatric Protocols for Malaysian Hospitals – rujuk bab cecair & elektrolit."},
+ {id:"rate",nm:"Kadar infusion (ml/jam & titis/min)",cls:"Pengiraan drip",type:"rate",src:"Formula standard: ml/jam = isipadu ÷ masa; titis/min = ml/jam × faktor titis ÷ 60."}
 ];
 let cdrug=null,cgSel=null,CI={};
 const fx=v=>{if(!isFinite(v))return"–";const a=Math.abs(v);return String(+(a<10?v.toFixed(2):a<100?v.toFixed(1):v.toFixed(0)))};
@@ -1209,9 +1246,66 @@ function oralBody(D){
    h+=`</table></div>`;}
  if(!C&&!I.none)h+=`<div class="tip">Masukkan kekuatan sirap untuk dapat isipadu ml.</div>`;
  return h;}
+
+/* ---- cara sediakan & info ubat suntikan ---- */
+const DINFO={
+ hyd:{prep:["Ambil vial hydrocortisone sodium succinate 100 mg (serbuk).","Masukkan <b>2 ml WFI</b> (air untuk suntikan) ke dalam vial. Goncang perlahan sehingga larut sepenuhnya → <b>50 mg/ml</b>.","Untuk dos kecil / kanak-kanak: tarik 2 ml (100 mg) dan cairkan dengan <b>8 ml NS</b> hingga 10 ml → <b>10 mg/ml</b> (lebih mudah sukat).","Tarik isipadu dos (lihat kiraan di atas) dengan picagari baru dan label."],
+  admin:"IV perlahan sekurang-kurangnya 30 saat – 3 minit (atau IM). Untuk infusion: cairkan dalam NS/D5% hingga 0.1–1 mg/ml dan beri selama 20–30 minit.",
+  u:"Asma akut teruk, anafilaksis (selepas adrenaline), krisis adrenal, syok septik refraktori, alahan teruk.",
+  a:"Jangkitan sistemik tak dirawat (relatif), DM (pantau glukosa), ulser peptik. Krisis adrenal: JANGAN tangguh dos.",
+  r:"Tiada pelarasan dos renal.",s:"Hiperglisemia, hipertensi, retensi cecair, hipokalemia, perubahan mood/insomnia, iritasi GI. Jangka panjang: penekanan adrenal."},
+ mid:{prep:["Ampul 5 mg/ml (contoh 15 mg/3 ml) atau 1 mg/ml (5 mg/5 ml).","Untuk IV: tarik <b>1 ml (5 mg)</b> + <b>4 ml NS</b> = 5 ml → <b>1 mg/ml</b>.","Untuk intranasal / buccal: guna stok 5 mg/ml terus (tidak dicairkan), max 1 ml setiap lubang hidung."],
+  admin:"IV perlahan 2–3 minit, titrasi ikut respons. Sediakan O₂, BVM, suction dan <b>flumazenil</b>. Pantau SpO₂ & kadar pernafasan.",
+  u:"Sedasi prosedur, status epilepticus (IM/buccal/intranasal), premedikasi.",a:"Kemurungan pernafasan, myasthenia gravis, syok, bersama opioid (sinergi). Warga emas – dos lebih rendah.",
+  r:"CrCl <10: kurangkan dos (metabolit aktif terkumpul).",s:"Kemurungan pernafasan, hipotensi, agitasi paradoks (kanak-kanak), amnesia."},
+ mor:{prep:["Ampul morphine 10 mg/ml.","Tarik <b>1 ml (10 mg)</b> + <b>9 ml NS</b> = 10 ml → <b>1 mg/ml</b>.","Label picagari: MORPHINE 1 mg/ml. Ubat terkawal – rekod dalam buku DDA."],
+  admin:"IV perlahan 3–5 minit, titrasi 0.5–1 mg setiap 5 minit (dewasa). Sediakan <b>naloxone</b>. Pantau kadar pernafasan, SpO₂, skor sedasi.",
+  u:"Sakit sederhana–teruk (trauma, patah tulang, kolik renal tidak berkesan NSAID), sindrom koronari akut.",a:"Kemurungan pernafasan, kecederaan kepala, asma akut, ileus, hipotensi.",
+  r:"CrCl <30: kurangkan dos & panjangkan selang (metabolit M6G terkumpul) – pertimbang fentanyl.",s:"Kemurungan pernafasan, loya/muntah, gatal, sembelit, retensi urin, hipotensi."},
+ pro:{prep:["Propofol 1% (10 mg/ml) emulsi – goncang sebelum guna.","Biasanya TIDAK dicairkan. Jika perlu: cairkan dengan D5% sahaja, tidak kurang 2 mg/ml.","Teknik aseptik ketat; buang selepas 6 jam (picagari terbuka)."],
+  admin:"IV perlahan dalam 20–30 saat, titrasi. Hanya oleh pakar bius / di kawasan dengan pengurusan saluran udara.",
+  u:"Induksi / sedasi prosedur.",a:"Alahan telur/soya (relatif), hipovolemia, kanak-kanak <3 thn untuk infusion panjang (PRIS).",
+  r:"Tiada pelarasan renal.",s:"Hipotensi, apnea, sakit di tempat suntikan, bradikardia; PRIS (infusion lama dos tinggi)."},
+ lig:{prep:["Guna stok 1% atau 2%. Kira dos max di atas.","Nak kurang pedih: cairkan dengan NS (lihat jadual), atau tambah <b>NaHCO₃ 8.4% 1 ml</b> kepada <b>10 ml</b> lignocaine (buffer).","Guna jarum kecil (25–27G) dan suntik perlahan."],
+  admin:"<b>Aspirasi</b> sebelum setiap suntikan untuk elak suntikan intravaskular.",u:"Anestesia lokal untuk jahitan luka, I&D, prosedur kecil, blok saraf digital.",
+  a:"Alahan amide LA, blok jantung. Kanak-kanak – kira dos max ikut berat.",r:"Tiada pelarasan untuk dos tunggal.",s:"Toksik (LAST): kebas mulut, rasa logam, tinnitus, pening → sawan, aritmia. Rawat: henti, O₂, <b>Intralipid 20%</b>."},
+ ligA:{prep:["Lignocaine + adrenaline (1:100 000 / 1:200 000).","Jangan cairkan dengan bahan lain kecuali NS jika perlu."],admin:"<b>Aspirasi</b> sebelum suntik. Adrenaline memanjangkan tempoh & kurangkan pendarahan.",
+  u:"LA dengan tempoh lebih panjang / kawasan banyak pendarahan (kulit kepala).",a:"Berhati-hati di jari / zakar / hujung hidung (end-arteries – amalan lama elak; bukti semasa selamat untuk jari tetapi ikut protokol), penyakit jantung iskemik, hipertiroid, MAOI.",r:"Tiada pelarasan untuk dos tunggal.",s:"Seperti lignocaine + takikardia, berdebar, pucat setempat."},
+ bup:{prep:["Bupivacaine 0.25% atau 0.5%. Biasanya tidak dicairkan."],admin:"<b>Aspirasi</b> sebelum suntik. Onset lambat (10–20 min), tempoh panjang (4–8 jam).",
+  u:"Blok saraf, infiltrasi luka untuk analgesia lama.",a:"JANGAN untuk IV regional (Bier block). Kardiotoksik – elak suntikan intravaskular.",r:"Tiada pelarasan untuk dos tunggal.",s:"Kardiotoksik (aritmia, henti jantung – sukar resusitasi), sawan. Rawat: <b>Intralipid 20%</b>."},
+ bupA:{prep:["Bupivacaine + adrenaline 1:200 000."],admin:"<b>Aspirasi</b> sebelum suntik.",u:"Blok saraf dengan tempoh lebih panjang.",a:"Seperti bupivacaine + berhati-hati di end-arteries.",r:"Tiada pelarasan untuk dos tunggal.",s:"Seperti bupivacaine + takikardia."}};
+function dPrepHTML(id){const X=DINFO[id];if(!X)return"";return `<details class="dinfo prep" open><summary>📋 Cara bancuh & beri</summary><ol>${X.prep.map(t=>`<li>${t}</li>`).join("")}</ol><div class="tip">${X.admin}</div></details>`;}
+function dInfoHTML(id,noPrep){const X=DINFO[id];if(!X)return"";
+ return `${noPrep?"":dPrepHTML(id)}
+ <details class="dinfo"${REN?" open":""}><summary>ℹ️ Kegunaan · elak · renal · kesan sampingan</summary><table class="itab">
+ <tr><td>💊 Kegunaan</td><td>${X.u}</td></tr><tr><td>⛔ Elak / berhati-hati</td><td>${X.a}</td></tr><tr class="${REN?"hl":""}"><td>🫘 Renal</td><td>${X.r}</td></tr><tr><td>⚠️ Kesan sampingan</td><td>${X.s}</td></tr></table></details>`;}
+
+function fluidBody(){let h="";if(!W)return `<div class="warn2">Masukkan <b>berat pesakit</b> dahulu (⚖ Isi berat).</div>`;
+ const w=W,day=w<=10?100*w:w<=20?1000+50*(w-10):1500+20*(w-20),hr=w<=10?4*w:w<=20?40+2*(w-10):60+(w-20);
+ const capD=Math.min(day,2500),capH=Math.min(hr,100);
+ const pct=+ci("dh","0"),def=pct*w*10,bol=ci("bl","20");
+ h+=`<div class="cstep"><span class="pn">1</span><b>Maintenance (Holliday-Segar / 4-2-1)</b></div>
+ <div class="out2 hero2"><div class="k">${w<=10?`100 ml/kg × ${fmN(w)} kg`:w<=20?`1000 + 50 ml/kg × ${fmN(w-10)} kg`:`1500 + 20 ml/kg × ${fmN(w-20)} kg`}</div>
+ <div class="v">${fmN(capD)} ml / 24 jam${day>2500?' <span class="cap">MAX</span>':""}</div><div class="v2">= <span class="mlb">${fmN(capH)} ml/jam</span></div></div>
+ <div class="tip">Kanak-kanak: guna isotonik (NS / Hartmann / NS + D5%) – rujuk Paeds Protocol. Pantau elektrolit, glukosa & output urin. Kurangkan (⅔) jika risiko SIADH (meningitis, pneumonia, pasca-op).</div>
+ <div class="cstep"><span class="pn">2</span><b>Defisit (dehidrasi)</b></div>
+ <div class="seg">${[0,3,5,10].map(v=>`<button class="chip cpk${pct===v?" on":""}" data-c="dh" data-v="${v}">${v?v+"%":"Tiada"}</button>`).join("")}</div>
+ ${pct?`<div class="out2"><div class="k">${pct}% × ${fmN(w)} kg × 10</div><div class="v">${fmN(def)} ml defisit</div><table><tr><td>Ganti dalam 24 jam (+ maintenance)</td><td>${fmN((capD+def)/24)} ml/jam</td></tr><tr><td>Cirit (ORS Plan B, 4 jam)</td><td>${fmN(75*w)} ml ORS</td></tr></table></div>`:""}
+ <div class="cstep"><span class="pn">3</span><b>Bolus (syok)</b></div>
+ <div class="seg">${["10","20"].map(v=>`<button class="chip cpk${bol===v?" on":""}" data-c="bl" data-v="${v}">${v} ml/kg</button>`).join("")}</div>
+ <div class="out2"><div class="v">${fmN(Math.min(+bol*w,1000))} ml NS / Hartmann</div><div class="k">beri dalam 10–20 min, nilai semula selepas setiap bolus. DKA / jantung / malnutrisi: 10 ml/kg & perlahan.</div></div>`;
+ return h;}
+function rateBody(){const v=ci("rv",""),t=ci("rt",""),df=ci("df","20"),mg=ci("rmg","");const ok=+v>0&&+t>0;const mlh=ok?(+v)/(+t)*60:null;
+ return `<div class="cstep"><span class="pn">1</span><b>Isipadu & masa</b></div>
+ <div class="fld"><div class="il">Isipadu <input data-c="rv" type="number" inputmode="decimal" value="${esc(v)}" placeholder="ml"> ml dalam <input data-c="rt" type="number" inputmode="decimal" value="${esc(t)}" placeholder="min"> minit</div></div>
+ <div class="seg">${[[30,"30 min"],[60,"1 jam"],[240,"4 jam"],[480,"8 jam"],[720,"12 jam"],[1440,"24 jam"]].map(o=>`<button class="chip cpk${t==o[0]?" on":""}" data-c="rt" data-v="${o[0]}">${o[1]}</button>`).join("")}</div>
+ <div class="cstep"><span class="pn">2</span><b>Set infusion</b></div>
+ <div class="seg">${[["20","Makro 20 titis/ml"],["15","Makro 15 titis/ml"],["60","Mikro 60 titis/ml"]].map(o=>`<button class="chip cpk${df===o[0]?" on":""}" data-c="df" data-v="${o[0]}">${o[1]}</button>`).join("")}</div>
+ ${ok?`<div class="out2 hero2"><div class="v">${fmN(mlh)} ml/jam</div><div class="v2">= <span class="mlb">${fmN(mlh*(+df)/60)} titis/min</span></div>${+mg>0?`<div class="k">Kepekatan: ${fmN(+mg/(+v))} mg/ml · ${fmN((+mg)/(+t)*60)} mg/jam</div>`:""}</div>`:`<div class="srcl">Isi isipadu dan masa.</div>`}
+ <div class="fld"><label>Jumlah ubat dalam beg (mg) <i>pilihan</i></label><input data-c="rmg" type="number" inputmode="decimal" value="${esc(mg)}" placeholder="cth 1000"></div>`;}
 function drawCalc(){
  if(!$("#cout"))return;
- const G=[["la","💉","Local anaesthesia","Dos maksimum & cara cairkan",["lig","ligA","bup","bupA"]],["sed","😴","Sedation & analgesia","Midazolam · Propofol · Morphine",["mid","pro","mor"]],["oth","💊","Ubat lain","Hydrocortisone · pencairan umum",["hyd","gen"]]];
+ const G=[["la","💉","Local anaesthesia","Dos maksimum & cara cairkan",["lig","ligA","bup","bupA"]],["sed","😴","Sedation & analgesia","Midazolam · Propofol · Morphine",["mid","pro","mor"]],["oth","💊","Ubat lain & cecair","Hydrocortisone · cecair · drip",["hyd","flu","rate","gen"]]];
  if(cdrug&&!cgSel)cgSel=(G.find(g=>g[4].includes(cdrug))||[])[0]||null;
  const cur=G.find(g=>g[0]===cgSel);
  $("#cdrug").innerHTML=`<div class="dgrid">${G.map(g=>`<button class="dcard${g[0]===cgSel?" on":""}" data-g="${g[0]}"><span class="dic">${g[1]}</span><b>${g[2]}</b><span>${g[3]}</span></button>`).join("")}</div>`+
@@ -1244,6 +1338,7 @@ function drawCalc(){
   const ii=+ci("ind",0),I=D.ind[ii],si=+ci("st",0),st=D.st[si];
   h+=step(1,"Pilih indikasi")+pick("ind",D.ind.map(x=>esc(x.l)),ii);
   h+=step(2,"Sediaan stok")+pick("st",D.st.map(x=>esc(x[0])),si);
+  h+=dPrepHTML(D.id);
   h+=step(3,I.inf?"Penyediaan infusion":"Dos & cara cairkan");
   const C1=st[1];
   if(!I.inf&&!I.fixed){
@@ -1285,6 +1380,9 @@ function drawCalc(){
    ${v1!=null?(+c2>+c1?`<div class="warn2">Kepekatan dikehendaki lebih tinggi daripada stok – tidak boleh dicairkan.</div>`:`<div class="out2"><div class="k">Cara cairkan</div><div class="v">Ambil ${fx(v1)} ml stok + ${fx(+v2-v1)} ml pencair</div></div>`):""}
    <div class="fld"><label>Dos (mg) → ml larutan cair</label><div class="il"><input data-c="dd" type="number" inputmode="decimal" value="${esc(dd)}" placeholder="mg"> ${+dd>0&&+c2>0?`= <b>${fx(dd/c2)} ml</b>`:""}</div></div>`;
  }
+ h+=dInfoHTML(D.id,D.type==="dose");
+ if(D.type==="fluid")h+=fluidBody();
+ if(D.type==="rate")h+=rateBody();
  if(D.note)h+=`<div class="tip"><b>Nota:</b> ${esc(D.note)}</div>`;
  if(D.src)h+=`<div class="srcl">Sumber: ${esc(D.src)}</div>`;
  h+=`<div class="warn2">Semak semula pengiraan & sediaan sebenar sebelum memberi ubat. Ikut protokol hospital dan arahan pakar.</div></div>`;
@@ -1622,7 +1720,7 @@ function fmCalc(f,i){const o=f[5];if(!W)return `<div class="srcl">Masukkan berat
  if(o.mk){const m=o.mk;let lo=m.lo*W,hi=m.hi*W,cap="";if(m.maxDay&&hi>m.maxDay){hi=m.maxDay;if(lo>hi)lo=hi;cap=` (had ${m.maxDay} mg/hari)`;}
   if(m.maxDose&&hi>m.maxDose){hi=m.maxDose;if(lo>hi)lo=hi;cap=` (had ${m.maxDose} mg/dos)`;}
   const rng=(a,b)=>fmN(a)+(b!==a?"–"+fmN(b):"");
-  const sp=splitConc(CI["fm"+i+"cm"],CI["fm"+i+"cv"]??5),k=sp.mg&&sp.ml?sp.ml/sp.mg:null;
+  if(o.conc&&CI["fm"+i+"cm"]==null){CI["fm"+i+"cm"]=String(o.conc[0]);CI["fm"+i+"cv"]=String(o.conc[1]);}const sp=splitConc(CI["fm"+i+"cm"],CI["fm"+i+"cv"]??5),k=sp.mg&&sp.ml?sp.ml/sp.mg:null;
   let lines=[];
   if(m.per==="day"){lines.push(`${rng(lo,hi)} mg/hari${cap}`);(m.div||[]).forEach(d=>lines.push(`÷ ${d} = <b>${rng(lo/d,hi/d)} mg/dos</b>${k?` → <span class="mlb">${rng(lo/d*k,hi/d*k)} ml</span>`:""}`));}
   else{lines.push(`<b>${rng(lo,hi)} mg/dos</b>${cap}${k?` → <span class="mlb">${rng(lo*k,hi*k)} ml</span>`:""}`);if(m.maxDayKg)lines.push(`Max sehari: ${fmN(m.maxDayKg*W)} mg`);}
@@ -1634,14 +1732,88 @@ function fmNameClick(n,rr){const i=+n.dataset.i,f=FM[i],o=f[5],card=n.closest(".
  if(o.mk){const c=card.querySelector('[data-fc$="cm"]');if(c){c.focus({preventScroll:true});c.scrollIntoView({block:"center",behavior:"smooth"});}return;}
  if(o.p10||o.pk||o.sach){const r=card.querySelector(".fmcalc");if(r){r.classList.remove("flash");void r.offsetWidth;r.classList.add("flash");r.scrollIntoView({block:"center",behavior:"smooth"});}return;}
  if(o.v){const k="fm"+i;if(!SOPEN.has(k)){SOPEN.add(k);addRecent("f:"+f[1],f[1],FC[f[0]]+" (Lokum)");rr();}setTimeout(()=>{const c=[...document.querySelectorAll(".fmcard")].find(x=>x.querySelector(`.fmn[data-i="${i}"]`));const inp=c&&c.querySelector(".ozbox input");if(inp){inp.focus({preventScroll:true});inp.scrollIntoView({block:"center",behavior:"smooth"});}},60);return;}
- modal("Dos tetap",`<b>${esc(f[1])}</b> – dos ikut senarai: <b>${esc(f[3])}</b>. Tiada kiraan ikut berat untuk ubat ini.`,[{t:"Faham",cls:"pri"}]);}
+ const dm=DILMAP.find(m=>m[0].test(f[1]));if(dm&&f[0]==="inj"){openDil(dm[1]);return;}
+ const inf=card.querySelector(".fminfo");if(inf){inf.open=true;inf.scrollIntoView({block:"center",behavior:"smooth"});}
+ say(`<b>${esc(f[1].split(" (")[0])}</b>: dos tetap – ${esc(f[3])}`,6000);}
+function openDil(id){cdrug=id;cgSel=null;document.querySelector('.tab[data-t="calc"]').click();setTimeout(()=>$("#cout").scrollIntoView({behavior:"smooth",block:"start"}),100);}
+
+/* ---- info ubat (kegunaan, elak, renal, kesan sampingan) ---- */
+const NSAID_I={u:"Sakit, demam, radang (sendi/otot, senggugut).",a:"Syak denggi, dehidrasi, ulser peptik/pendarahan GI, asma sensitif NSAID, CKD, hamil trimester 3, bersama warfarin.",r:"Elak jika CrCl <30; berhati-hati CrCl 30–60.",s:"Gastritis, pendarahan GI, AKI, bronkospasme, retensi cecair."};
+const INFO=[
+ [/paracetamol|panadol|dhamol|\bpcm\b|anarex/i,{u:"Demam, sakit ringan–sederhana.",a:"Penyakit hati, alkohol kronik. Kira SEMUA sumber paracetamol (ubat kombinasi).",r:"CrCl <10: selang sekurang-kurangnya 6–8 jam.",s:"Jarang pada dos biasa; overdos → kegagalan hati (rawat NAC)."}],
+ [/ibuprofen|diclofenac|difenac|voren|mefenamic|naproxen|indocid|indomethacin|mobic|meloxicam|arcoxia|etoricoxib|celebrex|celecoxib|ketoprofen|fastum/i,NSAID_I],
+ [/cetirizine|zyrtec|loratadine|clarityne/i,{u:"Rhinitis alergik, urtikaria, gatal.",a:"Cetirizine <6 bulan; loratadine <2 tahun.",r:"Cetirizine: CrCl <50 → separuh dos.",s:"Mengantuk ringan, sakit kepala, mulut kering."}],
+ [/chlorphen|piriton/i,{u:"Alahan, gatal, selsema, urtikaria.",a:"<2 tahun, glaukoma sudut tertutup, BPH, pemandu/jentera.",r:"Tiada pelarasan.",s:"Mengantuk, mulut kering, kabur, retensi urin; kanak-kanak – teruja."}],
+ [/promethazine|rhinathiol prom/i,{u:"Alahan, batuk malam, loya, sedasi.",a:"KONTRAINDIKASI <2 tahun; apnea tidur, epilepsi.",r:"Tiada pelarasan khusus.",s:"Mengantuk kuat, kemurungan pernafasan (kanak-kanak), antikolinergik."}],
+ [/bromhexine|vasican|bisolvon|ambroxol|mucosolvan/i,{u:"Batuk berkahak – cairkan kahak.",a:"Ulser peptik (berhati-hati).",r:"Kurangkan jika gagal renal teruk.",s:"Loya, sakit perut; jarang ruam kulit serius (ambroxol)."}],
+ [/fluimucil|acetylcysteine|carbocysteine/i,{u:"Kahak pekat / likat.",a:"<2 tahun (NPRA), ulser peptik aktif, asma (NAC – bronkospasme).",r:"Tiada pelarasan.",s:"Loya, muntah, sakit perut."}],
+ [/dextromethorphan|beatorphan|tussils/i,{u:"Batuk kering tidak produktif.",a:"<2 tahun (DCA), batuk berkahak, bersama MAOI/SSRI (sindrom serotonin).",r:"Tiada pelarasan.",s:"Mengantuk, pening, loya."}],
+ [/salbutamol|ventolin|zenmolin|terbutaline|dhatelin/i,{u:"Bronkospasme – asma, wheeze.",a:"Aritmia, hipertiroid, hipokalemia.",r:"Tiada pelarasan.",s:"Tremor, takikardia, berdebar, hipokalemia."}],
+ [/montelukast|singulair/i,{u:"Kawalan asma, rhinitis alergik.",a:"Sejarah gangguan psikiatri – pantau.",r:"Tiada pelarasan.",s:"Mimpi buruk, agitasi, perubahan mood (amaran FDA), sakit kepala."}],
+ [/theolin|theophylline/i,{u:"Asma / COPD (tambahan).",a:"Aritmia, epilepsi, banyak interaksi (macrolide, quinolone, cimetidine).",r:"Tiada pelarasan.",s:"Loya, takikardia; toksik → aritmia, sawan."}],
+ [/seretide|ipratropium|atrovent/i,{u:"Asma / COPD.",a:"Seretide BUKAN untuk serangan akut. Ipratropium – glaukoma.",r:"Tiada pelarasan.",s:"Seretide: kandida mulut (kumur selepas guna), suara serak. Ipratropium: mulut kering."}],
+ [/prednisolone|scansolone/i,{u:"Asma akut, alahan teruk, keradangan.",a:"Jangkitan aktif tak dirawat, DM, ulser peptik, cacar air (pendedahan).",r:"Tiada pelarasan.",s:"Hiperglisemia, insomnia, perubahan mood, gastritis, selera naik."}],
+ [/domperidone|domper|motilium/i,{u:"Loya, muntah, kembung.",a:"QT panjang, penyakit jantung, gangguan hati, bersama ketoconazole/erythromycin.",r:"Gagal renal teruk: kurangkan kekerapan.",s:"Mulut kering, sakit kepala; jarang aritmia."}],
+ [/metoclopramide|maxolon|pulin/i,{u:"Loya, muntah, gastroparesis.",a:"<1 tahun, obstruksi/pendarahan GI, epilepsi, Parkinson. Max 5 hari.",r:"CrCl <60: kurangkan dos (separuh jika <15).",s:"Distonia / EPS (krisis okulogirik – terutama muda), mengantuk."}],
+ [/prochlorperazine|stemetil/i,{u:"Vertigo, loya, muntah.",a:"Kanak-kanak, Parkinson, warga emas (demensia).",r:"Tiada pelarasan khusus.",s:"EPS/distonia, mengantuk, hipotensi."}],
+ [/dimenhydrinate|dimenate|cinnarizine|stugeron/i,{u:"Vertigo, mabuk perjalanan, loya.",a:"Glaukoma, BPH, porfiria.",r:"Tiada pelarasan.",s:"Mengantuk, mulut kering."}],
+ [/hyoscine|buscopan|spasmoliv|dhacopan|cospan/i,{u:"Kekejangan perut, kolik usus/renal.",a:"Glaukoma sudut tertutup, ileus, retensi urin/BPH, myasthenia, takikardia.",r:"Tiada pelarasan.",s:"Mulut kering, takikardia, kabur, sembelit."}],
+ [/simethicone|dentinox|colimix/i,{u:"Kembung, kolik bayi.",a:"—",r:"Tiada pelarasan.",s:"Jarang."}],
+ [/loperamide|imodium/i,{u:"Cirit-birit akut tanpa darah (dewasa).",a:"<12 tahun, najis berdarah/demam (disentri), C. diff.",r:"Tiada pelarasan.",s:"Sembelit, kembung; dos tinggi → aritmia."}],
+ [/\bors\b|rehydration/i,{u:"Cirit-birit / dehidrasi ringan–sederhana.",a:"Syok, muntah berterusan, ileus → IV.",r:"Berhati-hati gagal renal (kalium).",s:"Muntah jika diminum terlalu laju – beri sedikit-sedikit."}],
+ [/lacteolfort|smecta|charcoal|ultracarbon|kaolin/i,{u:"Cirit-birit (tambahan).",a:"Charcoal/smecta – jarakkan 2 jam dari ubat lain.",r:"Tiada pelarasan.",s:"Sembelit, kembung."}],
+ [/omeprazole|losec|proceptin|esomeprazole|nexium/i,{u:"GERD, gastritis, ulser peptik, profilaksis NSAID.",a:"Bersama clopidogrel (omeprazole – pilih pantoprazole).",r:"Tiada pelarasan.",s:"Sakit kepala, cirit; jangka panjang: hipomagnesemia, C. diff, patah tulang."}],
+ [/famotidine|ranitidine|cimetidine|shintamet/i,{u:"Gastritis, GERD.",a:"Ranitidine – DITARIK. Cimetidine – banyak interaksi.",r:"CrCl <50: separuh dos atau selang dua kali ganda.",s:"Sakit kepala, pening."}],
+ [/antacid|antasid|hydrosil|dhalumag|carminative|mmt/i,{u:"Dispepsia, pedih ulu hati.",a:"CKD (Mg/Al). Jarakkan 2 jam dari tetracycline, quinolone, besi.",r:"Elak antasid magnesium/aluminium jika CKD teruk.",s:"Cirit (Mg), sembelit (Al)."}],
+ [/lactulose|dhatulose/i,{u:"Sembelit, ensefalopati hepatik.",a:"Galaktosemia, obstruksi usus.",r:"Tiada pelarasan.",s:"Kembung, angin, cirit."}],
+ [/bisacodyl|dulcolax|fleet|microlax|babylax/i,{u:"Sembelit, persediaan usus.",a:"Obstruksi usus, sakit perut akut tak didiagnos.",r:"Fleet (fosfat) – ELAK CKD.",s:"Kekejangan perut, cirit."}],
+ [/amoxicillin|moxipen|amoxil/i,{u:"Otitis media, sinusitis, faringitis strep, pneumonia komuniti.",a:"Alahan penisilin. Syak EBV (ruam).",r:"CrCl 10–30: selang 12 jam; <10: 24 jam.",s:"Cirit, loya, ruam."}],
+ [/augmentin|amocla|co-amoxiclav|unasyn/i,{u:"Gigitan, sinusitis/otitis gagal amoxicillin, ISK, jangkitan kulit.",a:"Alahan penisilin, sejarah jaundis kolestatik dengan co-amoxiclav.",r:"CrCl <30: elak tablet 875 mg; selang 12 jam.",s:"Cirit (kerap), loya, kandida."}],
+ [/cephalexin|celexin|felexin|sofilex|cefuroxime|zinnat/i,{u:"Jangkitan kulit & tisu lembut, ISK, ISPA.",a:"Alahan beta-laktam teruk (anafilaksis).",r:"CrCl <30: kurangkan dos / panjangkan selang.",s:"Cirit, loya, ruam."}],
+ [/cloxacillin/i,{u:"Jangkitan Staph (impetigo, selulitis).",a:"Alahan penisilin. Ambil perut kosong.",r:"Tiada pelarasan biasa.",s:"GI, ruam."}],
+ [/clarithromycin|klacid|crixan|azithromycin|zithromax|erythromycin/i,{u:"Pneumonia atipikal, alternatif alahan penisilin, pertussis.",a:"QT panjang, interaksi (statin, warfarin, colchicine – clarithromycin).",r:"Clarithromycin CrCl <30: separuh dos. Azithromycin – tiada.",s:"Loya, cirit, sakit perut, QT panjang."}],
+ [/doxycycline/i,{u:"Pneumonia atipikal, leptospirosis, rickettsia, jerawat.",a:"<8 tahun, hamil, menyusu. Telan dengan air penuh & duduk tegak 30 min.",r:"Tiada pelarasan.",s:"Esofagitis, fotosensitiviti, loya."}],
+ [/metronidazole|flagyl/i,{u:"Anaerob, amoebiasis, giardia, BV, trichomonas.",a:"Alkohol (reaksi disulfiram) semasa & 48 jam selepas.",r:"Tiada pelarasan biasa.",s:"Rasa logam, loya, air kencing gelap."}],
+ [/ciprofloxacin|cycin|cipro|moxifloxacin|avelox/i,{u:"ISK, gastroenteritis bakteria, pneumonia (moxifloxacin).",a:"<18 tahun (relatif), hamil, myasthenia, QT, warga emas (tendon).",r:"Cipro CrCl <30: separuh dos. Moxi – tiada.",s:"Tendinopati/putus tendon, QT, pening, dysglycaemia."}],
+ [/bactrim|cotrimoxazole|septrin/i,{u:"ISK, PCP, MRSA kulit.",a:"Defisiensi G6PD, hamil, neonat <6 minggu, warga emas.",r:"CrCl 15–30: separuh dos; <15: elak.",s:"Ruam (SJS), hiperkalemia, sitopenia."}],
+ [/clindamycin|tidact|dalacin|clindagel/i,{u:"Jangkitan kulit, gigi, alternatif alahan penisilin.",a:"Sejarah colitis.",r:"Tiada pelarasan.",s:"Cirit, C. difficile colitis."}],
+ [/acyclovir|zoral|zoraxin|zovirax/i,{u:"Herpes simplex, cacar air, kayap.",a:"Pastikan hidrasi mencukupi.",r:"CrCl <25: panjangkan selang (zoster 800 mg tds; <10: bd).",s:"Loya, sakit kepala; IV – nefrotoksik."}],
+ [/oseltamivir|tamiflu/i,{u:"Influenza (mula dalam 48 jam / risiko tinggi).",a:"—",r:"CrCl 30–60: 30 mg bd; 10–30: 30 mg od.",s:"Loya, muntah (ambil dengan makanan)."}],
+ [/albendazole|alzental|zentel/i,{u:"Cacing kerawit, gelang, cangkuk, cambuk.",a:"Hamil trimester 1, <1 tahun (relatif).",r:"Tiada pelarasan.",s:"Sakit perut, sakit kepala."}],
+ [/itraconazole|sporanox|ketoconazole|ketozole/i,{u:"Jangkitan kulat kulit/kuku, kandida.",a:"Gagal jantung (itraconazole), penyakit hati, banyak interaksi CYP3A4.",r:"Tiada pelarasan biasa.",s:"Hepatotoksik, loya, ruam."}],
+ [/clotrimazole|canesten|candid|cristan|miconazole|daktarin|zarin|amorolfine|loceryl/i,{u:"Kurap, panau, kandida kulit/vagina.",a:"—",r:"—",s:"Iritasi / pedih setempat."}],
+ [/metformin|diabetmin/i,{u:"Diabetes jenis 2.",a:"eGFR <30, sebelum kontras iodin, asidosis, alkohol berlebihan.",r:"eGFR 30–45: max 1 g/hari; <30: henti.",s:"Cirit, loya, rasa logam; jarang asidosis laktik; B12 rendah."}],
+ [/glibenclamide|clamide|gliclazide|glimicron|diamicron|glipizide|tolbutamide/i,{u:"Diabetes jenis 2.",a:"Warga emas, CKD (glibenclamide – elak), puasa.",r:"Glibenclamide elak dalam CKD; gliclazide lebih selamat.",s:"Hipoglisemia, berat naik."}],
+ [/amlodipine|norvasc|nifedipine|adalat/i,{u:"Hipertensi, angina.",a:"Nifedipine IR – elak untuk hipertensi akut.",r:"Tiada pelarasan.",s:"Edema kaki, sakit kepala, muka merah."}],
+ [/enalapril|perindopril|coversyl|invoril/i,{u:"Hipertensi, gagal jantung, nefropati DM.",a:"Hamil, angioedema, stenosis arteri renal bilateral.",r:"Semak K⁺ & kreatinin 1–2 minggu selepas mula.",s:"Batuk kering, hiperkalemia, pening."}],
+ [/valsartan|diovan|telmisartan|micardis/i,{u:"Hipertensi, gagal jantung (batuk dengan ACE-i).",a:"Hamil, stenosis arteri renal bilateral.",r:"Semak K⁺ & kreatinin.",s:"Hiperkalemia, pening."}],
+ [/atenolol|bisoprolol|concor|propranolol/i,{u:"Hipertensi, angina, AF, gagal jantung (bisoprolol), migrain (propranolol).",a:"Asma (propranolol), bradikardia, blok jantung, gagal jantung akut.",r:"Atenolol: CrCl <35 kurangkan dos.",s:"Letih, bradikardia, tangan sejuk."}],
+ [/frusemide|furosemide|lasix|hydrochlorothiazide|\bhct\b/i,{u:"Edema, gagal jantung, hipertensi (HCT).",a:"Dehidrasi, hipokalemia, gout (HCT).",r:"HCT kurang berkesan eGFR <30; frusemide perlu dos lebih tinggi.",s:"Hipokalemia, hiponatremia, dehidrasi, asid urik naik."}],
+ [/statin|atorvastatin|lipitor|simvastatin|simvor|lovastatin/i,{u:"Hiperkolesterolemia, pencegahan kardiovaskular.",a:"Hamil, penyakit hati aktif, bersama clarithromycin (simvastatin).",r:"Tiada pelarasan biasa.",s:"Mialgia, LFT naik; jarang rabdomiolisis."}],
+ [/allopurinol/i,{u:"Gout kronik, hiperurisemia.",a:"Jangan mula semasa serangan akut. Ujian HLA-B*5801 (risiko SJS).",r:"Mula dos rendah dalam CKD (50–100 mg).",s:"Ruam (henti segera), SJS/DRESS."}],
+ [/colchicine/i,{u:"Serangan gout akut.",a:"Bersama clarithromycin/statin, CKD/hati teruk.",r:"CrCl <30: kurangkan dos / elak ulangan.",s:"Cirit (henti jika berlaku), loya."}],
+ [/diazepam|valium|stesolid|midazolam|dormicum|alprazolam|xanax|bromazepam|lexotan|zolpidem|stilnox|zopiclone/i,{u:"Kebimbangan, insomnia jangka pendek, sawan (diazepam).",a:"Kemurungan pernafasan, apnea tidur, myasthenia, warga emas (jatuh). Elak >2–4 minggu.",r:"Kurangkan dos dalam CKD teruk.",s:"Mengantuk, kebergantungan, jatuh."}],
+ [/amitriptyline/i,{u:"Sakit neuropatik, profilaksis migrain, insomnia.",a:"Baru serangan jantung, aritmia, glaukoma, BPH.",r:"Tiada pelarasan.",s:"Mengantuk, mulut kering, sembelit; overdos – aritmia maut."}],
+ [/codeine|paceco|tramadol|pengesic|tramal/i,{u:"Sakit sederhana.",a:"<12 tahun, menyusu, metaboliser ultra-cepat, epilepsi (tramadol), SSRI (tramadol).",r:"Tramadol CrCl <30: selang 12 jam, max 200 mg/hari.",s:"Loya, sembelit, mengantuk, ketagihan."}],
+ [/ferrous|iron|besi|folic/i,{u:"Anemia kekurangan zat besi / folat, hamil.",a:"Jarakkan 2 jam dari antasid, tetracycline, quinolone.",r:"Tiada pelarasan.",s:"Najis hitam, sembelit, loya."}],
+ [/adrenaline|epinephrine/i,{u:"Anafilaksis, henti jantung.",a:"Anafilaksis: TIADA kontraindikasi mutlak – IM paha anterolateral.",r:"Tiada pelarasan.",s:"Takikardia, hipertensi, gementar."}],
+ [/lignocaine|lidocaine|xylocaine/i,{u:"Anestesia lokal.",a:"Alahan amide LA. Kira dos max (tab Dilution).",r:"Tiada pelarasan dos tunggal.",s:"Toksik: kebas mulut, tinnitus → sawan, aritmia."}],
+ [/hydrocortisone/i,{u:"Anafilaksis, asma akut, krisis adrenal.",a:"Krisis adrenal – jangan tangguh.",r:"Tiada pelarasan.",s:"Hiperglisemia, hipertensi."}],
+ [/penicillin benzathine/i,{u:"Sifilis, faringitis strep, profilaksis demam reumatik.",a:"Alahan penisilin. Deep IM sahaja – JANGAN IV.",r:"Tiada pelarasan.",s:"Sakit tempat suntikan, reaksi Jarisch-Herxheimer (sifilis)."}]];
+function infoOf(name){const n=String(name||"");for(const [re,o] of INFO)if(re.test(n))return o;return null;}
+function infoHTML(o,open){if(!o)return"";const has=x=>x&&String(x).trim()&&x!=="—";
+ return `<details class="dinfo fminfo"${open||REN?" open":""}><summary>ℹ️ Kegunaan · elak · renal · kesan sampingan</summary><table class="itab">
+ ${has(o.u)?`<tr><td>💊 Kegunaan</td><td>${esc(o.u)}</td></tr>`:""}${has(o.a)?`<tr><td>⛔ Elak / berhati-hati</td><td>${esc(o.a)}</td></tr>`:""}${has(o.r)?`<tr class="${REN?"hl":""}"><td>🫘 Renal</td><td>${esc(o.r)}</td></tr>`:""}${has(o.s)?`<tr><td>⚠️ Kesan sampingan</td><td>${esc(o.s)}</td></tr>`:""}</table><div class="srcl">Maklumat umum – sahkan dengan formulari / product insert.</div></details>`;}
+const DILMAP=[[/hydrocortisone/i,"hyd"],[/dormicum|midazolam/i,"mid"],[/lignocaine|lidocaine/i,"lig"],[/morphine/i,"mor"]];
 function fmCard(o){const f=o.x,i=o.i,p=f[5];const D=p.v&&DRUGS.find(d=>d.id===p.v);const k="fm"+i;
  const calc=(p.p10||p.pk||p.sach||p.mk)?fmCalc(f,i):"";
  return `<div class="fmcard${kidCls(f)}"><div class="dn">${favBtn("f:"+f[1])}<button class="fmn" type="button" data-i="${i}">${esc(f[1])}</button> ${kidTag(f)}<span class="sub">${esc(f[2])} · ${esc(FC[f[0]])}</span></div>
   <div class="fmd"><b>Dos (senarai):</b> ${esc(f[3])}</div>${f[4]?`<div class="srcl">${esc(f[4])}</div>`:""}
   ${p.w?`<div class="warn2">⚠ ${esc(p.w)}</div>`:""}${calc?`<div class="fmcalc">${calc}</div>`:""}
   ${D&&(!D.only||D.only===SPOP)?`<button class="chip sd${SOPEN.has(k)?" on":""}" data-sk="${k}">✓ Dos disahkan: ${esc(D.nm)}</button>${SOPEN.has(k)?drugBox(D):""}`:""}
-  <div class="srcl">Sumber: Senarai GP/Locum Drug List (2013) yang dikongsi – sahkan dengan formulari semasa.</div></div>`;}
+  ${(()=>{const dm=DILMAP.find(m=>m[0].test(f[1]));return dm&&f[0]==="inj"?`<button class="chip dlink" data-dil="${dm[1]}">💉 Cara bancuh & cairkan (tab Dilution) ›</button>`:""})()}
+  ${infoHTML(p.info||infoOf(f[1]+" "+(p.k||"")),FMSEL===i)}
+  ${p.u?`<div class="seg" style="margin-top:8px"><button class="chip ued" data-ui="${p.uid}">✏️ Edit</button><button class="chip udel" data-ui="${p.uid}">🗑 Padam</button></div><div class="srcl">Ubat ditambah sendiri (disimpan dalam peranti ini).</div>`:`<div class="srcl">Sumber: Senarai GP/Locum Drug List (2013) yang dikongsi – sahkan dengan formulari semasa.</div>`}</div>`;}
 function drugHits(q){if(!q)return{fm:[],dr:[]};const t=qTerms(q);if(!t.length)return{fm:[],dr:[]};
  const a=bestOf(FM,fmHay,t),b=bestOf(DRUGS.filter(D=>D.type==="oral"&&(!D.only||D.only===SPOP)),dHay,t);
  const top=Math.max(a.b,b.b);return{fm:a.b===top?a.r:[],dr:b.b===top?b.r.map(o=>o.x):[]};}
@@ -1687,6 +1859,69 @@ function nagHits(q){if(!q)return[];q=q.toLowerCase().split(/\s+/).map(w=>w in LQ
 function nagAll(){const l=nagOut();const secs=[...new Set(l.map(x=>x.s.code))];
  return `<button class="chip fmback">← Senarai penuh</button><div class="fmh">🩺 Rawatan outpatient NAG – ${SPOP==="adult"?"Dewasa":"Paeds"} (${l.length} keadaan)</div><div class="srcl">Keadaan dalam NAG yang boleh dirawat sebagai pesakit luar (ada regimen oral/topikal). Tekan untuk lihat regimen & dos.</div>`+
   secs.map(sc=>{const xs=l.filter(x=>x.s.code===sc);return `<div class="gl" style="margin-top:12px">${esc(sc)} · ${esc(xs[0].s.title)}</div>`+xs.map(nagRec).join("")}).join("");}
+
+/* ---- kalkulator ubat tiada dalam senarai ---- */
+function ccCard(pre){const g=k=>CI["cc_"+k]??"";const nm=g("nm")||pre||"";
+ const mk=parseFloat(g("mk")),per=g("per")||"dose",dv=parseFloat(g("dv"))||1,mx=parseFloat(g("mx")),sp=splitConc(g("cm"),g("cv")||5);
+ let r="";if(W&&mk>0){let day=per==="day"?mk*W:null,dose=per==="day"?mk*W/dv:mk*W,cap="";if(mx>0&&dose>mx){dose=mx;cap=` <span class="cap">MAX</span>`;}
+  const ml=sp.mg&&sp.ml?dose*sp.ml/sp.mg:null;
+  r=`<div class="out2"><div class="k">${fmN(mk)} mg/kg/${per==="day"?"hari":"dos"} × ${fmN(W)} kg${per==="day"?` = ${fmN(day)} mg/hari ÷ ${dv}`:""}</div><div class="v">${fmN(dose)} mg / dos${cap}</div>${ml!=null?`<div class="v2">= <span class="mlb">${fmN(ml)} ml</span> setiap dos</div>`:`<div class="srcl">Isi kekuatan botol untuk dapat ml.</div>`}</div>`;}
+ else r=`<div class="srcl">${W?"Isi dos mg/kg dari sumber yang disemak.":"Isi berat pesakit dahulu (⚖ Isi berat)."}</div>`;
+ const q=encodeURIComponent((nm||"").trim()),qd=encodeURIComponent((nm||"").trim()+" paediatric dose mg/kg");
+ return `<div class="cc"><div class="srcl">Semak dos dari sumber dahulu, kemudian masukkan di sini untuk kira mg & ml.</div>
+ <div class="ccg"><label>Nama ubat<input data-cc="nm" value="${esc(nm)}" placeholder="cth: erythromycin"></label>
+ <label>Dos (mg/kg)<input data-cc="mk" type="number" inputmode="decimal" value="${esc(g("mk"))}" placeholder="cth 10"></label>
+ <label>Per<select data-cc="per"><option value="dose"${per==="dose"?" selected":""}>setiap dos</option><option value="day"${per==="day"?" selected":""}>sehari (dibahagi)</option></select></label>
+ ${per==="day"?`<label>Bahagi kepada<select data-cc="dv">${[1,2,3,4,6].map(n=>`<option${dv===n?" selected":""}>${n}</option>`).join("")}</select></label>`:""}
+ <label>Max mg/dos <i>pilihan</i><input data-cc="mx" type="number" inputmode="decimal" value="${esc(g("mx"))}" placeholder="cth 500"></label>
+ <label>Kekuatan (mg / ml)<span class="ag"><input data-cc="cm" type="text" inputmode="decimal" value="${esc(g("cm"))}" placeholder="mg"><input data-cc="cv" type="number" inputmode="decimal" value="${esc(g("cv")||5)}" style="max-width:70px"> ml</span></label></div>
+ <div class="ccr">${r}</div>
+ <div class="ccl"><b>🔎 Semak sumber${nm?` untuk "${esc(nm)}"`:""}:</b>
+  <a href="https://www.pharmacy.gov.my/v2/en/apps/fukkm" target="_blank" rel="noopener">Formulari Ubat KKM (FUKKM)</a>
+  <a href="https://www.drugs.com/search.php?searchterm=${q}" target="_blank" rel="noopener">Drugs.com (dos pediatrik)</a>
+  <a href="https://reference.medscape.com/search?q=${q}" target="_blank" rel="noopener">Medscape</a>
+  <a href="https://www.google.com/search?q=${qd}" target="_blank" rel="noopener">Google: dos pediatrik</a></div>
+ <div class="srcl">⚠ App tidak boleh membaca dos dari internet secara automatik – dos mg/kg & max mesti disahkan staf daripada sumber rasmi / pakar.</div></div>`;}
+
+/* ---- ubat tambahan pengguna ---- */
+let UD=[];try{UD=JSON.parse(localStorage.getItem("medoraMyDrugs")||"[]")}catch(e){}
+const FM_BASE=FM.length;
+function udSave(){try{localStorage.setItem("medoraMyDrugs",JSON.stringify(UD))}catch(e){}}
+function udMerge(){FM.length=FM_BASE;UD.forEach(d=>{const o={u:1,uid:d.id,k:(d.k||"")+" "+(d.gen||""),info:{u:d.use,a:d.avoid,r:d.renal,s:d.se}};
+ if(d.mode==="mk"&&+d.lo>0)o.mk={lo:+d.lo,hi:+(d.hi||d.lo),per:d.per||"dose",div:d.per==="day"?[+(d.div||3)]:undefined,maxDose:+d.mx||undefined};
+ if(+d.cmg>0){o.conc=[+d.cmg,+(d.cml||5)];}
+ FM.push([d.cat||"uri",d.name+(d.gen?` (${d.gen})`:"")+(+d.cmg>0?` ${d.cmg} mg/${d.cml||5} ml`:""),d.form||"Sirap",d.dose||(o.mk?`${d.lo}${+d.hi>+d.lo?"–"+d.hi:""} mg/kg/${d.per==="day"?"hari":"dos"}`:"—"),d.note||"",o]);});}
+udMerge();
+function udForm(id){const d=UD.find(x=>x.id===id)||{per:"dose",mode:"mk",cml:5,cat:"cough",form:"Sirap"};const v=k=>esc(d[k]??"");
+ return `<div class="udf" data-edit="${id||""}">
+ <div class="ccg">
+ <label>Nama / jenama *<input data-u="name" value="${v("name")}" placeholder="cth: Herbion Ivy"></label>
+ <label>Generik / kandungan<input data-u="gen" value="${v("gen")}" placeholder="cth: ivy leaf extract"></label>
+ <label>Kategori<select data-u="cat">${Object.keys(FC).map(c=>`<option value="${c}"${d.cat===c?" selected":""}>${esc(FC[c])}</option>`).join("")}</select></label>
+ <label>Bentuk<select data-u="form">${["Sirap","Tablet","Kapsul","Titis","Sachet","Topikal","Suppositori","Suntikan","Inhaler"].map(x=>`<option${d.form===x?" selected":""}>${x}</option>`).join("")}</select></label>
+ <label>Kekuatan: mg<input data-u="cmg" type="number" inputmode="decimal" value="${v("cmg")}" placeholder="cth 120"></label>
+ <label>dalam ml<input data-u="cml" type="number" inputmode="decimal" value="${v("cml")}" placeholder="5"></label>
+ <label>Cara dos<select data-u="mode"><option value="mk"${d.mode==="mk"?" selected":""}>Ikut berat (mg/kg)</option><option value="fx"${d.mode==="fx"?" selected":""}>Dos tetap (teks)</option></select></label>
+ <label>mg/kg (rendah)<input data-u="lo" type="number" inputmode="decimal" value="${v("lo")}" placeholder="cth 10"></label>
+ <label>mg/kg (tinggi) <i>pilihan</i><input data-u="hi" type="number" inputmode="decimal" value="${v("hi")}" placeholder="cth 15"></label>
+ <label>Per<select data-u="per"><option value="dose"${d.per==="dose"?" selected":""}>setiap dos</option><option value="day"${d.per==="day"?" selected":""}>sehari</option></select></label>
+ <label>Bahagi (jika sehari)<input data-u="div" type="number" inputmode="numeric" value="${v("div")}" placeholder="3"></label>
+ <label>Max mg/dos <i>pilihan</i><input data-u="mx" type="number" inputmode="decimal" value="${v("mx")}"></label>
+ </div>
+ <label class="wide">Dos ditulis (paparan)<input data-u="dose" value="${v("dose")}" placeholder="cth: 2–5 thn 2.5 ml tds; 6–12 thn 5 ml tds"></label>
+ <label class="wide">💊 Kegunaan<input data-u="use" value="${v("use")}" placeholder="cth: batuk berkahak"></label>
+ <label class="wide">⛔ Elak / berhati-hati (untuk siapa)<input data-u="avoid" value="${v("avoid")}" placeholder="cth: <2 tahun, alahan"></label>
+ <label class="wide">🫘 Renal<input data-u="renal" value="${v("renal")}" placeholder="cth: tiada pelarasan"></label>
+ <label class="wide">⚠️ Kesan sampingan biasa<input data-u="se" value="${v("se")}" placeholder="cth: loya, cirit"></label>
+ <label class="wide">Kata kunci carian<input data-u="k" value="${v("k")}" placeholder="cth: batuk kahak ivy"></label>
+ <div class="seg" style="margin-top:8px"><button class="chip on usave" type="button">💾 Simpan ubat</button>${id?`<button class="chip ucancel" type="button">Batal</button>`:""}</div></div>`;}
+function udPanel(){return `<details class="scn udp"${UOPEN?" open":""}><summary><h2>➕ Ubat klinik saya (${UD.length})</h2></summary>
+ <div class="srcl">Tambah ubat yang ada di klinik (cth Herbion, Pabron). Ubat ini terus boleh dicari & dikira, dan disimpan dalam peranti ini.</div>
+ ${UD.length?`<div class="udl">${UD.map(d=>`<div class="udi"><b>${esc(d.name)}</b> <span class="sub">${esc(d.form||"")} ${+d.cmg>0?esc(d.cmg+" mg/"+(d.cml||5)+" ml"):""}</span><span class="seg"><button class="chip ued" data-ui="${d.id}">✏️</button><button class="chip udel" data-ui="${d.id}">🗑</button></span></div>`).join("")}</div>`:""}
+ ${udForm(UEDIT)}
+ <div class="seg" style="margin-top:10px"><button class="chip uexp" type="button">📤 Kongsi senarai (salin kod)</button><button class="chip uimp" type="button">📥 Import kod</button></div></details>`;}
+let UOPEN=false,UEDIT=null;
+function udCollect(box){const d={};box.querySelectorAll("[data-u]").forEach(i=>d[i.dataset.u]=i.value.trim());return d;}
 function drawScn(){
  $("#spop").innerHTML=[["paeds","Paeds"],["adult","Dewasa"]].map(p=>`<button class="chip${p[0]===SPOP?" on":""}" data-p="${p[0]}">${p[1]}</button>`).join("");
  $("#cbS .cbt").textContent=scnSel?"🩺 "+SCN.find(x=>x.id===scnSel).nm:"🩺 Pilih senario / masalah…";$("#cbS").classList.toggle("set",!!scnSel);
@@ -1699,11 +1934,13 @@ function drawScn(){
  let html=list.map(scnCard).join("");const nagB=q&&!scnSel?`<div class="seg" style="margin-top:10px"><button class="nagl" data-nq="${esc(q)}">🔎 Cari "${esc(q)}" dalam NAG (antibiotik) →</button></div>`:"";
  const nh=scnSel?[]:nagHits(q);if(nh.length)html+=`<div class="fmh">🩺 Rawatan outpatient NAG – ${SPOP==="adult"?"Dewasa":"Paeds"} (${nh.length})</div>`+nh.slice(0,8).map(nagRec).join("")+(nh.length>8?`<div class="srcl">+${nh.length-8} lagi – tekan butang NAG di bawah.</div>`:"");
  if(h.dr.length||h.fm.length){html+=`<div class="fmh">💊 Ubat berkaitan "${esc(q)}" (${h.dr.length+h.fm.length})</div>`+h.dr.map(D=>`<div class="fmcard">${drugBox(D)}</div>`).join("")+kidSort(h.fm).slice(0,40).map(fmCard).join("");}
- $("#sout").innerHTML=(q||scnSel)?(html?html+nagB:`<div class="empty">${PILL}Tiada ubat lokum untuk "<b>${esc(q)}</b>".</div>${nagB}`+fullList()):fullList();}
-function fullList(){return `<div class="fmh">📋 Senarai penuh ubat lokum – ${FM.length} ubat, ${Object.keys(FC).length} kategori</div><div class="srcl">Dari gambar senarai GP/Locum yang dikongsi. Tekan kategori untuk lihat ubat. ${W?"":"Masukkan berat pesakit di atas untuk kiraan dos."}</div>`+
- Object.keys(FC).map(c=>{const l=FM.map((x,i)=>({x,i})).filter(o=>o.x[0]===c);return `<details class="fmcat"${OPENC.has(c)?" open":""} data-c="${c}"><summary${l.every(o=>blk(o.x))?' class="kgrey"':""}>${esc(FC[c])} <span class="sub">(${l.length}${` · ${l.filter(o=>!blk(o.x)).length} sesuai ${SPOP==="paeds"?(AGE!=null?"umur ini":"budak"):"dewasa"}`})</span></summary><div class="fmlist">${kidSort(l).map(o=>`<div class="fmrow${kidCls(o.x)}"><b>${esc(o.x[1])}</b> ${kidTag(o.x)} <span class="sub">${esc(o.x[2])}</span><br>${esc(o.x[3])}${o.x[5].w?` <span class="wtag">⚠ amaran</span>`:""}</div>`).join("")}</div><button class="chip fmall" data-c="${c}">Buka kad penuh + kiraan dos →</button></details>`}).join("");}
-$("#sout").addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("nrec")){const id=d.dataset.nid;if(d.open&&!NOPEN.has(id)){NOPEN.add(id);{const x=C.find(y=>y.id==id);addRecent("n:"+id,x.c.n,x.s.code+" · "+x.s.grp+" (Lokum)");}const t=document.createElement("div");t.innerHTML=nagRec(C.find(x=>x.id==id));d.replaceWith(t.firstElementChild);}else if(!d.open)NOPEN.delete(id);return;}if(d.classList&&d.classList.contains("fmcat")){d.open?OPENC.add(d.dataset.c):OPENC.delete(d.dataset.c);}},true);
-$("#sout").addEventListener("click",e=>{if(e.target.closest(".fmback")){fcat="";FMSEL=null;drawScn();return;}const b=e.target.closest(".fmall");if(b){fcat=b.dataset.c;drawScn();window.scrollTo(0,0);}});
+ const top=`${udPanel()}<details class="scn ccw"${CCOPEN?" open":""}><summary><h2>🧮 Ubat tiada dalam senarai? Kira sendiri</h2></summary>${ccCard(q)}</details>`;
+ $("#sout").innerHTML=(q||scnSel)?(html?html+nagB+top:`<div class="empty">${PILL}Tiada ubat lokum untuk "<b>${esc(q)}</b>".</div>${top}${nagB}`+fullList()):top+fullList();}
+let CCOPEN=false;
+function fullList(){return `<div class="fmh">📋 Senarai penuh ubat lokum – ${FM.length} ubat, ${Object.keys(FC).length} kategori</div><div class="srcl">Dari gambar senarai GP/Locum yang dikongsi. Tekan kategori, kemudian <b>tekan nama ubat</b> untuk terus kira dos – tak perlu pilih masalah dulu. ${W?"":"Masukkan berat pesakit di atas untuk kiraan dos."}</div>`+
+ Object.keys(FC).map(c=>{const l=FM.map((x,i)=>({x,i})).filter(o=>o.x[0]===c);return `<details class="fmcat"${OPENC.has(c)?" open":""} data-c="${c}"><summary${l.every(o=>blk(o.x))?' class="kgrey"':""}>${esc(FC[c])} <span class="sub">(${l.length}${` · ${l.filter(o=>!blk(o.x)).length} sesuai ${SPOP==="paeds"?(AGE!=null?"umur ini":"budak"):"dewasa"}`})</span></summary><div class="fmlist">${kidSort(l).map(o=>`<div class="fmrow fmgo${kidCls(o.x)}" data-i="${o.i}" role="button" tabindex="0"><span class="go">Kira dos ›</span><b>${esc(o.x[1])}</b> ${kidTag(o.x)} <span class="sub">${esc(o.x[2])}</span><br>${esc(o.x[3])}${o.x[5].w?` <span class="wtag">⚠ amaran</span>`:""}</div>`).join("")}</div><button class="chip fmall" data-c="${c}">Buka kad penuh + kiraan dos →</button></details>`}).join("");}
+$("#sout").addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("udp")){UOPEN=d.open;return;}if(d.classList&&d.classList.contains("ccw")){CCOPEN=d.open;return;}if(d.classList&&d.classList.contains("nrec")){const id=d.dataset.nid;if(d.open&&!NOPEN.has(id)){NOPEN.add(id);{const x=C.find(y=>y.id==id);addRecent("n:"+id,x.c.n,x.s.code+" · "+x.s.grp+" (Lokum)");}const t=document.createElement("div");t.innerHTML=nagRec(C.find(x=>x.id==id));d.replaceWith(t.firstElementChild);}else if(!d.open)NOPEN.delete(id);return;}if(d.classList&&d.classList.contains("fmcat")){d.open?OPENC.add(d.dataset.c):OPENC.delete(d.dataset.c);}},true);
+$("#sout").addEventListener("click",e=>{if(e.target.closest(".fmback")){fcat="";FMSEL=null;drawScn();return;}const g=e.target.closest(".fmgo");if(g){FMSEL=+g.dataset.i;const f=FM[FMSEL];if(f[5].v)SOPEN.add("fm"+FMSEL);addRecent("f:"+f[1],f[1],FC[f[0]]+" (Lokum)");fcat="";scnSel=null;drawScn();$("#sout").scrollIntoView({behavior:"smooth",block:"start"});if(!W)setTimeout(()=>say("Isi <b>berat</b> dulu untuk kiraan dos ⚖️",5000),300);return;}const b=e.target.closest(".fmall");if(b){fcat=b.dataset.c;drawScn();window.scrollTo(0,0);}});
 function drawBmi(){const w=parseFloat($("#w").value),h=parseFloat($("#h").value);let t="";
  if(w>0&&h>=30){const b=w/((h/100)**2),bs=b.toFixed(1);
   if(AGE!=null?AGE>=18:SPOP==="adult"){const c=b<18.5?"Kurang berat badan":b<23?"Normal":b<27.5?"Berlebihan berat badan":"Obes";t=`BMI <b>${bs}</b> kg/m² – ${c} <span class="sub">(had Asia, CPG KKM)</span>`;}
@@ -1720,15 +1957,25 @@ $("#sq").addEventListener("input",()=>{scnSel=null;fcat="";FMSEL=null;drawScn();
 
 $("#spop").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;SPOP=b.dataset.p;grp=SPOP==="adult"?"Adult":"Paeds";sec="";drawSetup();fillSec();render();if(AGE!=null&&((SPOP==="paeds")!==(AGE<18))){AGE=null;$("#sage").value="";}DRUGS.forEach(D=>{if(!CI[D.id+"_u"])delete CI[D.id+"ind"]});drawBmi();drawScn();});
 $("#sout").addEventListener("click",e=>{
+ {const t=e.target;const rr=()=>{const y=window.scrollY;drawScn();window.scrollTo(0,y)};
+  const dl=t.closest(".dlink");if(dl){openDil(dl.dataset.dil);return;}
+  if(t.closest(".usave")){const box=t.closest(".udf"),d=udCollect(box);if(!d.name){modal("Nama diperlukan","Isi nama / jenama ubat.",[{t:"OK",cls:"pri"}]);return;}
+   const id=box.dataset.edit||("u"+Date.now());d.id=id;const ix=UD.findIndex(x=>x.id===id);ix>=0?UD[ix]=d:UD.push(d);udSave();udMerge();UEDIT=null;UOPEN=true;rr();say(`<b>${esc(d.name)}</b> disimpan! Cuba cari dalam Lokum 🔎`,5000);sfx("ding");return;}
+  if(t.closest(".ucancel")){UEDIT=null;rr();return;}
+  const ue=t.closest(".ued");if(ue){UEDIT=ue.dataset.ui;UOPEN=true;FMSEL=null;fcat="";$("#sq").value="";drawScn();setTimeout(()=>{const f=document.querySelector(".udf");if(f)f.scrollIntoView({behavior:"smooth",block:"start"})},50);return;}
+  const ux=t.closest(".udel");if(ux){const id=ux.dataset.ui,d=UD.find(x=>x.id===id);modal("Padam ubat?",`Padam <b>${esc(d?d.name:"")}</b> dari senarai ubat saya?`,[{t:"Batal"},{t:"Padam",cls:"pri",f:()=>{UD=UD.filter(x=>x.id!==id);udSave();udMerge();FMSEL=null;rr();}}]);return;}
+  if(t.closest(".uexp")){const code=JSON.stringify(UD);modal("Kod senarai ubat saya",`Salin kod ini dan hantar kepada rakan (WhatsApp). Mereka tekan <b>📥 Import kod</b>.<textarea class="ucode" readonly>${esc(code)}</textarea>`,[{t:"Salin",cls:"pri",f:()=>{try{navigator.clipboard.writeText(code)}catch(e){}}},{t:"Tutup"}]);return;}
+  if(t.closest(".uimp")){modal("Import senarai ubat",`Tampal kod di sini:<textarea class="ucode" id="uin"></textarea>`,[{t:"Batal"},{t:"Import",cls:"pri",f:()=>{try{const arr=JSON.parse(document.getElementById("uin").value);if(Array.isArray(arr)){arr.forEach(d=>{if(d&&d.name){d.id=d.id||("u"+Date.now()+Math.random());const ix=UD.findIndex(x=>x.id===d.id);ix>=0?UD[ix]=d:UD.push(d);}});udSave();udMerge();UOPEN=true;rr();}}catch(err){setTimeout(()=>modal("Kod tidak sah","Pastikan kod disalin penuh.",[{t:"OK",cls:"pri"}]),50);}}}]);return;}}
  {const rr=()=>{const y=window.scrollY;drawScn();window.scrollTo(0,y)};const dnb=e.target.closest(".dnb");if(dnb){dnbClick(dnb,rr);return;}const ob=e.target.closest(".orl");if(ob){orlClick(ob,rr);return;}
   const fn=e.target.closest(".fmn");if(fn){fmNameClick(fn,rr);return;}}
  const s=e.target.closest(".sd");if(s){const k=s.dataset.sk;SOPEN.has(k)?SOPEN.delete(k):SOPEN.add(k);if(SOPEN.has(k)&&/^fm\d+$/.test(k)){const f=FM[+k.slice(2)];addRecent("f:"+f[1],f[1],FC[f[0]]+" (Lokum)");}drawScn();return;}
  const n=e.target.closest(".nagl");if(n){scnSel=null;document.querySelector('.tab[data-t="nag"]').click();$("#q").value=n.dataset.nq;grp=SPOP==="adult"?"Adult":"Paeds";sec="";drawSetup();fillSec();selId=null;render(true);if(!lastList.length){grp="";drawSetup();render(true);}window.scrollTo(0,0);}
 });
-$("#sout").addEventListener("change",e=>{if(e.target.tagName==="SELECT"&&e.target.dataset.oz){CI[e.target.dataset.oz+"_u"]=1;ozInput(e);}});
+$("#sout").addEventListener("change",e=>{if(e.target.dataset&&(e.target.dataset.cc==="per"||e.target.dataset.cc==="dv")){CI["cc_"+e.target.dataset.cc]=e.target.value;const y=scrollY;drawScn();scrollTo(0,y);return;}if(e.target.tagName==="SELECT"&&e.target.dataset.oz){CI[e.target.dataset.oz+"_u"]=1;ozInput(e);}});
 $("#sout").addEventListener("input",e=>{if(e.target.tagName==="INPUT"&&e.target.dataset.oz)ozInput(e);
  const i=e.target;if(!i.matches||!i.matches(".cmg,.cml"))return;concIn(i);});
-$("#sout").addEventListener("input",e=>{const c=e.target.dataset&&e.target.dataset.fc;if(!c)return;CI[c]=e.target.value;const i=+c.slice(2,-2);const card=e.target.closest(".fmcalc");const t=document.createElement("div");t.innerHTML=fmCalc(FM[i],i);card.querySelector(".fmres").replaceWith(t.querySelector(".fmres"));});
+$("#sout").addEventListener("input",e=>{const c2=e.target.dataset&&e.target.dataset.cc;if(c2){CI["cc_"+c2]=e.target.value;const box=e.target.closest(".cc");const t=document.createElement("div");t.innerHTML=ccCard($("#sq").value.trim());box.querySelector(".ccr").replaceWith(t.querySelector(".ccr"));box.querySelector(".ccl").replaceWith(t.querySelector(".ccl"));return;}
+ const c=e.target.dataset&&e.target.dataset.fc;if(!c)return;CI[c]=e.target.value;const i=+c.slice(2,-2);const card=e.target.closest(".fmcalc");const t=document.createElement("div");t.innerHTML=fmCalc(FM[i],i);card.querySelector(".fmres").replaceWith(t.querySelector(".fmres"));});
 drawScn();
 
 
@@ -1749,7 +1996,7 @@ document.querySelectorAll("#vScn .combo").forEach(cb=>{
  cb.querySelector(".cbi").addEventListener("input",e=>cbFill(cb,e.target.value.trim()));
  cb.querySelector(".cbl").addEventListener("click",e=>{const o=e.target.closest(".cbo");if(!o)return;const v=o.dataset.v;cbOpen(cb,false);$("#sq").value="";
   if(cb.id==="cbS"){scnSel=v||null;fcat="";FMSEL=null;}
-  else{scnSel=null;if(!v){fcat="";FMSEL=null;}else if(v[0]==="#"){FMSEL=+v.slice(1);fcat="";}else{fcat=v;FMSEL=null;}}
+  else{scnSel=null;if(!v){fcat="";FMSEL=null;}else if(v[0]==="#"){FMSEL=+v.slice(1);fcat="";if(FM[FMSEL][5].v)SOPEN.add("fm"+FMSEL);}else{fcat=v;FMSEL=null;}}
   drawScn();$("#sout").scrollIntoView({behavior:"smooth",block:"start"});});});
 document.addEventListener("click",e=>{if(!e.target.closest(".combo"))document.querySelectorAll(".combo .cbp").forEach(x=>x.hidden=true);});
 
