@@ -590,6 +590,24 @@ details.scn>summary::after{content:" ▾";font-weight:900;font-size:18px}details
 .udf label{display:grid;gap:3px;font-size:12.5px;font-weight:800}.udf label i{font-weight:500;color:var(--mut)}.udf input,.udf select{width:100%}
 .udi{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px dashed #ccc;padding:6px 0}.udi .seg{margin-left:auto}
 .ucode{width:100%;min-height:110px;margin-top:8px;font-family:ui-monospace,monospace;font-size:11px;border:1.5px solid var(--k);border-radius:8px}
+
+.ccst{display:flex;gap:8px;align-items:flex-start;margin:14px 0 6px}.ccst b{font-size:15px}
+.ccin{width:100%;font-size:16px}
+.ccrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.ccrow label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:800;justify-content:flex-end}.ccrow input{width:100%}
+.ccs{margin-top:8px;padding:9px 10px;border:1.5px solid var(--k);border-radius:10px;background:#E8F0FF;font-size:13.5px}.ccs.ok{background:var(--grn2)}.ccs.no{background:#FFF3B8}
+.ccs .chip{margin-top:6px}
+.recbox{margin-top:12px;background:#fff;border:1.5px solid var(--k);border-radius:14px;box-shadow:var(--s4);padding:10px 12px;border-left:8px solid var(--grn)}
+.rech{font-family:var(--cf);font-size:21px;letter-spacing:.8px}
+.recr{display:grid;gap:2px;width:100%;text-align:left;font:inherit;background:none;border:0;border-top:1px dashed #ccc;padding:9px 4px;cursor:pointer;color:var(--ink)}
+.recr:hover{background:#FFF3B8}.recr .rt{font-size:13px}.recr .rr{font-size:14.5px;color:#0B5D2A}
+
+.ccopts{display:grid;gap:6px;margin-top:6px}
+.ccop{display:grid;gap:2px;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--k);border-radius:12px;padding:9px 11px;cursor:pointer;color:var(--ink);box-shadow:var(--s2)}
+.ccop.on{background:var(--yel);box-shadow:3px 3px 0 var(--acc)}.ccop .cos{font-size:11.5px;font-weight:800;color:var(--blu)}.ccop .cot{font-size:13px;color:var(--mut)}
+.ccop.man{border-style:dashed}
+.ccop{padding:7px 10px;gap:1px}.cl1{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.ccop .cos{font-size:14px}.ccop .cot{font-size:12.5px}
+.ccopts{gap:5px}.ccff{margin:6px 0 4px}
+.cc{display:flex;flex-direction:column;align-items:stretch}.cc>.seg{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1476,7 +1494,7 @@ const FM=[
 ["asma","Zenmolin (salbutamol 2 mg)","Tablet","1–2 tds","SABA",{v:"sal",k:"salbutamol ventolin"}],
 ["asma","Singulair (montelukast) 4 mg granule / 4 mg chewable / 5 mg / 10 mg","Tablet/granul","1 on","LTRA. 4 mg granul 1–2 thn; 4 mg chewable 2–5 thn; 5 mg 6–14 thn; 10 mg ≥15 thn",{k:"montelukast"}],
 ["asma","Dhatelin sirap (terbutaline 1.5 mg/5 ml)","Sirap","2.5 ml/10 kg tds","",{p10:[2.5,2.5,0.3,"tds"],k:"terbutaline bricanyl"}],
-["asma","Ventolin sirap (salbutamol)","Sirap","2.5 ml/10 kg tds","Senarai tulis 1 mg/5 ml – semak kekuatan botol (lazim 2 mg/5 ml)",{v:"sal",k:"salbutamol"}],
+["asma","Ventolin sirap (salbutamol)","Sirap","2.5 ml/10 kg tds","Senarai tulis 1 mg/5 ml – semak kekuatan botol (lazim 2 mg/5 ml)",{v:"sal",p10:[2.5,2.5,null,"tds"],k:"salbutamol"}],
 ["asma","Seretide evohaler 25/50 & 25/125","Inhaler","1–2 sedutan bd","Salmeterol 25 mcg + fluticasone 50/125 mcg",{k:"salmeterol fluticasone"}],
 ["asma","Ventolin evohaler (salbutamol MDI)","Inhaler","1–2 sedutan tds–qds","Asma akut paeds: lihat dos disahkan (MDI + spacer)",{v:"mdi",k:"salbutamol mdi inhaler"}],
 ["asma","Atrovent (ipratropium) nebuliser","Nebuliser","0.125–0.25 ml/10 kg","Antikolinergik",{p10:[0.125,0.25,null,"setiap nebulisasi"],k:"ipratropium"}],
@@ -1553,6 +1571,14 @@ const FM=[
 ["abx","Moxipen (amoxicillin 250 mg)","Kapsul","2–4 tds","",{k:"amoxicillin amoxil"}],
 ["abx","Tidact (clindamycin 150 mg)","Kapsul","2 tds","Selulitis jika alahan penisilin",{k:"clindamycin dalacin"}],
 ["abx","Unasyn (ampicillin-sulbactam)","Tablet","2 bd","",{k:"sultamicillin unasyn"}],
+["abx","Erythromycin sirap (ethylsuccinate 200 mg/5 ml)","Sirap","40–50 mg/kg/hari dibahagi 2 (max 800 mg setiap kali)","Alternatif alahan penisilin: AOM, faringitis, CAP, rhinosinusitis (NAG Paeds).",{mk:{lo:40,hi:50,per:"day",div:[2]},src:"NAG KKM Paeds – B.",k:"erythromycin erythrocin syrup sirap macrolide"}],
+["abx","Cloxacillin sirap (125 mg/5 ml)","Sirap","50–100 mg/kg/hari dibahagi 4 (max 2 g/hari)","Impetigo, selulitis, abses ringan (NAG Paeds). Perut kosong.",{mk:{lo:50,hi:100,per:"day",div:[4],maxDay:2000},src:"NAG KKM Paeds – B.",k:"cloxacillin flucloxacillin syrup sirap"}],
+["abx","Co-trimoxazole sirap (Bactrim: TMP 40 mg + SMX 200 mg /5 ml)","Sirap","8–12 mg/kg/hari (TMP) dibahagi 2 (max 320 mg TMP/hari)","Kira ikut TRIMETHOPRIM – isi kekuatan 40 mg / 5 ml. Elak G6PD & <6 minggu.",{mk:{lo:8,hi:12,per:"day",div:[2],maxDay:320},conc:[40,5],src:"NAG KKM Paeds – B (abses, ISK).",k:"bactrim septrin cotrimoxazole trimethoprim sulfamethoxazole syrup sirap"}],
+["abx","Metronidazole sirap (200 mg/5 ml)","Sirap","15 mg/kg/hari dibahagi 3 (max 400 mg setiap kali) – giardiasis","Rasa pahit; elak alkohol (remaja).",{mk:{lo:15,hi:15,per:"day",div:[3]},src:"NAG KKM Paeds – B (giardiasis).",k:"metronidazole flagyl syrup sirap"}],
+["abx","Phenoxymethylpenicillin / Pen V sirap (125 mg/5 ml, 250 mg/5 ml)","Sirap","25–50 mg/kg/hari dibahagi 4 (max 2 g/hari) – faringitis strep","Profilaksis: 125 mg bd (<5 thn) / 250 mg bd.",{mk:{lo:25,hi:50,per:"day",div:[4],maxDay:2000},src:"NAG KKM Paeds – B (tonsillitis / faringitis GAS).",k:"penicillin v phenoxymethylpenicillin pen v syrup sirap"}],
+["abx","Nitrofurantoin sirap (25 mg/5 ml)","Sirap","1 mg/kg setiap 6 jam ATAU 2 mg/kg setiap 12 jam (max 100 mg setiap kali)","ISK bawah sahaja (bukan pyelonephritis). Profilaksis: 1–2 mg/kg nocte.",{mk:{lo:1,hi:1,per:"dose",maxDose:100},src:"NAG KKM Paeds – B (ISK bawah).",k:"nitrofurantoin macrodantin syrup sirap uti"}],
+["vir","Oseltamivir sirap (Tamiflu 6 mg/ml)","Sirap","3–3.5 mg/kg setiap kali, 2 kali sehari × 5 hari (ikut umur – lihat NAG)","≥1 thn: ≤15 kg 30 mg, 15–23 kg 45 mg, 23–40 kg 60 mg, >40 kg 75 mg bd.",{mk:{lo:3,hi:3.5,per:"dose",maxDose:75},conc:[6,1],src:"NAG KKM Paeds – B (influenza).",k:"oseltamivir tamiflu syrup sirap influenza"}],
+["abx","Zinnat sirap (cefuroxime 125 mg/5 ml)","Sirap","30 mg/kg/hari dibahagi 2 (max 1 g/hari; ISK max 500 mg/hari)","Ambil bersama makanan. AOM, rhinosinusitis, ISK bawah (NAG Paeds).",{mk:{lo:30,hi:30,per:"day",div:[2],maxDay:1000},conc:[125,5],src:"NAG KKM Paeds – B (AOM / rhinosinusitis / ISK bawah).",k:"cefuroxime zinnat syrup sirap cephalosporin"}],
 ["abx","Zinnat (cefuroxime 250 mg)","Tablet","1–2 bd","500 mg bd respiratori",{k:"cefuroxime"}],
 ["abx","Zithromax (azithromycin 250 mg)","Tablet","2–4 stat + 1–2 om","CAP: 500 mg stat + 250 mg × 4 hari atau 500 mg × 3 hari; NGU 1 g stat",{k:"azithromycin macrolide"}],
 ["abx","Amoxicillin sirap (125 mg/5 ml, 250 mg/5 ml)","Sirap","20–50 mg/kg/hari dalam 3 dos","NAG paeds guna dos lebih tinggi untuk sesetengah keadaan (cth AOM 80–90 mg/kg/hari) – semak tab NAG",{mk:{lo:20,hi:50,per:"day",div:[3]},k:"amoxicillin amoxil syrup"}],
@@ -1566,6 +1592,8 @@ const FM=[
 ["vir","Zoral (acyclovir 200 mg)","Tablet","1 tab 5×/hari","Herpes simplex; min 1 minggu",{k:"acyclovir zovirax herpes"}],
 ["vir","Zoral (acyclovir 800 mg)","Tablet","1 tab 5×/hari × min 1 minggu","Varicella/zoster; ideal dalam 24 jam ruam",{k:"acyclovir zoster cacar"}],
 ["vir","Zoraxin (acyclovir sirap 200 mg/5 ml)","Sirap","20 mg/kg 4×/hari × 5 hari (max 800 mg qds)","Varicella paeds berisiko; mula dalam 24 jam",{mk:{lo:20,hi:20,per:"dose",maxDose:800},k:"acyclovir syrup cacar varicella"}],
+["vir","Valtrex (valaciclovir 500 mg)","Tablet","Herpes genital: 1 g bd 7–10 hari (episod pertama); 500 mg bd 3 hari (berulang). Zoster: 1 g tds 7 hari","Prodrug acyclovir – lebih jarang diambil.",{src:"NAG KKM Dewasa (A13/A14) & label produk.",k:"valacyclovir valaciclovir valtrex herpes zoster kayap",info:{u:"Herpes simplex (genital/labial), herpes zoster.",a:"Kurangkan dos dalam CKD; pastikan hidrasi.",r:"CrCl 30–49: zoster 1 g bd; 10–29: 1 g od; <10: 500 mg od.",s:"Sakit kepala, loya; jarang – neurotoksik dalam CKD/warga emas."}}],
+["vir","Acyclovir 400 mg","Tablet","Herpes genital/labial: 400 mg tds 7–10 hari; supresi: 400 mg bd","Zoster/varicella dewasa: 800 mg 5×/hari 7 hari (guna Zoral 800).",{src:"NAG KKM Dewasa (A13/A14).",k:"acyclovir aciclovir zovirax herpes"}],
 ["vir","Aldara (imiquimod 5%)","Topikal","1 sachet/malam","Molluscum contagiosum, 4 minggu",{k:"imiquimod molluscum"}],
 ["vir","Zoral krim (acyclovir 5%)","Topikal","5×/hari","",{k:"acyclovir cream"}],
 // ---- antifungal ----
@@ -1691,7 +1719,7 @@ const FM=[
 ["muco","Zecuf (herba: daun ivy, thyme, licorice, adhatoda vasica)","Sirap","Dewasa: 5–10 ml (1–2 sudu teh) tds. Kanak-kanak ≥2 tahun: 2.5–5 ml (½–1 sudu teh) tds","Herba, tanpa alkohol / sedatif.",{w:"Bukan untuk bayi bawah 2 tahun.",src:"Maklumat produk dari laman farmasi dalam talian (2026) – sentiasa semak label botol sebenar.",k:"zecuf herba batuk kering kahak",info:{u:"Batuk kering & berkahak, sakit tekak.",a:"<2 tahun. Licorice – berhati-hati hipertensi / hipokalemia jika diambil lama.",r:"Tiada data – tiada pelarasan biasa.",s:"Ketidakselesaan perut ringan, alahan."}}]
 ];
 /* ---- carian ubat: singkatan / jenama ---- */
-const ABR={propan:"prospan",herbion:"herbion",zecuf:"zecuf",uphadyl:"uphadyl",pcm:"paracetamol",panadol:"paracetamol",cpm:"chlorpheniramine",piriton:"chlorpheniramine",mmt:"antasid",antacid:"antasid",gaviscon:"antasid",ors:"ors",ppi:"ppi",h2:"h2",nsaid:"nsaid",nsaids:"nsaid",abx:"antibiotik",antibiotic:"antibiotik",ab:"antibiotik",brufen:"ibuprofen",ponstan:"mefenamic",voltaren:"diclofenac",motilium:"domperidone",maxolon:"metoclopramide",stemetil:"prochlorperazine",buscopan:"hyoscine",imodium:"loperamide",dulcolax:"bisacodyl",bisolvon:"bromhexine",zyrtec:"cetirizine",ctz:"cetirizine",clarityne:"loratadine",ventolin:"salbutamol",augmentin:"augmentin",amoxil:"amoxicillin",amox:"amoxicillin",zithro:"azithromycin",azith:"azithromycin",cefu:"cefuroxime",keflex:"cephalexin",flagyl:"metronidazole",zovirax:"acyclovir",acv:"acyclovir",tamiflu:"oseltamivir",zentel:"albendazole",losec:"omeprazole",pred:"prednisolone",mucolytic:"mukolitik",mukolitik:"mukolitik",kahak:"mukolitik",phlegm:"mukolitik",dmp:"dextromethorphan",nac:"acetylcysteine",gtn:"gtn",hct:"hct",statin:"statin",ocp:"ocp",vit:"vitamin",lasix:"frusemide",kcl:"kcl",lignocaine:"lignocaine",lidocaine:"lignocaine",la:"lignocaine",steroid:"steroid",cream:"topikal",krim:"topikal",salap:"topikal",eye:"mata",ear:"telinga",injection:"suntikan",inj:"suntikan",inhaler:"inhaler",neb:"nebuliser",syrup:"sirap",syr:"sirap",supp:"suppositori",kolik:"kolik",colic:"kolik",lampin:"lampin",cacing:"cacing",worm:"cacing",kutu:"kutu",scabies:"scabies"};
+const ABR={propan:"prospan",herbion:"herbion",zecuf:"zecuf",uphadyl:"uphadyl",pcm:"paracetamol",panadol:"paracetamol",cpm:"chlorpheniramine",piriton:"chlorpheniramine",mmt:"antasid",antacid:"antasid",gaviscon:"antasid",ors:"ors",ppi:"ppi",h2:"h2",nsaid:"nsaid",nsaids:"nsaid",abx:"antibiotik",antibiotic:"antibiotik",ab:"antibiotik",brufen:"ibuprofen",ponstan:"mefenamic",voltaren:"diclofenac",motilium:"domperidone",maxolon:"metoclopramide",stemetil:"prochlorperazine",buscopan:"hyoscine",imodium:"loperamide",dulcolax:"bisacodyl",bisolvon:"bromhexine",zyrtec:"cetirizine",ctz:"cetirizine",clarityne:"loratadine",ventolin:"salbutamol",augmentin:"augmentin",amoxil:"amoxicillin",amox:"amoxicillin",zithro:"azithromycin",azith:"azithromycin",cefu:"cefuroxime",keflex:"cephalexin",flagyl:"metronidazole",zovirax:"acyclovir",aciclovir:"acyclovir",valtrex:"valacyclovir",valaciclovir:"valacyclovir",acv:"acyclovir",tamiflu:"oseltamivir",zentel:"albendazole",losec:"omeprazole",pred:"prednisolone",mucolytic:"mukolitik",mukolitik:"mukolitik",kahak:"mukolitik",phlegm:"mukolitik",dmp:"dextromethorphan",nac:"acetylcysteine",gtn:"gtn",hct:"hct",statin:"statin",ocp:"ocp",vit:"vitamin",lasix:"frusemide",kcl:"kcl",lignocaine:"lignocaine",lidocaine:"lignocaine",la:"lignocaine",steroid:"steroid",cream:"topikal",krim:"topikal",salap:"topikal",eye:"mata",ear:"telinga",injection:"suntikan",inj:"suntikan",inhaler:"inhaler",neb:"nebuliser",syrup:"sirap",syr:"sirap",supp:"suppositori",kolik:"kolik",colic:"kolik",lampin:"lampin",cacing:"cacing",worm:"cacing",kutu:"kutu",scabies:"scabies"};
 const SYMX={uti:"urinari",tinggi:"kardiovaskular",kurang:"iron besi",darah:"",migraine:"migrain ergotamine triptan",migrain:"migrain",toothache:"nsaid paracetamol",gigi:"nsaid paracetamol",stomachache:"antispasmodik",perut:"antispasmodik antasid",pening:"vertigo cinnarizine",vertigo:"vertigo cinnarizine",ulser:"ppi antasid",ulcer:"ppi antasid",lelah:"asma",semput:"asma",itchy:"antihistamin",gatal:"antihistamin",kurap:"antifungal clotrimazole",tinea:"antifungal clotrimazole",panau:"antifungal",kudis:"scabies",fungal:"antifungal",kulat:"antifungal",wound:"mupirocin fusidic",luka:"mupirocin fusidic",bisul:"mupirocin fusidic cloxacillin",abscess:"cloxacillin cephalexin",kencing:"urinari",urine:"urinari",keputihan:"pessary clotrimazole metronidazole",discharge:"pessary metronidazole",fits:"diazepam",seizure:"diazepam",sawan:"diazepam",hypertension:"kardiovaskular",ht:"kardiovaskular",bp:"kardiovaskular",manis:"diabetes",dm:"diabetes",kolesterol:"lipid statin",cholesterol:"lipid statin",sendi:"nsaid",arthritis:"nsaid",belakang:"nsaid orphenadrine",backache:"nsaid orphenadrine",otot:"nsaid orphenadrine ketoprofen",myalgia:"nsaid paracetamol",terseliuh:"nsaid ketoprofen",sprain:"nsaid ketoprofen",bengkak:"nsaid",conjunctivitis:"mata",merah:"mata",otitis:"telinga",tidur:"zolpidem zopiclone",insomnia:"zolpidem zopiclone",anxiety:"diazepam bromazepam alprazolam",depression:"fluoxetine ssri amitriptyline",murung:"fluoxetine ssri",anemia:"iron besi",anaemia:"iron besi",period:"norethisterone mefenamic",haid:"norethisterone mefenamic",dysmenorrhea:"mefenamic nsaid",senggugut:"mefenamic nsaid",pregnant:"methyldopa folic",hamil:"methyldopa folic",chickenpox:"acyclovir",cacar:"acyclovir",kayap:"acyclovir",shingles:"acyclovir",zoster:"acyclovir",herpes:"acyclovir",fluconazole:"antifungal",demam:"paracetamol",fever:"paracetamol",dengue:"paracetamol",denggi:"paracetamol",selsema:"antihistamin",flu:"antihistamin oseltamivir",sakit:"",tak:"",boleh:""};
 const FSTOP=new Set(["ubat","untuk","dan","yang","the","for","of","drug","dos","dose","berapa","nak","bagi","utk"]);
 
@@ -1703,12 +1731,16 @@ const A12_RE=/codeine|paceco|tramadol|pengesic|tramal|loperamide 2 mg/i;
 function kidOf(f){if(A12_RE.test(f[1]))return "a12";if(NP_CAT.has(f[0])||NP_RE.test(f[1]))return "np";if(A2_RE.test(f[1]))return "a2";return "";}
 const ADK=f=>/Sirap|Suppositori/.test(f[2])&&(f[5].p10||f[5].mk||f[5].pk)&&!/lactulose|dhatulose|dhalumag|carminative|zoraxin/i.test(f[1]);
 function blk(f){if(SPOP!=="paeds")return !!ADK(f);const k=kidOf(f);return k==="np"||(k==="a12"&&(AGE==null||AGE<12))||(k==="a2"&&AGE!=null&&AGE<2);}
-function kidTag(f){if(SPOP!=="paeds")return ADK(f)?`<span class="kno">✕ Formulasi kanak-kanak</span>`:"";const k=kidOf(f);
+function kidTag(f){return kidTag0(f)+(SPOP==="paeds"&&AGE!=null&&AGE<6&&isTab(f)&&!blk(f)?`<span class="ka2">💊 Tablet – pilih sirap untuk &lt;6 thn</span>`:"");}
+function kidTag0(f){if(SPOP!=="paeds")return ADK(f)?`<span class="kno">✕ Formulasi kanak-kanak</span>`:"";const k=kidOf(f);
  if(k==="np")return `<span class="kno">✕ Tidak sesuai kanak-kanak</span>`;
  if(k==="a12")return blk(f)?`<span class="kno">✕ Bawah 12 tahun${AGE==null?" (isi umur)":""}</span>`:`<span class="ka2">⚠ ≥12 tahun sahaja</span>`;
  if(k==="a2")return blk(f)?`<span class="kno">✕ Bawah 2 tahun</span>`:AGE==null?`<span class="ka2">⚠ Tidak &lt;2 tahun</span>`:"";return"";}
 function kidCls(f){return blk(f)?" kgrey":"";}
-const kidSort=a=>[...a].sort((x,y)=>blk(x.x)-blk(y.x));
+const isLiq=f=>/sirap|granul|sachet|supp|titis|drop/i.test(f[2]),isTab=f=>/tablet|kapsul|lozenge/i.test(f[2])&&!isLiq(f);
+const fRank=f=>SPOP==="paeds"&&(AGE==null||AGE<12)?(isLiq(f)?0:isTab(f)?2:1):0;
+const kidSort=a=>[...a].sort((x,y)=>blk(x.x)-blk(y.x)||fRank(x.x)-fRank(y.x));
+let FMF=null;
 function fmHay(f){return (f[1]+" "+f[2]+" "+f[3]+" "+f[4]+" "+FC[f[0]]+" "+f[0]+" "+(f[5].k||"")).toLowerCase();}
 function dHay(D){return (D.id+" "+D.nm+" "+D.cls).toLowerCase();}
 function qTerms(q){return q.toLowerCase().split(/[\s,\/]+/).filter(w=>w&&!FSTOP.has(w)&&SYMX[w]!=="").map(w=>[w,ABR[w],...(SYMX[w]?SYMX[w].split(" "):[])].filter(Boolean));}
@@ -1724,10 +1756,10 @@ function fmCalc(f,i){const o=f[5];if(!W)return `<div class="srcl">Masukkan berat
  if(o.mk){const m=o.mk;let lo=m.lo*W,hi=m.hi*W,cap="";if(m.maxDay&&hi>m.maxDay){hi=m.maxDay;if(lo>hi)lo=hi;cap=` (had ${m.maxDay} mg/hari)`;}
   if(m.maxDose&&hi>m.maxDose){hi=m.maxDose;if(lo>hi)lo=hi;cap=` (had ${m.maxDose} mg/dos)`;}
   const rng=(a,b)=>fmN(a)+(b!==a?"–"+fmN(b):"");
-  if(o.conc&&CI["fm"+i+"cm"]==null){CI["fm"+i+"cm"]=String(o.conc[0]);CI["fm"+i+"cv"]=String(o.conc[1]);}const sp=splitConc(CI["fm"+i+"cm"],CI["fm"+i+"cv"]??5),k=sp.mg&&sp.ml?sp.ml/sp.mg:null;
+  const nc=!o.conc&&f[1].match(/([\d.]+)\s*mg\s*\/\s*([\d.]+)\s*ml/i);if(nc&&CI["fm"+i+"cm"]==null){CI["fm"+i+"cm"]=nc[1];CI["fm"+i+"cv"]=nc[2];}if(o.conc&&CI["fm"+i+"cm"]==null){CI["fm"+i+"cm"]=String(o.conc[0]);CI["fm"+i+"cv"]=String(o.conc[1]);}const sp=splitConc(CI["fm"+i+"cm"],CI["fm"+i+"cv"]??5),k=sp.mg&&sp.ml?sp.ml/sp.mg:null;
   let lines=[];
-  if(m.per==="day"){lines.push(`${rng(lo,hi)} mg/hari${cap}`);(m.div||[]).forEach(d=>lines.push(`÷ ${d} = <b>${rng(lo/d,hi/d)} mg/dos</b>${k?` → <span class="mlb">${rng(lo/d*k,hi/d*k)} ml</span>`:""}`));}
-  else{lines.push(`<b>${rng(lo,hi)} mg/dos</b>${cap}${k?` → <span class="mlb">${rng(lo*k,hi*k)} ml</span>`:""}`);if(m.maxDayKg)lines.push(`Max sehari: ${fmN(m.maxDayKg*W)} mg`);}
+  if(m.per==="day"){lines.push(`Jumlah sehari: ${rng(lo,hi)} mg${cap}`);(m.div||[]).forEach(d=>lines.push(`Bahagi ${d} kali sehari → <b>${rng(lo/d,hi/d)} mg setiap kali</b>${k?` = <span class="mlb">${rng(lo/d*k,hi/d*k)} ml</span>`:""}`));}
+  else{lines.push(`<b>${rng(lo,hi)} mg setiap kali</b>${cap}${k?` = <span class="mlb">${rng(lo*k,hi*k)} ml</span>`:""}`);if(m.maxDayKg)lines.push(`Max sehari: ${fmN(m.maxDayKg*W)} mg`);}
   h+=`<div class="fmres">Untuk ${W} kg: ${lines.join("<br>")}${k?"":`<div class="srcl">Isi kepekatan botol untuk kiraan ml.</div>`}</div><div class="fmc">Kepekatan: <input type="text" inputmode="decimal" enterkeyhint="done" data-fc="fm${i}cm" value="${esc(CI["fm"+i+"cm"]??"")}" placeholder="mg"> mg / <input inputmode="decimal" data-fc="fm${i}cv" value="${esc(CI["fm"+i+"cv"]??"5")}" placeholder="ml"> ml <span class="sub">(staf isi ikut botol)</span></div>`;}
  return h;}
 
@@ -1865,27 +1897,127 @@ function nagAll(){const l=nagOut();const secs=[...new Set(l.map(x=>x.s.code))];
   secs.map(sc=>{const xs=l.filter(x=>x.s.code===sc);return `<div class="gl" style="margin-top:12px">${esc(sc)} · ${esc(xs[0].s.title)}</div>`+xs.map(nagRec).join("")}).join("");}
 
 /* ---- kalkulator ubat tiada dalam senarai ---- */
+/* rujukan dos pediatrik umum untuk ubat yang tiada dalam senarai */
+const REFD=[
+ [/acyclovir|aciclovir|zovirax|zoraxin/i,{n:"Acyclovir – rawatan cacar air (varicella)",lo:20,hi:20,per:"dose",f:4,mx:800,t:"20 mg/kg/dos 4 kali sehari × 5 hari (max 800 mg/dos); mula dalam 24 jam ruam – kanak-kanak berisiko"}],
+ [/cefuroxime|zinnat|zinacef/i,{n:"Cefuroxime axetil (sirap)",lo:30,hi:30,per:"day",f:2,mx:500,t:"30 mg/kg/hari dibahagi 2 (max 1 g/hari; ISK max 500 mg/hari) – NAG Paeds"}],
+ [/erythromycin|erythrocin/i,{n:"Erythromycin",lo:40,hi:50,per:"day",f:2,mx:800,t:"40–50 mg/kg/hari dibahagi 2 (max 800 mg/dos) – NAG Paeds"}],
+ [/cefaclor|ceclor/i,{n:"Cefaclor",lo:20,hi:40,per:"day",f:3,mx:333,t:"20–40 mg/kg/hari ÷ 3 (max 1 g/hari)"}],
+ [/cefixime|suprax/i,{n:"Cefixime",lo:8,hi:8,per:"day",f:2,mx:200,t:"8 mg/kg/hari ÷ 1–2 (max 400 mg/hari)"}],
+ [/penicillin v|phenoxymethyl|pen v/i,{n:"Phenoxymethylpenicillin (Pen V)",lo:12.5,hi:12.5,per:"dose",f:4,mx:500,t:"12.5 mg/kg/dos qds (max 500 mg/dos)"}],
+ [/trimethoprim(?!.*sulfa)/i,{n:"Trimethoprim",lo:4,hi:4,per:"dose",f:2,mx:200,t:"4 mg/kg/dos bd (max 200 mg/dos)"}],
+ [/fluconazole|diflucan/i,{n:"Fluconazole",lo:3,hi:6,per:"dose",f:1,mx:400,t:"3–6 mg/kg sekali sehari (max 400 mg)"}],
+ [/diphenhydramine|benadryl/i,{n:"Diphenhydramine",lo:1,hi:1,per:"dose",f:3,mx:25,t:"1 mg/kg/dos 6–8 jam (kanak-kanak ≥2 thn; max 25 mg/dos)"}],
+ [/hydroxyzine|atarax/i,{n:"Hydroxyzine",lo:0.5,hi:0.5,per:"dose",f:3,mx:25,t:"0.5 mg/kg/dos 8 jam sekali (max 25 mg/dos)"}],
+ [/dexamethasone|dexa/i,{n:"Dexamethasone (croup)",lo:0.15,hi:0.6,per:"dose",f:1,mx:10,t:"Croup: 0.15–0.6 mg/kg dos tunggal (max 10 mg)"}],
+ [/ferrous|iron|besi/i,{n:"Zat besi (elemental)",lo:3,hi:6,per:"day",f:2,mx:100,t:"3–6 mg/kg/hari zat besi ELEMENTAL ÷ 1–3 (semak mg elemental pada label)"}],
+ [/nitrofurantoin/i,{n:"Nitrofurantoin",lo:1,hi:1,per:"dose",f:4,mx:100,t:"ISK bawah: 1 mg/kg/dos 6 jam sekali atau 2 mg/kg/dos 12 jam sekali (max 100 mg/dos) – NAG Paeds"}],
+ [/metronidazole|flagyl/i,{n:"Metronidazole",lo:15,hi:15,per:"day",f:3,mx:400,t:"Giardiasis: 15 mg/kg/hari dibahagi 3 (max 400 mg/dos) – NAG Paeds"}]];
+function ccMatch(nm){const n=(nm||"").trim();if(n.length<3)return{};const nl=n.toLowerCase(),ok=f=>!/Topikal|Titis|Salap|Pessary/.test(f[2])&&!["eye","ear","skin"].includes(f[0]);
+ let fm=FM.findIndex(f=>ok(f)&&f[1].toLowerCase().startsWith(nl));if(fm<0)fm=FM.findIndex(f=>ok(f)&&f[1].toLowerCase().includes(nl));if(fm<0)fm=FM.findIndex(f=>ok(f)&&(f[5].k||"").toLowerCase().includes(nl));
+ const rf=REFD.find(r=>r[0].test(n));return{fm,rf:rf&&rf[1]};}
+const CCFREQ=[[1,"od – 1×/hari"],[2,"bd – 2×/hari"],[3,"tds – 3×/hari"],[4,"qds – 4×/hari"],[6,"4 jam – 6×/hari"]];
+function ccSug(nm){const m=ccMatch(nm);let h="";
+ if(m.fm>=0)h+=`<div class="ccs ok">✅ <b>${esc(FM[m.fm][1])}</b> ada dalam senarai MEDORA. <button class="chip ccopen" data-i="${m.fm}">Buka kad ubat ›</button></div>`;
+ if(m.rf)h+=`<div class="ccs">💡 <b>Dos rujukan umum – ${esc(m.rf.n)}:</b> ${esc(m.rf.t)} <button class="chip on ccuse" type="button">Guna dos ini</button><div class="srcl">Rujukan umum pediatrik – sahkan dengan BNFc / FUKKM sebelum beri.</div></div>`;
+ if(nm&&nm.trim().length>=3&&m.fm<0&&!m.rf)h+=`<div class="ccs no">Tiada dos rujukan dalam app untuk "<b>${esc(nm)}</b>". Semak sumber di bawah, kemudian isi langkah 2–5.</div>`;
+ return `<div class="ccsug">${h}</div>`;}
+
+/* ---- pilihan dos daripada NAG (dihurai automatik) ---- */
+const GENMAP={valtrex:"valacyclovir",valaciclovir:"valacyclovir",aciclovir:"acyclovir",augmentin:"amoxicillin/clavulanate","co-amoxiclav":"amoxicillin/clavulanate",amocla:"amoxicillin/clavulanate",bactrim:"trimethoprim/sulfamethoxazole",septrin:"trimethoprim/sulfamethoxazole",cotrimoxazole:"trimethoprim/sulfamethoxazole",zinnat:"cefuroxime",klacid:"clarithromycin",zithromax:"azithromycin",flagyl:"metronidazole","pen v":"phenoxymethylpenicillin","penicillin v":"phenoxymethylpenicillin",penicillin:"phenoxymethylpenicillin",keflex:"cephalexin",celexin:"cephalexin",felexin:"cephalexin",tamiflu:"oseltamivir",zovirax:"acyclovir",zoraxin:"acyclovir",moxipen:"amoxicillin",amoxil:"amoxicillin",erythrocin:"erythromycin",dalacin:"clindamycin",tidact:"clindamycin"};
+function nagParse(dose){const t=dose.replace(/,(?=\d{3})/g,"");let m,o=null;
+ const mx=t.match(/max\s*([\d.]+)\s*(g|mg)\s*(?:\(?\w*\)?\s*)?\/\s*(day|dose)/i);
+ if((m=t.match(/([\d.]+)(?:\s*[-–]\s*([\d.]+))?\s*mg\/kg\/day[^;]*?in\s*(\d+)(?:\s*[-–]\s*\d+)?\s*divided/i)))o={per:"day",lo:+m[1],hi:+(m[2]||m[1]),div:+m[3]};
+ else if((m=t.match(/([\d.]+)(?:\s*[-–]\s*([\d.]+))?\s*mg\/kg\/day[^;]*?(q24h|once daily|daily)/i)))o={per:"day",lo:+m[1],hi:+(m[2]||m[1]),div:1};
+ else if((m=t.match(/([\d.]+)(?:\s*[-–]\s*([\d.]+))?\s*mg\/kg\/dose[^;]*?q(\d+)h/i)))o={per:"dose",lo:+m[1],hi:+(m[2]||m[1]),div:Math.round(24/+m[3])};
+ else if((m=t.match(/([\d.]+)(?:\s*[-–]\s*([\d.]+))?\s*mg\/kg(?:\/dose)?\s*(?:\(\w+\)\s*)?PO/i)))o={per:"dose",lo:+m[1],hi:+(m[2]||m[1]),div:1};
+ if(o&&mx){let v=+mx[1]*(mx[2].toLowerCase()==="g"?1000:1);o.mx=mx[3].toLowerCase()==="day"?v/o.div:v;}
+ return o;}
+function bandOK(sub){if(!sub||sub==="-")return null;const t=sub.toLowerCase();let ok=null,m;const chk=v=>{ok=(ok===null?true:ok)&&v;};
+ if(W){if((m=t.match(/>?\s*([\d.]+)\s*-\s*([\d.]+)\s*kg/)))chk(W>+m[1]&&W<=+m[2]);else if((m=t.match(/≤\s*([\d.]+)\s*kg/)))chk(W<=+m[1]);else if((m=t.match(/>\s*([\d.]+)\s*kg/)))chk(W>+m[1]);}
+ if(AGE!=null){if((m=t.match(/<\s*(\d+)\s*months?/)))chk(AGE<+m[1]/12);else if((m=t.match(/(\d+)\s*-\s*(\d+)\s*months?/)))chk(AGE>=+m[1]/12&&AGE<(+m[2]+1)/12);else if((m=t.match(/(\d+)\s*-\s*(\d+)\s*yrs?/)))chk(AGE>=+m[1]&&AGE<+m[2]+1);}
+ return ok;}
+function nagOpts(n){const key=GENMAP[n]||n;let grp=SPOP==="adult"?"Adult":"Paeds";
+ const collect=g=>{const out={};C.forEach(x=>{if(x.s.grp!==g)return;[...x.c.p,...x.c.a].forEach(d=>{const dn=(d[1]||"").toLowerCase();if(!dn.includes(key))return;if(route(d[0],d[2])!=="po")return;
+  const k=d[1]+"|"+d[2]+"|"+d[0];(out[k]=out[k]||{drug:d[1],dose:d[2],sub:d[0],conds:[]}).conds.push(x.c.n.replace(/\s*\((child|paeds|children)\)/i,""));});});return out;};
+ let out=collect(grp),alt=false;if(!Object.keys(out).length){grp=grp==="Paeds"?"Adult":"Paeds";out=collect(grp);alt=true;}
+ const LOW=/m2|encephalitis|retinal|6 weeks|6 months|1 year|12 months|delivery/i,PRO=/proph|splenectomy|endocarditis|surgical|mcug/i,rk=r=>LOW.test(r.conds.join()+" "+r.dose)?2:PRO.test(r.conds.join())?1:0,CMN=/otitis|tonsil|pharyng|pneumonia|sinus|impetigo|cellulitis|cystitis|lower uti|abscess|influenza|pertussis/i;
+ return Object.values(out).sort((a,b)=>((a.drug.toLowerCase().split(" ")[0]===key?0:1)-(b.drug.toLowerCase().split(" ")[0]===key?0:1))||(rk(a)-rk(b))||((CMN.test(b.conds.join())?1:0)-(CMN.test(a.conds.join())?1:0))||(b.conds.length-a.conds.length)).map(r=>{const p=nagParse(r.dose);const lab=[...new Set(r.conds)].slice(0,3).join(", ")+(r.conds.length>3?` +${r.conds.length-3}`:"");
+  const sub=r.sub&&r.sub!=="-"?r.sub+" · ":"",src=alt?`📘 NAG (${grp==="Adult"?"Dewasa":"Paeds"})`:"📘 NAG",fm=grp==="Adult"?"tab":"liq",star=bandOK(r.sub)===true;
+  const fxm=!p&&r.dose.match(/^([\d.]+)\s*(mg|g)\s+PO\s+(q(\d+)h|once daily|daily|stat|single)?/i);
+  if(fxm){const mg=+fxm[1]*(fxm[2].toLowerCase()==="g"?1000:1),q=fxm[4]?Math.round(24/+fxm[4]):1;return {src,drug:r.drug,lab:sub+lab,fm,star,kind:"fx",mg:[mg],t:r.dose,fq:q>1?`${q} kali sehari`:"",ref:"NAG KKM – "+lab,nag:1};}
+  return p?{src,drug:r.drug,lab:sub+lab,fm,star,kind:"mk",mk:p.lo,mkhi:p.hi,per:p.per,div:p.div,mx:p.mx,t:r.dose,fq:p.div>1?`${p.div} kali sehari`:"sekali sehari",ref:"NAG KKM – "+lab,nag:1}
+   :{src,drug:r.drug,lab:sub+lab,fm,star,kind:"txt",t:r.dose,nag:1};});}
+function ccOpts(nm){const n=(nm||"").trim().toLowerCase();if(n.length<3)return[];const O=[...nagOpts(n)];
+ DRUGS.filter(D=>D.type==="oral"&&(D.nm.toLowerCase().includes(n)||n.includes(D.nm.toLowerCase().split(" (")[0])||(D.id===n))).forEach(D=>{const ai=autoInd(D);
+  D.ind.forEach((I,ix)=>{const base={src:"✓ Disahkan",drug:D.nm,lab:I.l,fq:I.freq||"",star:ix===ai,ref:D.src,fm:"liq"};
+   if(I.mk)O.push({...base,kind:"mk",mk:I.mk,per:"dose",mx:I.mxD,t:`${I.mk} mg/kg setiap kali · ${I.freq||""}${I.mxD?` · max ${I.mxD} mg`:""}`});
+   else if(I.fx)O.push({...base,kind:"fx",mg:I.fx,t:`${I.fx.join("–")} mg setiap kali · ${I.freq||""}`});
+   else if(I.wb&&W){const band=I.wb.find(w=>W>=w[0]&&W<=w[1]);if(band)O.push({...base,kind:"fx",mg:[band[2]],t:`Ikut berat: ${band[2]} mg setiap kali · ${I.freq||""}`});}});});
+ FM.forEach((f,i)=>{const o=f[5],txt=(f[1]+" "+(o.k||"")).toLowerCase();if(!txt.includes(n)||/Topikal|Titis|Salap|Pessary|Inhaler|Nebuliser/.test(f[2]))return;
+  const base={src:o.u?"➕ Ubat saya":"📋 Senarai lokum",drug:f[1],lab:f[2],ref:"",fi:i,g:blk(f),fm:/Sirap|Sachet|Titis|Granul/i.test(f[2])?"liq":/Tablet|Kapsul|Lozenge/i.test(f[2])?"tab":"oth"};
+  if(o.mk)O.push({...base,kind:"mk",mk:o.mk.lo,mkhi:o.mk.hi,per:o.mk.per,div:(o.mk.div||[1])[0],mx:o.mk.maxDose,t:f[3],conc:o.conc});
+  else if(o.p10)O.push({...base,kind:"p10",p10:o.p10,t:f[3]});
+  else O.push({...base,kind:"txt",t:f[3]});});
+ const rf=REFD.find(r=>r[0].test(nm));if(rf){const r=rf[1];O.push({src:"💡 Rujukan umum",drug:r.n,lab:"",fm:"liq",kind:"mk",mk:r.lo,mkhi:r.hi,per:r.per,div:r.f,mx:r.mx,t:r.t,fqn:r.f});}
+ return O;}
 function ccCard(pre){const g=k=>CI["cc_"+k]??"";const nm=g("nm")||pre||"";
- const mk=parseFloat(g("mk")),per=g("per")||"dose",dv=parseFloat(g("dv"))||1,mx=parseFloat(g("mx")),sp=splitConc(g("cm"),g("cv")||5);
- let r="";if(W&&mk>0){let day=per==="day"?mk*W:null,dose=per==="day"?mk*W/dv:mk*W,cap="";if(mx>0&&dose>mx){dose=mx;cap=` <span class="cap">MAX</span>`;}
-  const ml=sp.mg&&sp.ml?dose*sp.ml/sp.mg:null;
-  r=`<div class="out2"><div class="k">${fmN(mk)} mg/kg/${per==="day"?"hari":"dos"} × ${fmN(W)} kg${per==="day"?` = ${fmN(day)} mg/hari ÷ ${dv}`:""}</div><div class="v">${fmN(dose)} mg / dos${cap}</div>${ml!=null?`<div class="v2">= <span class="mlb">${fmN(ml)} ml</span> setiap dos</div>`:`<div class="srcl">Isi kekuatan botol untuk dapat ml.</div>`}</div>`;}
- else r=`<div class="srcl">${W?"Isi dos mg/kg dari sumber yang disemak.":"Isi berat pesakit dahulu (⚖ Isi berat)."}</div>`;
- const q=encodeURIComponent((nm||"").trim()),qd=encodeURIComponent((nm||"").trim()+" paediatric dose mg/kg");
- return `<div class="cc"><div class="srcl">Semak dos dari sumber dahulu, kemudian masukkan di sini untuk kira mg & ml.</div>
- <div class="ccg"><label>Nama ubat<input data-cc="nm" value="${esc(nm)}" placeholder="cth: erythromycin"></label>
- <label>Dos (mg/kg)<input data-cc="mk" type="number" inputmode="decimal" value="${esc(g("mk"))}" placeholder="cth 10"></label>
- <label>Per<select data-cc="per"><option value="dose"${per==="dose"?" selected":""}>setiap dos</option><option value="day"${per==="day"?" selected":""}>sehari (dibahagi)</option></select></label>
- ${per==="day"?`<label>Bahagi kepada<select data-cc="dv">${[1,2,3,4,6].map(n=>`<option${dv===n?" selected":""}>${n}</option>`).join("")}</select></label>`:""}
- <label>Max mg/dos <i>pilihan</i><input data-cc="mx" type="number" inputmode="decimal" value="${esc(g("mx"))}" placeholder="cth 500"></label>
- <label>Kekuatan (mg / ml)<span class="ag"><input data-cc="cm" type="text" inputmode="decimal" value="${esc(g("cm"))}" placeholder="mg"><input data-cc="cv" type="number" inputmode="decimal" value="${esc(g("cv")||5)}" style="max-width:70px"> ml</span></label></div>
- <div class="ccr">${r}</div>
- <div class="ccl"><b>🔎 Semak sumber${nm?` untuk "${esc(nm)}"`:""}:</b>
-  <a href="https://www.pharmacy.gov.my/v2/en/apps/fukkm" target="_blank" rel="noopener">Formulari Ubat KKM (FUKKM)</a>
-  <a href="https://www.drugs.com/search.php?searchterm=${q}" target="_blank" rel="noopener">Drugs.com (dos pediatrik)</a>
+ const OA=ccOpts(nm);const fms=[...new Set(OA.map(o=>o.fm))];let ff=g("ff")||(SPOP==="adult"&&fms.includes("tab")?"tab":fms.includes("liq")?"liq":fms[0]||"liq");if(!fms.includes(ff))ff=fms[0]||"liq";
+ const O=OA.map((o,i)=>({...o,ix:i})).filter(o=>o.fm===ff);let oi=g("oi");if(oi!==""&&oi!=="man"&&!O.some(o=>String(o.ix)===oi))oi="";if(oi===""&&O.length){const st=O.find(o=>o.star);oi=st?String(st.ix):String(O[0].ix)}const sel=oi!==""&&oi!=="man"?OA[+oi]:null;
+ const sp=splitConc(g("cm")||(sel&&sel.conc?String(sel.conc[0]):""),g("cv")||(sel&&sel.conc?sel.conc[1]:5));
+ const q=encodeURIComponent(nm.trim()),qd=encodeURIComponent(nm.trim()+" paediatric dose mg/kg");
+ const st=(n,t,sub)=>`<div class="ccst"><span class="pn">${n}</span><div><b>${t}</b>${sub?`<div class="srcl">${sub}</div>`:""}</div></div>`;
+ const man=oi==="man"||(!O.length&&nm.trim().length>=3);
+ const mk=parseFloat(g("mk")),per=g("per")||"dose",fq=+(g("fq")||3),mx=parseFloat(g("mx"));
+ return `<div class="cc">
+ ${st(1,"Nama ubat","Taip nama ubat – app cari semua pilihan dos.")}
+ <input class="ccin" data-cc="nm" value="${esc(nm)}" placeholder="cth: salbutamol, paracetamol, erythromycin">
+ <div class="ccsug">
+ ${O.length?`${st(2,"Pilih dos")}
+ ${fms.length>1?`<div class="seg ccff">${[["liq","🥄 Sirap / cecair"],["tab","💊 Tablet / kapsul"],["oth","Lain-lain"]].filter(x=>fms.includes(x[0])).map(x=>`<button class="chip ccpk${ff===x[0]?" on":""}" data-cc="ff" data-v="${x[0]}" type="button">${x[1]} (${OA.filter(o=>o.fm===x[0]).length})</button>`).join("")}</div>`:""}
+ <div class="ccopts">${(CCALL||O.length<=7?O:O.filter((o,i)=>i<6||String(o.ix)===oi)).map(o=>`<button class="ccop${String(o.ix)===oi?" on":""}${o.g?" kgrey":""}" data-oi="${o.ix}" type="button"><span class="cl1"><span class="cos">${o.src.split(" ")[0]}</span><b>${esc(o.fm==="tab"?o.drug:o.drug.split(" (")[0])}</b>${o.lab&&(o.nag||o.src.includes("Disahkan")||(o.fm!=="tab"&&o.fm!=="liq"))?` <span class="sub">${esc(o.lab)}</span>`:""}${o.star?" ⭐":""}</span><span class="cot">${esc(o.t||"")}</span></button>`).join("")}
+ ${!CCALL&&O.length>7?`<button class="chip ccall" type="button">+ ${O.length-6} pilihan lagi</button>`:""}<button class="ccop man${man&&oi==="man"?" on":""}" data-oi="man" type="button"><span class="cl1"><b>✍️ Isi dos sendiri</b></span></button></div><div class="srcl">📘 NAG KKM · ✓ Disahkan · 📋 Senarai lokum · ➕ Ubat saya · 💡 Rujukan umum · ⭐ sesuai umur</div>`
+ :(nm.trim().length>=3?`<div class="ccs no">Tiada dos dalam app untuk "<b>${esc(nm)}</b>". Semak sumber di bawah dan isi sendiri.</div>`:"")}
+ </div>
+ ${man?`${st(O.length?"2b":2,"Dos sendiri","Lihat perkataan dalam sumber: <b>“/dos”</b> atau <b>“setiap kali”</b> → pilih 💊. <b>“/hari”</b>, <b>“/day”</b> atau <b>“dibahagi”</b> → pilih 📅.")}
+ <div class="tip" style="margin:6px 0">Contoh: sumber tulis <b>30 mg/kg/hari dibahagi 2</b> = pilih 📅 SEHARI, isi 30, kekerapan bd. Kalau tersalah pilih 💊, dos jadi <b>2 kali ganda</b>!</div>
+ <div class="seg">${[["dose","💊 mg/kg/DOS – untuk SATU kali makan"],["day","📅 mg/kg/HARI – jumlah SEHARI (app bahagi)"]].map(o=>`<button class="chip ccpk${per===o[0]?" on":""}" data-cc="per" data-v="${o[0]}" type="button">${o[1]}</button>`).join("")}</div>
+ <div class="ccrow"><label>Dos (mg/kg)<input data-cc="mk" type="number" inputmode="decimal" value="${esc(g("mk"))}" placeholder="cth 10"></label><label>Max mg/dos (jika ada)<input data-cc="mx" type="number" inputmode="decimal" value="${esc(g("mx"))}" placeholder="cth 500"></label></div>
+ <div class="seg" style="margin-top:6px">${CCFREQ.map(o=>`<button class="chip ccpk${fq===o[0]?" on":""}" data-cc="fq" data-v="${o[0]}" type="button">${o[1]}</button>`).join("")}</div>`:""}
+ ${(sel&&sel.kind!=="txt"&&sel.kind!=="p10")||man?`${st(3,"Kekuatan botol / tablet","Ikut label, cth 2 mg dalam 5 ml.")}
+ <div class="ccrow"><label>mg<input data-cc="cm" type="text" inputmode="decimal" value="${esc(g("cm")||(sel&&sel.conc?sel.conc[0]:""))}" placeholder="cth 125"></label><label>dalam ml<input data-cc="cv" type="number" inputmode="decimal" value="${esc(g("cv")||(sel&&sel.conc?sel.conc[1]:5))}"></label></div>`:""}
+ ${sel||man?st(4,"Jawapan"):""}
+ <div class="ccr">${man?ccRes(nm,mk,per,fq,mx,sp):ccOptRes(sel,sp)}</div>
+ <div class="ccl"><b>🔎 Semak sumber${nm?` "${esc(nm)}"`:""}:</b>
+  <a href="https://www.pharmacy.gov.my/v2/en/apps/fukkm" target="_blank" rel="noopener">FUKKM</a>
+  <a href="https://www.drugs.com/search.php?searchterm=${q}" target="_blank" rel="noopener">Drugs.com</a>
   <a href="https://reference.medscape.com/search?q=${q}" target="_blank" rel="noopener">Medscape</a>
-  <a href="https://www.google.com/search?q=${qd}" target="_blank" rel="noopener">Google: dos pediatrik</a></div>
- <div class="srcl">⚠ App tidak boleh membaca dos dari internet secara automatik – dos mg/kg & max mesti disahkan staf daripada sumber rasmi / pakar.</div></div>`;}
+  <a href="https://www.google.com/search?q=${qd}" target="_blank" rel="noopener">Google</a></div>
+ <div class="srcl">⚠ Sahkan dos dengan sumber rasmi sebelum memberi ubat.</div></div>`;}
+function ccOptRes(o,sp){if(!o)return"";const C=sp.mg&&sp.ml?sp.ml/sp.mg:null;
+ if(o.kind==="txt")return `<div class="out2"><div class="k">Dos ikut senarai (dos tetap)</div><div class="v" style="font-size:20px">${esc(o.t)}</div></div>`;
+ if(!W&&o.kind!=="fx")return `<div class="srcl">Isi berat pesakit dahulu (⚖ Isi berat).</div>`;
+ if(o.kind==="p10"){const[a,b,mgml,fr,mx]=o.p10;let x=a*W/10,y=b*W/10;if(mx){x=Math.min(x,mx);y=Math.min(y,mx)}
+  return `<div class="out2 hero2"><div class="k">${a}${b>a?"–"+b:""} ml per 10 kg × ${fmN(W)} kg</div><div class="v2"><span class="mlb">${fmN(x)}${y>x?"–"+fmN(y):""} ml</span> setiap kali</div><div class="k">${esc(fr||"")}</div></div>`;}
+ let lo,hi,lines=[],cap="";
+ if(o.kind==="fx"){lo=o.mg[0];hi=o.mg[o.mg.length-1];}
+ else if(o.per==="day"){const d=o.div||1;lo=o.mk*W/d;hi=(o.mkhi||o.mk)*W/d;lines.push(`${fmN(o.mk)}${o.mkhi>o.mk?"–"+fmN(o.mkhi):""} mg/kg sehari × ${fmN(W)} kg ÷ ${d} kali`);}
+ else{lo=o.mk*W;hi=(o.mkhi||o.mk)*W;lines.push(`${fmN(o.mk)}${o.mkhi>o.mk?"–"+fmN(o.mkhi):""} mg/kg × ${fmN(W)} kg`);}
+ if(o.mx&&hi>o.mx){hi=o.mx;lo=Math.min(lo,hi);cap=` <span class="cap">MAX</span>`;}
+ const r=(a,b)=>fmN(a)+(b>a?"–"+fmN(b):"");
+ return `<div class="out2 hero2">${lines.length?`<div class="k">${lines.join("")}</div>`:""}<div class="v">${r(lo,hi)} mg setiap kali${cap}</div>
+ ${o.fm==="tab"?(sp.mg?`<div class="v2">= <span class="mlb">${r(lo/sp.mg,hi/sp.mg)} tablet</span> (${fmN(sp.mg)} mg) setiap kali</div>`:`<div class="srcl">Isi kekuatan tablet (mg) di langkah 3 untuk kira bilangan tablet.</div>`):C?`<div class="v2">= <span class="mlb">${r(lo*C,hi*C)} ml</span> setiap kali</div>`:`<div class="srcl">Isi kekuatan botol (langkah 3) untuk dapat ml.</div>`}
+ <div class="k" style="margin-top:6px">${esc(o.fq||o.t||"")}</div>${o.ref?`<div class="srcl">Sumber: ${esc(o.ref)}</div>`:""}</div>`;}
+function ccRes(nm,mk,per,fq,mx,sp){
+ if(!W)return `<div class="srcl">Isi berat pesakit dahulu (⚖ Isi berat).</div>`;
+ if(!(mk>0))return `<div class="srcl">Isi dos mg/kg di langkah 2${nm?" (atau tekan 'Guna dos ini' jika ada)":""}.</div>`;
+ let dose=per==="day"?mk*W/fq:mk*W,cap="";if(mx>0&&dose>mx){dose=mx;cap=` <span class="cap">MAX</span>`;}
+ const ml=sp.mg&&sp.ml?dose*sp.ml/sp.mg:null,fqt=(CCFREQ.find(f=>f[0]===fq)||[0,fq+"×/hari"])[1];
+ return `<div class="out2 hero2"><div class="k">${per==="day"?`${fmN(mk)} mg/kg/hari × ${fmN(W)} kg = ${fmN(mk*W)} mg/hari ÷ ${fq} kali`:`${fmN(mk)} mg/kg/dos × ${fmN(W)} kg`}${cap?` → dihadkan ${fmN(mx)} mg`:""}</div>
+ <div class="v">${fmN(dose)} mg setiap dos${cap}</div>
+ ${ml!=null?`<div class="v2">= <span class="mlb">${fmN(ml)} ml</span> setiap dos</div>`:`<div class="srcl">Isi kekuatan botol (langkah 4) untuk dapat ml.</div>`}
+ <div class="k" style="margin-top:6px">Beri <b>${fqt}</b> · jumlah sehari <b>${fmN(dose*fq)} mg</b>${ml!=null?` (${fmN(ml*fq)} ml)`:""} = <b>${fmN(dose*fq/W)} mg/kg/hari</b></div></div>
+ <div class="srcl">Semak: jumlah ${fmN(dose*fq/W)} mg/kg/hari mesti sama dengan dos sehari dalam sumber.</div>`;}
 
 /* ---- ubat tambahan pengguna ---- */
 let UD=[];try{UD=JSON.parse(localStorage.getItem("medoraMyDrugs")||"[]")}catch(e){}
@@ -1923,9 +2055,37 @@ function udPanel(){return `<details class="scn udp"${UOPEN?" open":""}><summary>
  <div class="srcl">Tambah ubat yang ada di klinik (cth Herbion, Pabron). Ubat ini terus boleh dicari & dikira, dan disimpan dalam peranti ini.</div>
  ${UD.length?`<div class="udl">${UD.map(d=>`<div class="udi"><b>${esc(d.name)}</b> <span class="sub">${esc(d.form||"")} ${+d.cmg>0?esc(d.cmg+" mg/"+(d.cml||5)+" ml"):""}</span><span class="seg"><button class="chip ued" data-ui="${d.id}">✏️</button><button class="chip udel" data-ui="${d.id}">🗑</button></span></div>`).join("")}</div>`:""}
  ${udForm(UEDIT)}
- <div class="seg" style="margin-top:10px"><button class="chip uexp" type="button">📤 Kongsi senarai (salin kod)</button><button class="chip uimp" type="button">📥 Import kod</button></div></details>`;}
+ <div class="seg" style="margin-top:10px"><button class="chip uexp" type="button">📤 Kongsi senarai (salin kod)</button><button class="chip uimp" type="button">📥 Import kod</button></div>
+ ${UD.length?`<div class="cgl" style="margin-top:12px">Simpan / jana senarai:</div><div class="seg"><button class="chip updf" type="button">📄 PDF / Cetak</button><button class="chip udoc" type="button">📝 Word (.doc)</button><button class="chip uprm" type="button">🤖 Prompt untuk Claude</button></div>`:""}</details>`;}
+function udRows(){return UD.map((d,i)=>({no:i+1,nama:d.name,generik:d.gen||"",kategori:FC[d.cat]||"",bentuk:d.form||"",kekuatan:+d.cmg>0?`${d.cmg} mg / ${d.cml||5} ml`:"",dos:d.mode==="mk"&&+d.lo>0?`${d.lo}${+d.hi>+d.lo?"–"+d.hi:""} mg/kg/${d.per==="day"?"hari ÷ "+(d.div||3):"dos"}${+d.mx>0?", max "+d.mx+" mg/dos":""}`:"",dosTeks:d.dose||"",kegunaan:d.use||"",elak:d.avoid||"",renal:d.renal||"",kesan:d.se||"",kataKunci:d.k||""}));}
+function udDocHTML(){const R=udRows(),dt=new Date().toLocaleDateString("ms-MY");
+ return `<html><head><meta charset="utf-8"><title>MEDORA – Ubat klinik saya</title><style>body{font-family:Arial,sans-serif;font-size:11pt;color:#111}h1{font-size:18pt;color:#C1121F;margin:0}table{border-collapse:collapse;width:100%;margin-top:10px}th,td{border:1px solid #444;padding:5px;vertical-align:top;font-size:9.5pt;text-align:left}th{background:#FFD23F}</style></head><body>
+ <h1>MEDORA – Senarai ubat klinik saya</h1><p>Dijana: ${dt} · ${R.length} ubat · Founder: Dr Aneesa Binti Tharek, HTPN</p>
+ <table><tr><th>#</th><th>Ubat</th><th>Kategori / bentuk</th><th>Kekuatan</th><th>Dos</th><th>Kegunaan</th><th>Elak / berhati-hati</th><th>Renal</th><th>Kesan sampingan</th></tr>
+ ${R.map(r=>`<tr><td>${r.no}</td><td><b>${esc(r.nama)}</b>${r.generik?"<br>"+esc(r.generik):""}</td><td>${esc(r.kategori)}<br>${esc(r.bentuk)}</td><td>${esc(r.kekuatan)}</td><td>${esc([r.dos,r.dosTeks].filter(Boolean).join("; "))}</td><td>${esc(r.kegunaan)}</td><td>${esc(r.elak)}</td><td>${esc(r.renal)}</td><td>${esc(r.kesan)}</td></tr>`).join("")}</table>
+ <p style="font-size:8.5pt;color:#555">Maklumat dimasukkan oleh pengguna – sahkan dengan formulari / label produk.</p></body></html>`;}
+function udPrompt(){return `Tolong masukkan ubat-ubat di bawah ke dalam senarai ubat lokum BUILT-IN app MEDORA (bukan localStorage), dalam kategori yang dinyatakan, dengan kekuatan, dos (kiraan mg/kg jika ada), kegunaan, elak/berhati-hati, renal dan kesan sampingan. Semak dan betulkan maklumat klinikal jika perlu, dan beritahu saya apa yang diubah.
+
+${udRows().map(r=>`${r.no}. ${r.nama}${r.generik?" ("+r.generik+")":""}
+   Kategori: ${r.kategori} | Bentuk: ${r.bentuk}${r.kekuatan?" | Kekuatan: "+r.kekuatan:""}
+   Dos: ${[r.dos,r.dosTeks].filter(Boolean).join("; ")||"-"}
+   Kegunaan: ${r.kegunaan||"-"} | Elak: ${r.elak||"-"} | Renal: ${r.renal||"-"} | Kesan sampingan: ${r.kesan||"-"}${r.kataKunci?" | Kata kunci: "+r.kataKunci:""}`).join("\n\n")}
+
+Data JSON:
+${JSON.stringify(UD)}`;}
+function dlFile(name,data,type){try{const b=new Blob([data],{type}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1000);return true}catch(e){return false}}
 let UOPEN=false,UEDIT=null;
 function udCollect(box){const d={};box.querySelectorAll("[data-u]").forEach(i=>d[i.dataset.u]=i.value.trim());return d;}
+
+function recLine(f,i){const o=f[5],nm=f[1].split(" (")[0];let t="",r="";
+ if(o.mk){const m=o.mk,d=(m.div||[1])[0];
+  if(m.per==="day"){t=`${fmN(m.lo)}${m.hi>m.lo?"–"+fmN(m.hi):""} mg/kg sehari, bahagi ${(m.div||[1]).join(" atau ")} kali`;if(W){let lo=m.lo*W,hi=m.hi*W;if(m.maxDay){hi=Math.min(hi,m.maxDay);lo=Math.min(lo,hi)}r=`${fmN(lo/d)}${hi>lo?"–"+fmN(hi/d):""} mg setiap kali (${d}×/hari)`;}}
+  else{t=`${fmN(m.lo)}${m.hi>m.lo?"–"+fmN(m.hi):""} mg/kg setiap kali beri`;if(W){let lo=m.lo*W,hi=m.hi*W;if(m.maxDose){hi=Math.min(hi,m.maxDose);lo=Math.min(lo,hi)}r=`${fmN(lo)}${hi>lo?"–"+fmN(hi):""} mg setiap kali`;}}}
+ else if(o.p10){const[a,b,,fr,mx]=o.p10;t=`${a}${b>a?"–"+b:""} ml per 10 kg, ${fr}`;if(W){let x=a*W/10,y=b*W/10;if(mx){x=Math.min(x,mx);y=Math.min(y,mx)}r=`${fmN(x)}${y>x?"–"+fmN(y):""} ml setiap kali`;}}
+ else if(o.pk){t=`${o.pk[0]}–${o.pk[1]} ml/kg`;if(W)r=`${fmN(o.pk[0]*W)}–${fmN(o.pk[1]*W)} ml`;}
+ else t=f[3];
+ return `<button class="recr fmgo${kidCls(f)}" data-i="${i}"><b>${esc(nm)}</b> <span class="sub">${esc(f[2])}</span>${kidTag(f)}<span class="rt">📖 ${esc(t)}</span>${r?`<span class="rr">👉 ${W?fmN(W)+" kg":""}: <b>${esc(r)}</b></span>`:(o.mk||o.p10||o.pk)&&!W?`<span class="rr">⚖ Isi berat untuk kiraan</span>`:""}</button>`;}
+function recBox(list){if(!list.length)return"";const qq=$("#sq").value.trim();if(SPOP==="paeds"){const c=o=>(o.x[5].mk||o.x[5].p10||o.x[5].pk)?0:1;list=[...list].sort((a,b)=>blk(a.x)-blk(b.x)||fRank(a.x)-fRank(b.x)||c(a)-c(b));}return `<div class="recbox"><div class="rech">💡 Cadangan dos (${list.length})</div><div class="srcl">Tekan ubat untuk kad penuh, atau bandingkan semua pilihan dos:</div><button class="chip on ccgo" data-q="${esc(qq)}" type="button">⚡ Quick Search – pilih dos & kira ml</button>${list.slice(0,8).map(o=>recLine(o.x,o.i)).join("")}</div>`;}
 function drawScn(){
  $("#spop").innerHTML=[["paeds","Paeds"],["adult","Dewasa"]].map(p=>`<button class="chip${p[0]===SPOP?" on":""}" data-p="${p[0]}">${p[1]}</button>`).join("");
  $("#cbS .cbt").textContent=scnSel?"🩺 "+SCN.find(x=>x.id===scnSel).nm:"🩺 Pilih senario / masalah…";$("#cbS").classList.toggle("set",!!scnSel);
@@ -1933,18 +2093,21 @@ function drawScn(){
  const q=$("#sq").value.trim();
  if(FMSEL!=null){$("#sout").innerHTML=`<button class="chip fmback">← Senarai penuh</button>`+fmCard({x:FM[FMSEL],i:FMSEL});return;}
  if(fcat==="__nag"){$("#sout").innerHTML=nagAll();return;}
- if(fcat){const l=FM.map((x,i)=>({x,i})).filter(o=>o.x[0]===fcat);$("#sout").innerHTML=`<button class="chip fmback">← Senarai penuh</button><div class="fmh">${esc(FC[fcat])} – ${l.length} ubat</div>`+kidSort(l).map(fmCard).join("");return;}
+ if(fcat){const l=FM.map((x,i)=>({x,i})).filter(o=>o.x[0]===fcat);const nl=l.filter(o=>isLiq(o.x)).length,nt=l.filter(o=>isTab(o.x)).length;
+  let ff=FMF;if(ff==null)ff=SPOP==="paeds"&&nl?"liq":"";if((ff==="liq"&&!nl)||(ff==="tab"&&!nt))ff="";
+  const lf=ff==="liq"?l.filter(o=>isLiq(o.x)):ff==="tab"?l.filter(o=>isTab(o.x)):l;
+  $("#sout").innerHTML=`<button class="chip fmback">← Senarai penuh</button><div class="fmh">${esc(FC[fcat])} – ${l.length} ubat</div>${nl&&nt?`<div class="seg ffseg"><button class="chip fmf${ff===""?" on":""}" data-f="">Semua (${l.length})</button><button class="chip fmf${ff==="liq"?" on":""}" data-f="liq">🥄 Sirap / cecair (${nl})</button><button class="chip fmf${ff==="tab"?" on":""}" data-f="tab">💊 Tablet / kapsul (${nt})</button></div>`:""}`+kidSort(lf).map(fmCard).join("");return;}
  let list=scnSel?SCN.filter(x=>x.id===scnSel):scnMatch(q);const h=scnSel?{fm:[],dr:[]}:drugHits(q);
- let html=list.map(scnCard).join("");const nagB=q&&!scnSel?`<div class="seg" style="margin-top:10px"><button class="nagl" data-nq="${esc(q)}">🔎 Cari "${esc(q)}" dalam NAG (antibiotik) →</button></div>`:"";
+ let html=(!scnSel&&h.fm.length?recBox(kidSort(h.fm)):"")+list.map(scnCard).join("");const nagB=q&&!scnSel?`<div class="seg" style="margin-top:10px"><button class="nagl" data-nq="${esc(q)}">🔎 Cari "${esc(q)}" dalam NAG (antibiotik) →</button></div>`:"";
  const nh=scnSel?[]:nagHits(q);if(nh.length)html+=`<div class="fmh">🩺 Rawatan outpatient NAG – ${SPOP==="adult"?"Dewasa":"Paeds"} (${nh.length})</div>`+nh.slice(0,8).map(nagRec).join("")+(nh.length>8?`<div class="srcl">+${nh.length-8} lagi – tekan butang NAG di bawah.</div>`:"");
  if(h.dr.length||h.fm.length){html+=`<div class="fmh">💊 Ubat berkaitan "${esc(q)}" (${h.dr.length+h.fm.length})</div>`+h.dr.map(D=>`<div class="fmcard">${drugBox(D)}</div>`).join("")+kidSort(h.fm).slice(0,40).map(fmCard).join("");}
- const top=`${udPanel()}<details class="scn ccw"${CCOPEN?" open":""}><summary><h2>🧮 Ubat tiada dalam senarai? Kira sendiri</h2></summary>${ccCard(q)}</details>`;
+ const top=`${udPanel()}<details class="scn ccw"${CCOPEN?" open":""}><summary><h2>⚡ Quick Search</h2></summary>${ccCard(q)}</details>`;
  $("#sout").innerHTML=(q||scnSel)?(html?html+nagB+top:`<div class="empty">${PILL}Tiada ubat lokum untuk "<b>${esc(q)}</b>".</div>${top}${nagB}`+fullList()):top+fullList();}
-let CCOPEN=false;
+let CCOPEN=false,CCALL=false;
 function fullList(){return `<div class="fmh">📋 Senarai penuh ubat lokum – ${FM.length} ubat, ${Object.keys(FC).length} kategori</div><div class="srcl">Dari gambar senarai GP/Locum yang dikongsi. Tekan kategori, kemudian <b>tekan nama ubat</b> untuk terus kira dos – tak perlu pilih masalah dulu. ${W?"":"Masukkan berat pesakit di atas untuk kiraan dos."}</div>`+
  Object.keys(FC).map(c=>{const l=FM.map((x,i)=>({x,i})).filter(o=>o.x[0]===c);return `<details class="fmcat"${OPENC.has(c)?" open":""} data-c="${c}"><summary${l.every(o=>blk(o.x))?' class="kgrey"':""}>${esc(FC[c])} <span class="sub">(${l.length}${` · ${l.filter(o=>!blk(o.x)).length} sesuai ${SPOP==="paeds"?(AGE!=null?"umur ini":"budak"):"dewasa"}`})</span></summary><div class="fmlist">${kidSort(l).map(o=>`<div class="fmrow fmgo${kidCls(o.x)}" data-i="${o.i}" role="button" tabindex="0"><span class="go">Kira dos ›</span><b>${esc(o.x[1])}</b> ${kidTag(o.x)} <span class="sub">${esc(o.x[2])}</span><br>${esc(o.x[3])}${o.x[5].w?` <span class="wtag">⚠ amaran</span>`:""}</div>`).join("")}</div><button class="chip fmall" data-c="${c}">Buka kad penuh + kiraan dos →</button></details>`}).join("");}
 $("#sout").addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("udp")){UOPEN=d.open;return;}if(d.classList&&d.classList.contains("ccw")){CCOPEN=d.open;return;}if(d.classList&&d.classList.contains("nrec")){const id=d.dataset.nid;if(d.open&&!NOPEN.has(id)){NOPEN.add(id);{const x=C.find(y=>y.id==id);addRecent("n:"+id,x.c.n,x.s.code+" · "+x.s.grp+" (Lokum)");}const t=document.createElement("div");t.innerHTML=nagRec(C.find(x=>x.id==id));d.replaceWith(t.firstElementChild);}else if(!d.open)NOPEN.delete(id);return;}if(d.classList&&d.classList.contains("fmcat")){d.open?OPENC.add(d.dataset.c):OPENC.delete(d.dataset.c);}},true);
-$("#sout").addEventListener("click",e=>{if(e.target.closest(".fmback")){fcat="";FMSEL=null;drawScn();return;}const g=e.target.closest(".fmgo");if(g){FMSEL=+g.dataset.i;const f=FM[FMSEL];if(f[5].v)SOPEN.add("fm"+FMSEL);addRecent("f:"+f[1],f[1],FC[f[0]]+" (Lokum)");fcat="";scnSel=null;drawScn();$("#sout").scrollIntoView({behavior:"smooth",block:"start"});if(!W)setTimeout(()=>say("Isi <b>berat</b> dulu untuk kiraan dos ⚖️",5000),300);return;}const b=e.target.closest(".fmall");if(b){fcat=b.dataset.c;drawScn();window.scrollTo(0,0);}});
+$("#sout").addEventListener("click",e=>{const ffb=e.target.closest(".fmf");if(ffb){FMF=ffb.dataset.f;drawScn();return;}if(e.target.closest(".fmback")){fcat="";FMSEL=null;drawScn();return;}const g=e.target.closest(".fmgo");if(g){FMSEL=+g.dataset.i;const f=FM[FMSEL];if(f[5].v)SOPEN.add("fm"+FMSEL);addRecent("f:"+f[1],f[1],FC[f[0]]+" (Lokum)");fcat="";scnSel=null;drawScn();$("#sout").scrollIntoView({behavior:"smooth",block:"start"});if(!W)setTimeout(()=>say("Isi <b>berat</b> dulu untuk kiraan dos ⚖️",5000),300);return;}const b=e.target.closest(".fmall");if(b){fcat=b.dataset.c;FMF=null;drawScn();window.scrollTo(0,0);}});
 function drawBmi(){const w=parseFloat($("#w").value),h=parseFloat($("#h").value);let t="";
  if(w>0&&h>=30){const b=w/((h/100)**2),bs=b.toFixed(1);
   if(AGE!=null?AGE>=18:SPOP==="adult"){const c=b<18.5?"Kurang berat badan":b<23?"Normal":b<27.5?"Berlebihan berat badan":"Obes";t=`BMI <b>${bs}</b> kg/m² – ${c} <span class="sub">(had Asia, CPG KKM)</span>`;}
@@ -1963,11 +2126,20 @@ $("#spop").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)
 $("#sout").addEventListener("click",e=>{
  {const t=e.target;const rr=()=>{const y=window.scrollY;drawScn();window.scrollTo(0,y)};
   const dl=t.closest(".dlink");if(dl){openDil(dl.dataset.dil);return;}
+  if(t.closest(".ccall")){CCALL=true;rr();return;}
+  const op=t.closest(".ccop");if(op){CI.cc_oi=op.dataset.oi;CCOPEN=true;rr();return;}
+  const cp=t.closest(".ccpk");if(cp){CI["cc_"+cp.dataset.cc]=cp.dataset.v;if(cp.dataset.cc==="ff"){CI.cc_oi="";CI.cc_cm="";}CCOPEN=true;rr();return;}
+  if(t.closest(".ccuse")){const m=ccMatch(CI.cc_nm||$("#sq").value);if(m.rf){CI.cc_mk=String(m.rf.lo===m.rf.hi?m.rf.lo:m.rf.lo);CI.cc_per=m.rf.per;CI.cc_fq=String(m.rf.f);CI.cc_mx=String(m.rf.mx||"");CCOPEN=true;rr();say(`Dos rujukan ${esc(m.rf.n)} dimasukkan – sahkan dahulu ✅`,5000);}return;}
+  const cg=t.closest(".ccgo");if(cg){CI.cc_nm=cg.dataset.q;CI.cc_oi="";CI.cc_cm="";CI.cc_ff="";CCOPEN=true;rr();setTimeout(()=>{const c=document.querySelector(".ccw");if(c)c.scrollIntoView({behavior:"smooth",block:"start"})},50);return;}
+  const co=t.closest(".ccopen");if(co){FMSEL=+co.dataset.i;fcat="";scnSel=null;drawScn();$("#sout").scrollIntoView({behavior:"smooth",block:"start"});return;}
   if(t.closest(".usave")){const box=t.closest(".udf"),d=udCollect(box);if(!d.name){modal("Nama diperlukan","Isi nama / jenama ubat.",[{t:"OK",cls:"pri"}]);return;}
    const id=box.dataset.edit||("u"+Date.now());d.id=id;const ix=UD.findIndex(x=>x.id===id);ix>=0?UD[ix]=d:UD.push(d);udSave();udMerge();UEDIT=null;UOPEN=true;rr();say(`<b>${esc(d.name)}</b> disimpan! Cuba cari dalam Lokum 🔎`,5000);sfx("ding");return;}
   if(t.closest(".ucancel")){UEDIT=null;rr();return;}
   const ue=t.closest(".ued");if(ue){UEDIT=ue.dataset.ui;UOPEN=true;FMSEL=null;fcat="";$("#sq").value="";drawScn();setTimeout(()=>{const f=document.querySelector(".udf");if(f)f.scrollIntoView({behavior:"smooth",block:"start"})},50);return;}
   const ux=t.closest(".udel");if(ux){const id=ux.dataset.ui,d=UD.find(x=>x.id===id);modal("Padam ubat?",`Padam <b>${esc(d?d.name:"")}</b> dari senarai ubat saya?`,[{t:"Batal"},{t:"Padam",cls:"pri",f:()=>{UD=UD.filter(x=>x.id!==id);udSave();udMerge();FMSEL=null;rr();}}]);return;}
+  if(t.closest(".udoc")){dlFile("MEDORA-ubat-klinik-saya.doc","\ufeff"+udDocHTML(),"application/msword");say("Fail Word dimuat turun 📝",4000);return;}
+  if(t.closest(".upd"+"f")){const w=document.createElement("iframe");w.style.cssText="position:fixed;width:0;height:0;border:0;right:0;bottom:0";document.body.appendChild(w);const d=w.contentWindow.document;d.open();d.write(udDocHTML());d.close();setTimeout(()=>{try{w.contentWindow.focus();w.contentWindow.print()}catch(e){}setTimeout(()=>w.remove(),2000)},300);say("Pilih <b>Save as PDF</b> dalam tetingkap cetak 📄",6000);return;}
+  if(t.closest(".uprm")){const pr=udPrompt();modal("Prompt untuk Claude",`Salin dan tampal dalam chat Claude untuk masukkan ubat ini secara kekal ke dalam kod MEDORA.<textarea class="ucode" readonly style="min-height:200px">${esc(pr)}</textarea>`,[{t:"Salin",cls:"pri",f:()=>{try{navigator.clipboard.writeText(pr)}catch(e){}}},{t:"Tutup"}]);return;}
   if(t.closest(".uexp")){const code=JSON.stringify(UD);modal("Kod senarai ubat saya",`Salin kod ini dan hantar kepada rakan (WhatsApp). Mereka tekan <b>📥 Import kod</b>.<textarea class="ucode" readonly>${esc(code)}</textarea>`,[{t:"Salin",cls:"pri",f:()=>{try{navigator.clipboard.writeText(code)}catch(e){}}},{t:"Tutup"}]);return;}
   if(t.closest(".uimp")){modal("Import senarai ubat",`Tampal kod di sini:<textarea class="ucode" id="uin"></textarea>`,[{t:"Batal"},{t:"Import",cls:"pri",f:()=>{try{const arr=JSON.parse(document.getElementById("uin").value);if(Array.isArray(arr)){arr.forEach(d=>{if(d&&d.name){d.id=d.id||("u"+Date.now()+Math.random());const ix=UD.findIndex(x=>x.id===d.id);ix>=0?UD[ix]=d:UD.push(d);}});udSave();udMerge();UOPEN=true;rr();}}catch(err){setTimeout(()=>modal("Kod tidak sah","Pastikan kod disalin penuh.",[{t:"OK",cls:"pri"}]),50);}}}]);return;}}
  {const rr=()=>{const y=window.scrollY;drawScn();window.scrollTo(0,y)};const dnb=e.target.closest(".dnb");if(dnb){dnbClick(dnb,rr);return;}const ob=e.target.closest(".orl");if(ob){orlClick(ob,rr);return;}
@@ -1975,10 +2147,10 @@ $("#sout").addEventListener("click",e=>{
  const s=e.target.closest(".sd");if(s){const k=s.dataset.sk;SOPEN.has(k)?SOPEN.delete(k):SOPEN.add(k);if(SOPEN.has(k)&&/^fm\d+$/.test(k)){const f=FM[+k.slice(2)];addRecent("f:"+f[1],f[1],FC[f[0]]+" (Lokum)");}drawScn();return;}
  const n=e.target.closest(".nagl");if(n){scnSel=null;document.querySelector('.tab[data-t="nag"]').click();$("#q").value=n.dataset.nq;grp=SPOP==="adult"?"Adult":"Paeds";sec="";drawSetup();fillSec();selId=null;render(true);if(!lastList.length){grp="";drawSetup();render(true);}window.scrollTo(0,0);}
 });
-$("#sout").addEventListener("change",e=>{if(e.target.dataset&&(e.target.dataset.cc==="per"||e.target.dataset.cc==="dv")){CI["cc_"+e.target.dataset.cc]=e.target.value;const y=scrollY;drawScn();scrollTo(0,y);return;}if(e.target.tagName==="SELECT"&&e.target.dataset.oz){CI[e.target.dataset.oz+"_u"]=1;ozInput(e);}});
+$("#sout").addEventListener("change",e=>{if(e.target.tagName==="SELECT"&&e.target.dataset.oz){CI[e.target.dataset.oz+"_u"]=1;ozInput(e);}});
 $("#sout").addEventListener("input",e=>{if(e.target.tagName==="INPUT"&&e.target.dataset.oz)ozInput(e);
  const i=e.target;if(!i.matches||!i.matches(".cmg,.cml"))return;concIn(i);});
-$("#sout").addEventListener("input",e=>{const c2=e.target.dataset&&e.target.dataset.cc;if(c2){CI["cc_"+c2]=e.target.value;const box=e.target.closest(".cc");const t=document.createElement("div");t.innerHTML=ccCard($("#sq").value.trim());box.querySelector(".ccr").replaceWith(t.querySelector(".ccr"));box.querySelector(".ccl").replaceWith(t.querySelector(".ccl"));return;}
+$("#sout").addEventListener("input",e=>{const c2=e.target.dataset&&e.target.dataset.cc;if(c2){CI["cc_"+c2]=e.target.value;if(c2==="nm"){CI.cc_oi="";CI.cc_cm="";CI.cc_ff="";CCALL=false;clearTimeout(window._ccT);window._ccT=setTimeout(()=>{const y=scrollY;CCOPEN=true;drawScn();scrollTo(0,y);const i=document.querySelector('.ccin');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},500);return;}const box=e.target.closest(".cc");const t=document.createElement("div");t.innerHTML=ccCard($("#sq").value.trim());["ccr","ccl","ccsug"].forEach(c=>{const n=t.querySelector("."+c),o=box.querySelector("."+c);if(n&&o)o.replaceWith(n)});return;}
  const c=e.target.dataset&&e.target.dataset.fc;if(!c)return;CI[c]=e.target.value;const i=+c.slice(2,-2);const card=e.target.closest(".fmcalc");const t=document.createElement("div");t.innerHTML=fmCalc(FM[i],i);card.querySelector(".fmres").replaceWith(t.querySelector(".fmres"));});
 drawScn();
 
@@ -2000,7 +2172,7 @@ document.querySelectorAll("#vScn .combo").forEach(cb=>{
  cb.querySelector(".cbi").addEventListener("input",e=>cbFill(cb,e.target.value.trim()));
  cb.querySelector(".cbl").addEventListener("click",e=>{const o=e.target.closest(".cbo");if(!o)return;const v=o.dataset.v;cbOpen(cb,false);$("#sq").value="";
   if(cb.id==="cbS"){scnSel=v||null;fcat="";FMSEL=null;}
-  else{scnSel=null;if(!v){fcat="";FMSEL=null;}else if(v[0]==="#"){FMSEL=+v.slice(1);fcat="";if(FM[FMSEL][5].v)SOPEN.add("fm"+FMSEL);}else{fcat=v;FMSEL=null;}}
+  else{scnSel=null;if(!v){fcat="";FMSEL=null;}else if(v[0]==="#"){FMSEL=+v.slice(1);fcat="";if(FM[FMSEL][5].v)SOPEN.add("fm"+FMSEL);}else{fcat=v;FMSEL=null;FMF=null;}}
   drawScn();$("#sout").scrollIntoView({behavior:"smooth",block:"start"});});});
 document.addEventListener("click",e=>{if(!e.target.closest(".combo"))document.querySelectorAll(".combo .cbp").forEach(x=>x.hidden=true);});
 
