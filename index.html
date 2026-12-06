@@ -667,7 +667,7 @@ body:not(.pub) #vPub{display:none!important}
 .pfoot{font-size:12px;color:var(--mut);text-align:center;margin:14px 0 4px}
 .swrole{display:block;margin:12px auto 0;font:inherit;font-weight:800;font-size:13px;border:1.5px solid var(--k);border-radius:999px;background:#fff;padding:7px 14px;cursor:pointer}
 /* ===== header v3 (mockup komik biru) ===== */
-header.hero{background:radial-gradient(rgba(255,255,255,.16) 1.3px,transparent 1.7px) padding-box 0 0/9px 9px,repeating-conic-gradient(from 0deg at 78% 62%,#2E61EC 0 7deg,#1F47C9 7deg 14deg) padding-box,repeating-linear-gradient(-45deg,#FFD23F 0 11px,#16161d 11px 22px) border-box 0 0/31px 31px!important}
+header.hero{background-color:#1F47C9!important;background-image:repeating-conic-gradient(from 0deg at 78% 62%,#2E61EC 0 7deg,#1F47C9 7deg 14deg),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' fill='%23FFD23F'/%3E%3Cpath d='M0 0H16L0 16Z M32 0V16L16 32H0Z' fill='%2316161d'/%3E%3C/svg%3E")!important;background-clip:padding-box,border-box!important;background-origin:padding-box,border-box!important;background-size:auto,32px 32px!important;background-repeat:no-repeat,repeat!important}
 header.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 62%,rgba(120,170,255,.45),transparent 55%);pointer-events:none;z-index:0}
 .bt{background:none!important;padding:0!important}
 .bt b{font-size:22px!important;color:#fff;-webkit-text-stroke:.8px #16161d;text-shadow:2px 2px 0 #16161d}
@@ -784,6 +784,27 @@ header.hero .yr{position:absolute!important;top:10px!important;right:18px!import
 @media(max-width:520px){.menu .tab[data-t="nag"] b{font-size:14px!important}.menu .tab[data-t="nag"] span{font-size:10px}}
 .itab tr.ielak td{background:#FFE1E1;color:#9B1C1C;font-weight:700}.itab tr.ielak td:first-child{color:#C1121F;font-weight:900}
 .ogs{margin-top:6px;align-items:center}.ogs .ogl{font-weight:900;font-size:18px;margin-right:2px}.ogs[hidden]{display:none!important}
+.bt b{color:#FFD23F!important}
+header.hero .brand,header.hero h1,header.hero .h1row,header.hero .full{position:relative;z-index:4!important}
+@keyframes hdrift{from{background-position:0 0,0 0}to{background-position:0 0,32px 0}}
+@media (prefers-reduced-motion:no-preference){header.hero{animation:hdrift 3s linear infinite!important}}
+header.hero .full{-webkit-text-stroke:0!important;text-shadow:1.5px 1.5px 0 #16161d!important;-webkit-font-smoothing:antialiased}
+@media(max-width:600px){
+ .mascot{width:106px!important}.nurse.dora{width:106px!important}
+ .bubble{right:100px!important;width:min(168px,calc(100vw - 150px))!important;font-size:11.8px!important;padding:8px 11px!important;border-width:2.5px!important;border-radius:21px!important;box-shadow:3px 3px 0 #16161d!important;bottom:24px!important}
+ .bubble::after{right:-18px!important;width:21px!important;height:19px!important;bottom:10px!important}
+ .bubble::before{right:-11px!important;width:15px!important;height:12px!important;bottom:13.5px!important}
+ header.hero{padding-bottom:78px!important}
+ .hstar{transform:scale(.8)}
+}
+@media(max-width:600px){
+ .mascot{width:85px!important}.nurse.dora{width:85px!important}
+ .bubble{right:82px!important;width:min(140px,calc(100vw - 125px))!important;font-size:10.5px!important;padding:6px 9px!important;border-width:2px!important;border-radius:17px!important;box-shadow:2.5px 2.5px 0 #16161d!important;bottom:18px!important}
+ .bubble::after{right:-15px!important;width:17px!important;height:15px!important;bottom:8px!important}
+ .bubble::before{right:-9px!important;width:12px!important;height:10px!important;bottom:10.5px!important}
+ header.hero{padding-bottom:62px!important}
+ .hstar{transform:scale(.65)}
+}
 </style>
 </head>
 <body>
