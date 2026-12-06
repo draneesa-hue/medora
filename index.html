@@ -731,7 +731,7 @@ header.hero .full{display:block!important;background:none!important;padding:0!im
 .pwho button i{font-style:normal;font-size:36px;line-height:1.1}.pwho button b{font-family:var(--cf);font-weight:400;font-size:22px;letter-spacing:1px}.pwho button span{font-size:11.5px;color:var(--mut);font-weight:700}
 .pwho button.on{background:#FFD23F}
 .pform{display:flex;gap:8px;margin-top:10px}.pform button{flex:1;font:inherit;font-weight:800;font-size:14px;border:2px solid #16161d;border-radius:12px;background:#fff;padding:8px;cursor:pointer}.pform button.on{background:#22C55E}
-@media(max-width:600px){body.pub header.hero{padding-bottom:150px!important}}
+
 body.pub main{padding-bottom:4px!important}body.pub footer .founder{margin-top:8px!important}body.pub .pfoot{margin-bottom:0}
 .wp[hidden]{display:none!important}
 .phelp{margin-top:10px;border:2px dashed #2563EB;border-radius:14px;background:#F3F7FF;padding:4px 10px}.phelp summary{cursor:pointer;font-weight:800;color:#1D4ED8;padding:6px 0;font-size:14px}.phelp svg{width:100%;max-width:380px;display:block;margin:4px auto}.phelp ul{margin:4px 0 6px 18px;padding:0;font-size:13px}.phelp li{margin:3px 0}
@@ -813,7 +813,7 @@ header.hero .full{-webkit-text-stroke:0!important;text-shadow:1.5px 1.5px 0 #161
 @media(max-width:600px){.tdrugs{transform:scale(.8);transform-origin:left center;margin-right:-20%}}
 .procc{border:2px solid #16161d;border-radius:14px;background:#F3F7FF;padding:10px 12px;margin:8px 0 10px;box-shadow:3px 3px 0 #16161d}.procc .ph{font-size:15px;margin-bottom:6px}.psteps{margin:2px 0 8px 20px;padding:0;display:grid;gap:4px;font-size:13.5px}.routeb{background:#FFE1E1;border:2px solid #C1121F;color:#7A0D0D;border-radius:12px;padding:8px 10px;margin:8px 0;font-size:13.5px}
 .pimgs{display:flex;gap:8px;margin:4px 0 8px;overflow-x:auto}.pimgs img,.symg img{border:2px solid #16161d;border-radius:12px;background:#fff;cursor:zoom-in}.pimgs img{height:150px;width:auto}
-.symg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.symg figure{margin:0}.symg img{width:100%;aspect-ratio:1/1.1;object-fit:cover}.symg figcaption{font-size:11px;font-weight:700;text-align:center;margin-top:2px}
+.symg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.symg figure{margin:0}.symg img{width:100%;aspect-ratio:272/340;object-fit:contain;height:auto}.symg figcaption{font-size:11px;font-weight:700;text-align:center;margin-top:2px}
 .zoomov{position:fixed;inset:0;z-index:300;background:rgba(10,10,20,.85);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}.zoomov img{max-width:100%;max-height:90vh;border:3px solid #fff;border-radius:14px;background:#fff}
 .menu .tab[data-t="nag"]{background:#22A447!important}
 .pmax{background:#FFF4CC;border:2px solid #16161d;border-radius:12px;padding:8px 10px;margin:8px 0;font-size:13.5px}.pmax .itab{margin-top:4px}
@@ -835,6 +835,11 @@ header.hero .full{-webkit-text-stroke:0!important;text-shadow:1.5px 1.5px 0 #161
 .tbpk{margin-top:6px;font-size:13px;line-height:1.5;background:#e8f4ff;border:2px solid #111;border-radius:10px;padding:6px 10px}
 .tbwarn{margin-top:6px;background:#ff4d2e;color:#fff;border-radius:10px;padding:6px 10px;font-weight:700;font-size:13px}.tbok{margin-top:6px;background:#d8f5e1;border-radius:10px;padding:6px 10px;font-size:13px}
 
+
+.bpin{display:flex;align-items:center;gap:6px;margin:6px 0;font-weight:800}.bpin input{width:96px;border:2px solid #111;border-radius:8px;padding:6px 8px;font-size:16px;font-weight:800}
+.bpamb{margin-top:6px;background:#ffe08a;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700}
+.bpgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.bpc{border:2px solid #111;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.45}.bpu{background:#fff4c2}.bpe{background:#ffd9d2}
+@media(max-width:600px){.bpgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1629,7 +1634,7 @@ const SEDP=[{k:"proc",ic:"🩹",n:"Sedasi prosedur",d:"Jahit budak, reduksi, ima
  {k:"rsi",ic:"🫁",n:"Intubasi (RSI)",d:"Langkah, saiz ETT & ubat",dl:["pro","mor","mid"],re:/induksi|intubasi|rsi/i,emg:"rsi"},
  {k:"icu",ic:"🛏️",n:"Sedasi infusion (ventilator)",d:"Selepas intubasi",dl:["mid","mor","pro"],re:/infusion|picu/i}];
 const ageOK=l=>SPOP==="adult"?!/bayi|kanak-kanak|picu|<6 bulan|≥6 bulan/i.test(l)||/dewasa/i.test(l):!/dewasa/i.test(l);
-const EMSUB=[["abc","🫀","Tidak stabil – ABCDE"],["cpr","💔","Henti jantung – CPR"],["rsi","🫁","Intubasi – RSI & ETT"],["ana","🐝","Anafilaksis"],["asma","😮‍💨","Asma teruk"],["croup","🐶","Croup"],["saw","⚡","Sawan"],["hypo","🍬","Hipoglisemia"],["dada","❤️‍🩹","Sakit dada (ACS)"],["strok","🧠","Strok"],["syok","💧","Syok / dehidrasi teruk"],["cekik","🫢","Tercekik"],["bakar","🔥","Luka bakar"],["ular","🐍","Gigitan ular"]];
+const EMSUB=[["abc","🫀","Tidak stabil – ABCDE"],["cpr","💔","Henti jantung – CPR"],["rsi","🫁","Intubasi – RSI & ETT"],["ana","🐝","Anafilaksis"],["asma","😮‍💨","Asma teruk"],["croup","🐶","Croup"],["saw","⚡","Sawan"],["hypo","🍬","Hipoglisemia"],["dada","❤️‍🩹","Sakit dada (ACS)"],["bp","🩸","BP tinggi – urgency / emergency"],["strok","🧠","Strok"],["syok","💧","Syok / dehidrasi teruk"],["cekik","🫢","Tercekik"],["bakar","🔥","Luka bakar"],["ular","🐍","Gigitan ular"]];
 const n1=x=>fx(Math.round(x*10)/10),n2=x=>fx(Math.round(x*100)/100);
 function wNeed(){return W?"":`<div class="warn2">⚖ Isi <b>berat pesakit</b> ${grp==="Paeds"?"di Patient Parameters (langkah 3)":"di atas"} untuk kira dos.</div>`;}
 function ageYrs(){return AGE!=null?AGE:null;}
@@ -1666,6 +1671,13 @@ document.addEventListener("click",e=>{const r=e.target.closest("[data-tb],[data-
  else if(r.dataset.tbp){TBP=Math.max(0,Math.min(100,TBP+ +r.dataset.tbp));}
  else{TB.clear();TBP=0;}
  const b=document.querySelector(".tbbox");if(b){const d=document.createElement("div");d.innerHTML=tbsaHTML();b.replaceWith(d.firstElementChild);}});
+
+let BPS="",BPD="";
+function bpOut(){const sb=+BPS,db=+BPD;if(!(sb>0&&db>0))return`<div class="tbpk">Masukkan BP untuk kira MAP & sasaran.</div>`;
+ const map=(sb+2*db)/3,P=SPOP==="paeds";let cls=sb>=180||db>=120?"tbwarn":sb>=160||db>=100?"bpamb":"tbok";
+ let lv=sb>=180||db>=120?"🔴 Krisis hipertensi (≥180 / ≥120). Ada kerosakan organ? → <b>EMERGENCY</b>. Tiada? → <b>URGENCY</b>.":sb>=160||db>=100?"🟡 Tinggi (bukan krisis) – rehat 30 min & ulang, mulakan / laraskan ubat oral, susulan klinik.":"🟢 Bukan julat krisis.";
+ if(P){cls="bpamb";lv="🧒 Kanak-kanak: nilai ikut carta BP centile (umur / tinggi), bukan nombor dewasa. Ada gejala → <b>EMERGENCY</b>.";}return`<div class="${cls}">${lv}</div><div class="tbpk">MAP = <b>${Math.round(map)} mmHg</b><br>${P?`Kanak-kanak: turunkan ≤25% dalam 8 jam pertama → MAP sasaran ≈ <b>${Math.round(map*0.75)}</b>, kemudian perlahan dalam 24–48 jam.`:`<b>Emergency:</b> turun ≤25% dalam 1 jam pertama → MAP ≈ <b>${Math.round(map*0.75)}</b> (jangan bawah)<br>→ 2–6 jam: ~<b>160/100–110</b><br>→ 24–48 jam: normal.<br><b>Urgency:</b> turun perlahan dengan ubat oral dalam 24–48 jam – <u>jangan</u> turunkan mendadak.`}</div>`;}
+document.addEventListener("input",e=>{const t=e.target;if(t.id==="bps"||t.id==="bpd"){if(t.id==="bps")BPS=t.value;else BPD=t.value;const o=document.getElementById("bpOut");if(o)o.innerHTML=bpOut();}});
 function emgHTML(k){const P=SPOP==="paeds",w=W,a=ageYrs();let h="";const ol=L=>`<ol class="psteps">${L.map(x=>`<li>${x}</li>`).join("")}</ol>`;
  const dose=(mgkg,max,unit="mg")=>w?`<b>${n1(Math.min(mgkg*w,max||1e9))} ${unit}</b>`:`${mgkg} ${unit}/kg`;
  if(k==="abc"){const fl=P?(w?`<b>${n1(10*w)}–${n1(20*w)} ml</b> (10–20 ml/kg; 10 ml/kg jika sepsis / sakit jantung)`:"10–20 ml/kg"):"<b>500 ml</b> kristaloid dalam 15 min, nilai semula, ulang jika perlu";
@@ -1736,6 +1748,42 @@ function emgHTML(k){const P=SPOP==="paeds",w=W,a=ageYrs();let h="";const ol=L=>`
   P&&a!=null&&a<1?`<b>Bayi &lt;1 tahun:</b> 5 tepukan belakang (muka ke bawah atas lengan) → 5 tekanan dada (2 jari, tengah dada). Ulang.`:`<b>Batuk tidak berkesan:</b> 5 tepukan kuat di belakang (antara bahu) → 5 tekanan perut (Heimlich). Ulang berselang-seli.`,
   `Lihat dalam mulut – keluarkan objek hanya jika <b>nampak jelas</b> (jangan korek buta).`,
   `<b>Tidak sedar:</b> baringkan, panggil <a href="tel:999">999</a>, mula <b>CPR</b> (tekanan dada membantu keluarkan objek).`])}`;}
+ if(k==="bp"){const w=W;h=`<div class="emhd">🩸 Hipertensi – Urgency vs Emergency</div>
+ <div class="tbbox"><div class="tbt">🧮 Kira MAP & sasaran</div><div class="bpin"><input id="bps" type="number" inputmode="numeric" placeholder="Sistolik" value="${BPS}"> / <input id="bpd" type="number" inputmode="numeric" placeholder="Diastolik" value="${BPD}"> mmHg</div><div id="bpOut">${bpOut()}</div></div>
+ <div class="bpgrid"><div class="bpc bpu"><b>🟡 URGENCY</b><br>BP ≥180 / ≥120, <b>TIADA</b> kerosakan organ akut.<br>Selalunya: tak makan ubat, sakit, cemas.</div>
+ <div class="bpc bpe"><b>🔴 EMERGENCY</b><br>BP tinggi <b>+ kerosakan organ akut</b>:<br>ensefalopati (pening teruk, keliru, sawan), strok, ACS, edema paru (APO), diseksi aorta, AKI, pre-eklampsia / eklampsia, papilloedema / pendarahan retina.</div></div>
+ ${P?`<div class="emhd" style="margin-top:10px">🧒 Kanak-kanak</div>${ol([
+  `Ulang BP dengan saiz cuff yang betul (bladder ≥40% lilitan lengan). Banding dengan carta BP ikut umur / tinggi (≥95th centile + 12 mmHg = tahap 2).`,
+  `Cari punca: renal (AGN – air kencing merah / bengkak muka), coarctation, ubat (steroid), sakit / cemas.`,
+  `Gejala (sakit kepala teruk, muntah, sawan, kabur penglihatan, sesak nafas) = <b>EMERGENCY</b> → ABC, O₂, <b>rujuk / pindah PICU</b>.`,
+  `IV labetalol (di bawah pakar): 0.2–1 mg/kg bolus perlahan${w?` → <b>${n1(Math.min(0.2*w,40))}–${n1(Math.min(1*w,40))} mg</b>`:""} (max 40 mg), atau infusi 0.25–3 mg/kg/jam.`,
+  `Urgency tanpa gejala: nifedipine oral 0.25 mg/kg${w?` → <b>${n1(Math.min(0.25*w,10))} mg</b>`:""} (max 10 mg) atau amlodipine 0.1 mg/kg${w?` → <b>${n1(Math.min(0.1*w,5))} mg</b>`:""} – bincang dengan pakar paeds.`,
+  `Turunkan ≤25% dalam 8 jam pertama – penurunan mendadak boleh sebabkan iskemia otak / mata.`])}`:`
+ <div class="emhd" style="margin-top:10px">🟡 Pengurusan URGENCY (klinik / GP)</div>${ol([
+  `Ulang BP selepas <b>rehat 15–30 min</b> di bilik tenang, cuff saiz betul, kedua-dua lengan. Ramai turun sendiri.`,
+  `Sejarah: ubat tertinggal? NSAID / dekongestan / steroid? Sakit / cemas / kencing tak lawas? Periksa: neuro, fundus, jantung / paru, urin (protein / darah), ECG.`,
+  `<b>Tiada</b> kerosakan organ → mulakan / sambung semula ubat oral: <b>amlodipine 5–10 mg</b>, <b>captopril 12.5–25 mg</b> (elak jika hamil / AKI / K⁺ tinggi), <b>labetalol 100–200 mg</b> (elak asma / HR rendah), atau nifedipine <b>SR / retard 10–20 mg</b>.`,
+  `<b>JANGAN</b> beri nifedipine sublingual / kapsul tindakan cepat – risiko strok / MI akibat BP jatuh mendadak.`,
+  `Sasaran: BP turun perlahan dalam 24–48 jam (bukan ke normal hari ini). Pantau 1–2 jam sebelum discaj.`,
+  `Susulan <b>1–3 hari</b> di klinik. Rujuk jika BP masih ≥180/120 atau ada simptom.`])}
+ <div class="emhd" style="margin-top:10px">🔴 Pengurusan EMERGENCY</div>${ol([
+  `ABC, O₂ jika SpO₂ &lt;94%, monitor, 2 branula. Bloods: FBC, RP, BUSE, troponin, UFEME, ECG, CXR. <b>Rujuk / pindah segera</b> (<a href="tel:999">999</a>) – IV dititrasi di ED / HDW.`,
+  `Sasaran umum: turun MAP ≤25% dalam 1 jam pertama → 160/100–110 dalam 2–6 jam → normal dalam 24–48 jam.`,
+  `<b>Pengecualian penting:</b><br>• <b>Diseksi aorta</b>: SBP &lt;120 dalam 20 min (+ HR &lt;60) – beta-blocker dahulu.<br>• <b>Strok iskemik</b>: jangan turunkan kecuali &gt;220/120 (atau &gt;185/110 jika trombolisis) – rujuk unit strok.<br>• <b>Pendarahan intraserebral</b>: SBP sasaran 140–160.<br>• <b>Pre-eklampsia / eklampsia</b>: rawat jika ≥160/110 – IV labetalol / hydralazine + <b>MgSO₄</b>, rujuk O&G.<br>• <b>APO</b>: GTN + IV furosemide. <b>ACS</b>: GTN (+ beta-blocker jika tiada kegagalan jantung).`])}
+ <div class="emhd" style="margin-top:10px">💊 Sebelum pindah – GP tiada IV / ubat IV</div>
+ <div class="srcl" style="margin:2px 0 6px">Tujuan: mula turunkan BP <b>sedikit</b> sementara menunggu ambulans – <b>jangan lambatkan pemindahan</b>. Ulang BP setiap 15 min; jangan turun &gt;25%.</div>${ol([
+  `<b>Umum (ensefalopati / AKI / BP sangat tinggi):</b> <b>labetalol 200 mg</b> oral (elak asma, HR &lt;60, APO) <b>atau</b> <b>captopril 12.5–25 mg</b> oral (elak hamil / AKI / K⁺ tinggi) <b>atau</b> nifedipine <b>SR / retard 10–20 mg</b>. Pilih <u>satu</u> sahaja.`,
+  `<b>Sakit dada (ACS):</b> <b>aspirin 300 mg</b> kunyah + <b>GTN 0.5 mg SL</b> (atau spray 0.4 mg) setiap 5 min, max 3 dos jika SBP &gt;90 dan tiada sildenafil.`,
+  `<b>Edema paru (APO):</b> duduk tegak, O₂, <b>GTN SL</b> seperti di atas. Furosemide IV jika ada (oral 40 mg kurang berkesan – jangan tunggu).`,
+  `<b>Pre-eklampsia / eklampsia (≥160/110):</b> <b>labetalol 200 mg</b> oral <b>atau</b> <b>nifedipine 10 mg</b> oral (bukan SL) – ikut protokol O&G. Sawan / tanda teruk: <b>MgSO₄ 5 g IM setiap punggung (10 g)</b> jika tiada akses IV.`,
+  `<b>Diseksi aorta</b> (sakit dada / belakang tajam koyak, beza BP lengan): kawal sakit, beta-blocker oral jika ada (labetalol / propranolol), <b>pindah segera</b> – bukan untuk rawat di klinik.`,
+  `<b>Strok:</b> <b>JANGAN</b> beri ubat BP oral (kecuali &gt;220/120 atas nasihat pakar). Jangan aspirin sebelum CT.`,
+  `<b>JANGAN</b> nifedipine sublingual / pecah kapsul (pengecualian: nifedipine oral 10 mg dalam protokol pre-eklampsia).`])}
+ <div class="emhd" style="margin-top:10px">💉 Ubat IV (cara bancuh)</div>${ol([
+  `<b>Labetalol</b> (5 mg/ml; 100 mg/20 ml): <b>20 mg = 4 ml</b> IV perlahan (2 min), ulang 20–80 mg setiap 10 min (max 300 mg). Infusi: <b>40 ml (200 mg) + 160 ml NS = 1 mg/ml</b>, 0.5–2 mg/min = <b>30–120 ml/jam</b>. Elak: asma, HR &lt;60, blok jantung, APO.`,
+  `<b>GTN</b> (5 mg/ml; 50 mg/10 ml): <b>10 ml + 40 ml NS / D5 = 1 mg/ml</b> (picagari 50 ml). Mula 5–10 mcg/min = <b>0.3–0.6 ml/jam</b>, naik 5–10 mcg/min setiap 5 min (max 200 mcg/min = 12 ml/jam). Pilihan untuk ACS / APO. Elak jika sildenafil &lt;24–48 jam.`,
+  `<b>Hydralazine</b> (20 mg serbuk): larutkan 1 ml WFI → cairkan ke <b>10 ml NS = 2 mg/ml</b>. Beri <b>5–10 mg (2.5–5 ml)</b> IV perlahan, ulang setiap 20–30 min (max 20 mg). Pilihan dalam kehamilan.`,
+  `<b>MgSO₄</b> (eklampsia): loading 4 g IV dalam 15–20 min, kemudian 1 g/jam – ikut protokol O&G.`])}`}`;}
  if(k==="bakar"){h=`<div class="emhd">🔥 Luka bakar</div>${ol([
   `Hentikan pembakaran; tanggalkan pakaian / barang kemas (jika tidak melekat).`,
   `<b>Sejukkan dengan air paip mengalir 20 minit</b> (berkesan sehingga 3 jam). Jangan ais, ubat gigi atau mentega.`,
