@@ -840,6 +840,10 @@ header.hero .full{-webkit-text-stroke:0!important;text-shadow:1.5px 1.5px 0 #161
 .bpamb{margin-top:6px;background:#ffe08a;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700}
 .bpgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.bpc{border:2px solid #111;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.45}.bpu{background:#fff4c2}.bpe{background:#ffd9d2}
 @media(max-width:600px){.bpgrid{grid-template-columns:1fr}}
+
+.psvg{width:100%;max-width:360px;height:auto;border:2px solid #111;border-radius:12px;display:block;margin:0 auto}
+
+.gstk input{width:90px}
 </style>
 </head>
 <body>
@@ -1037,7 +1041,7 @@ const SYN={
  "tikus":"leptospirosis","lepto":"leptospirosis","cap":"community-acquired pneumonia","hap":"hap vap pneumonia","vap":"vap pneumonia","pneumonia":"pneumonia","paru":"pneumonia lung",
  "copd":"copd","asma":"copd","tb":"tuberculosis","tibi":"tuberculosis","kokol":"pertussis","whooping":"pertussis",
  "otak":"meningitis brain encephalitis","selaput":"meningitis","meningitis":"meningitis","sawan":"meningitis encephalitis",
- "telinga":"otitis","ear":"otitis","aom":"otitis","tekak":"pharyngitis tonsillitis","throat":"pharyngitis tonsillitis","tonsil":"tonsillitis quinsy","hidung":"rhinosinusitis","resdung":"rhinosinusitis","sinus":"rhinosinusitis sinusitis","sinusitis":"rhinosinusitis",
+ "gusi":"gingivitis periodontitis periodontal pericoronitis","gingivitis":"gingivitis periodontitis","gum":"gingivitis periodontitis periodontal","gums":"gingivitis periodontitis periodontal","periodontal":"periodontal periodontitis","pulpitis":"pulpitis","geraham":"pericoronitis dental","toothache":"pulpitis dental periodontal","telinga":"otitis","ear":"otitis","aom":"otitis","tekak":"pharyngitis tonsillitis","throat":"pharyngitis tonsillitis","tonsil":"tonsillitis quinsy","hidung":"rhinosinusitis","resdung":"rhinosinusitis","sinus":"rhinosinusitis sinusitis","sinusitis":"rhinosinusitis",
  "kulit":"skin cellulitis impetigo abscess","ssti":"skin cellulitis abscess impetigo necrotising","bisul":"abscess furuncle boil carbuncle","nanah":"abscess","abses":"abscess","selulitis":"cellulitis",
  "gigitan":"bite","kucing":"cat","anjing":"dog","monyet":"monkey","kurap":"tinea","panau":"versicolor","kudis":"scabies impetigo","skabies":"scabies","kutu":"lice","kayap":"zoster","cacar":"varicella chickenpox",
  "cirit":"diarrhoea gastroenteritis dysentery","diarrhea":"diarrhoea gastroenteritis dysentery","diarrhoea":"diarrhoea gastroenteritis dysentery","berak":"diarrhoea dysentery","muntah":"gastroenteritis","age":"gastroenteritis diarrhoea","perut":"gastrointestinal abdominal peritonitis",
@@ -1050,11 +1054,13 @@ const SYN={
  "darah":"bacteraemia sepsis crbsi","kateter":"catheter crbsi","line":"catheter crbsi","ulser":"helicobacter ulcer","gastrik":"helicobacter","malaria":"malaria","denggi":"dengue"
 };
 const STOP=new Set(["sakit","dan","the","with","untuk","pesakit","jangkitan","infection","yang","ada","of","in","acute","akut"]);
+function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n];}
 function groupsFor(q){
  let rest=" "+q+" ";const G=[];
  for(const ph in PHR){if(rest.includes(" "+ph+" ")){G.push([ph,...PHR[ph].split(" ")]);rest=rest.replace(" "+ph+" "," ")}}
  rest.trim().split(/\s+/).filter(t=>t&&!STOP.has(t)).forEach(t=>{const g=[t];if(SYN[t])g.push(...SYN[t].split(" "));
-  for(const k in SYN){if(t.length>=3&&k.length>t.length&&k.startsWith(t))g.push(k,...SYN[k].split(" "))}G.push(g)});
+  for(const k in SYN){if(t.length>=3&&k.length>t.length&&k.startsWith(t))g.push(k,...SYN[k].split(" "))}
+  if(g.length===1&&t.length>=5){for(const k in SYN){if(Math.abs(k.length-t.length)<=2&&lev(k,t)<=(t.length>=8?2:1))g.push(k,...SYN[k].split(" "))}}G.push(g)});
  return G;}
 const RX={};
 function hit(hay,t,i){
@@ -1177,8 +1183,8 @@ function splitConc(raw,defMl){const t=String(raw??"").replace(/,/g,".");const m=
 /* morph DOM: kemas kini tanpa ganti input yang sedang ditaip (keyboard telefon tak tertutup) */
 function morphN(a,b){if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName||(a.nodeType===1&&a.tagName==="INPUT"&&a.type!==b.type)){a.replaceWith(b);return;}
  if(a.nodeType===3||a.nodeType===8){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return;}if(a.nodeType!==1)return;
- for(const at of [...b.attributes])if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);
- for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);
+ const act=a===document.activeElement;for(const at of [...b.attributes])if(!(act&&at.name==="value")&&a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);
+ for(const at of [...a.attributes])if(!(act&&at.name==="value")&&!b.hasAttribute(at.name))a.removeAttribute(at.name);
  if(a.tagName!=="SELECT")morphKids(a,b);else{morphKids(a,b);}
  if((a.tagName==="INPUT"||a.tagName==="TEXTAREA")&&a!==document.activeElement){if(a.type==="checkbox"||a.type==="radio")a.checked=b.hasAttribute("checked");else if(a.value!==(b.getAttribute("value")??b.textContent??""))a.value=a.tagName==="TEXTAREA"?b.textContent:(b.getAttribute("value")??"");}
  if(a.tagName==="SELECT"&&a!==document.activeElement){const o=b.querySelector("option[selected]");a.value=o?o.value:(a.options[0]?a.options[0].value:"");}}
@@ -1498,7 +1504,7 @@ const DRUGS=[
  {id:"mdi",nm:"Salbutamol MDI + spacer",cls:"Bronkodilator (asma akut)",type:"oral",only:"paeds",noconc:1,
   ind:[{l:"< 6 tahun",txt:"4–6 sedutan (100 mcg) melalui spacer"},{l:"> 6 tahun",txt:"8–12 sedutan (100 mcg) melalui spacer"}],
   src:"Paediatric Protocols for Malaysian Hospitals 4th ed – Ch.32 Asthma.",note:"Nilai semula selepas setiap dos; rujuk segera jika tiada respons / tanda teruk."},
- {id:"gen",nm:"Pencairan umum",cls:"C1V1 = C2V2",type:"gen",src:"Formula pencairan standard."},
+ {id:"gen",nm:"🧮 Kalkulator cairkan – ubat lain",cls:"Isi label & dos – app kira",type:"gen",src:"Formula pencairan standard."},
  {id:"flu",nm:"Cecair IV (maintenance, defisit, bolus)",cls:"Holliday-Segar",type:"fluid",src:"Holliday-Segar (1957); Paediatric Protocols for Malaysian Hospitals – rujuk bab cecair & elektrolit."},
  {id:"rate",nm:"Kadar infusion (ml/jam & titis/min)",cls:"Pengiraan drip",type:"rate",src:"Formula standard: ml/jam = isipadu ÷ masa; titis/min = ml/jam × faktor titis ÷ 60."}
 ];
@@ -1614,8 +1620,35 @@ const PROC=[
  {k:"mata",img:["p3"],dl:[],ic:"👁️",n:"Mata – buang benda asing / pemeriksaan",drug:"Amethocaine 0.5–1% / Proxymetacaine 0.5% titis mata",route:"Titis ke dalam forniks bawah (topikal)",vol:"1–2 titis; boleh ulang 1–2 kali selang 1–2 min",steps:["Minta pesakit pandang ke atas, tarik kelopak bawah.","Titiskan 1–2 titis ke forniks bawah – jangan sentuh mata dengan hujung botol.","Pedih seketika; kebas dalam ~30 saat, tahan 15–20 min.","Buat prosedur; selepas itu tutup mata (eye pad) sehingga refleks kornea kembali."],warn:"JANGAN beri titis bius untuk dibawa pulang – kornea mudah rosak. Elak menggosok mata sehingga kebas hilang."},
  {k:"tekak",img:["p4"],dl:[],ic:"🗣️",n:"Tekak / endoskopi / tiub NG",drug:"Lignocaine spray 10% (10 mg setiap semburan) / Lignocaine gel 2%",route:"Topikal pada tekak / hidung / hujung tiub",vol:"Spray: 2–5 semburan biasanya; MAX 20 semburan (200 mg) dewasa. Gel: secukupnya pada tiub",steps:["Minta pesakit buka mulut, sembur ke dinding belakang tekak.","Tunggu 1–2 min sehingga refleks muntah berkurang.","Untuk NG: sapu gel lignocaine 2% pada tiub & lubang hidung."],warn:"Jangan makan / minum 1 jam selepas (risiko tercekik / aspirasi). Kira semburan untuk kanak-kanak (dos ikut berat)."},
  {k:"topikal",img:[],dl:[],ic:"🧴",n:"Topikal – ulser mulut, sebelum IV branula, gatal / sakit saraf",drug:"EMLA 5% krim · Lignocaine gel 2% · Lignocaine patch 5%",route:"Sapu / tampal pada kulit utuh atau mukosa",vol:"EMLA: 1–2 g (½ tiub 5 g) setiap tapak, bawah dressing. Patch: max 3 patch, 12 jam pakai / 12 jam tanggal",steps:["EMLA: sapu tebal pada tapak branula, tutup dengan dressing kalis air, tunggu 60 min, lap sebelum cucuk.","Ulser mulut: sapu sedikit gel lignocaine 2% sebelum makan.","Neuralgia pasca kayap: tampal patch lignocaine 5% pada kawasan sakit 12 jam sehari."],warn:"EMLA: elak bayi pramatang / <3 bulan (methaemoglobinaemia) & kulit luka. Bonjela (choline salicylate) – elak <16 tahun."},
- {k:"jari",img:["p6"],dl:["lig","bup"],ic:"☝️",n:"Blok jari (digital ring block)",drug:"Lignocaine 1–2% PLAIN (tanpa adrenaline jika ragu)",route:"Infiltrasi di pangkal jari – sisi dorsolateral kiri & kanan",vol:"1–2 ml setiap sisi (jumlah 2–4 ml); max 6 ml dewasa",steps:["Bersihkan pangkal jari. Guna jarum 25–27G.","Masuk dari sisi dorsal pangkal jari (dorsolateral) – suntik 0.5–1 ml di bawah kulit dorsal.","Teruskan jarum ke arah tapak tangan (palmar) tanpa tembus kulit – aspirasi, suntik 1 ml lagi.","Ulang di sebelah sisi jari yang satu lagi.","Tunggu 5–10 min sebelum prosedur (cth jahit, buang kuku)."],warn:"Elak isipadu besar (tekanan → iskemia). Jangan guna tourniquet lebih 15 min. Ibu jari kaki / jari: periksa perfusi selepas."}];
-function procHTML(i){const P=PROC[i];if(!P)return"";return `<div class="procc"><div class="ph">${P.ic} <b>${esc(P.n)}</b></div>${P.img.length?`<div class="pimgs">${P.img.map(m=>`<img src="${IMG[m]}" alt="" class="zimg" loading="lazy">`).join("")}</div>`:""}
+ {k:"jari",img:["p6"],dl:["lig","bup"],ic:"☝️",n:"Blok jari (digital ring block)",drug:"Lignocaine 1–2% PLAIN (tanpa adrenaline jika ragu)",route:"Infiltrasi di pangkal jari – sisi dorsolateral kiri & kanan",vol:"1–2 ml setiap sisi (jumlah 2–4 ml); max 6 ml dewasa",steps:["Bersihkan pangkal jari. Guna jarum 25–27G.","Masuk dari sisi dorsal pangkal jari (dorsolateral) – suntik 0.5–1 ml di bawah kulit dorsal.","Teruskan jarum ke arah tapak tangan (palmar) tanpa tembus kulit – aspirasi, suntik 1 ml lagi.","Ulang di sebelah sisi jari yang satu lagi.","Tunggu 5–10 min sebelum prosedur (cth jahit, buang kuku)."],warn:"Elak isipadu besar (tekanan → iskemia). Jangan guna tourniquet lebih 15 min. Ibu jari kaki / jari: periksa perfusi selepas."},
+ {k:"sunat",img:[],svg:"sunat",dl:["lig","bup"],ic:"✂️",n:"Sunat lelaki (circumcision)",drug:"Lignocaine 1% atau 2% PLAIN – JANGAN adrenaline (± bupivacaine 0.5% plain untuk tahan lebih lama)",route:"Blok saraf dorsal zakar (DPNB) di pangkal pada jam 10 & 2 + ring block subkutan di pangkal (terutama bahagian bawah / ventral)",vol:"Dewasa: 2–5 ml setiap sisi + 3–5 ml ring ventral. Kanak-kanak: 1–2 ml setiap sisi + 1–2 ml ventral. Jumlah TIDAK melebihi dos max di bawah.",steps:["Semak dahulu: hipospadia / epispadia / chordee / masalah pendarahan → JANGAN sunat, rujuk. Bayi baru lahir: sapu EMLA 1 g di pangkal & kulup, tutup 45–60 min sebelum blok.","Bersihkan (povidone) & tutup dengan drape. Tarik zakar ke bawah perlahan; raba simfisis pubis di pangkal dorsal.","DPNB: jarum 25–27G di pangkal zakar pada kedudukan jam 10. Tusuk tegak lurus sehingga rasa 'pop' melepasi fascia Buck (±3–5 mm kanak-kanak, 5–10 mm dewasa).","Aspirasi – pastikan tiada darah (vena / arteri dorsal di tengah). Suntik perlahan. Ulang di jam 2. ELAK jam 12 (garis tengah).","Ring block: infiltrasi subkutan mengelilingi pangkal, terutama bahagian ventral (bawah) & frenulum – saraf ventral tidak dikena DPNB.","Tunggu 5–10 min. Uji dengan cubit forsep pada kulup sebelum mula potong. Tambah sedikit di frenulum jika masih rasa."],warn:"JANGAN guna lignocaine + adrenaline – arteri hujung → risiko gangren zakar. Sentiasa aspirasi sebelum suntik. Bayi & kanak-kanak kecil mudah terlebih dos – kira max ikut berat. Pantau tanda toksik LA (kebas bibir, pening, sawan, aritmia)."}];
+const PSVG={sunat:`<svg viewBox="0 0 300 395" class="psvg" xmlns="http://www.w3.org/2000/svg" font-family="system-ui" font-weight="700">
+<rect width="300" height="395" rx="12" fill="#fff"/>
+<text x="150" y="20" font-size="14" text-anchor="middle">① Pandangan sisi</text>
+<g transform="translate(20,0) scale(1.45)">
+<rect x="10" y="50" width="16" height="56" fill="#f6d2b8" stroke="#111" stroke-width="1.6"/><text x="18" y="46" font-size="7.5" text-anchor="middle" fill="#555">pubis</text>
+<path d="M26 58 h82 q16 0 20 20 q-4 20 -20 20 h-82 z" fill="#f6c9a8" stroke="#111" stroke-width="1.6"/>
+<path d="M108 58 q34 4 34 20 q0 16 -34 20" fill="#eeb08e" stroke="#111" stroke-width="1.6"/><text x="128" y="112" font-size="8" text-anchor="middle">kulup</text>
+<line x1="34" y1="52" x2="34" y2="104" stroke="#e11" stroke-width="2.6" stroke-dasharray="4 3"/>
+<line x1="56" y1="30" x2="37" y2="56" stroke="#1d4ed8" stroke-width="2.2"/><circle cx="36" cy="58" r="3.4" fill="#1d4ed8"/>
+<text x="58" y="28" font-size="8.5" fill="#1d4ed8">DPNB di pangkal (atas)</text>
+<text x="34" y="116" font-size="8.5" text-anchor="middle" fill="#e11">ring block</text>
+</g>
+<line x1="10" y1="186" x2="290" y2="186" stroke="#ddd"/>
+<text x="150" y="208" font-size="14" text-anchor="middle">② Keratan rentas di pangkal</text>
+<g transform="translate(0,228)">
+<circle cx="150" cy="82" r="56" fill="#f6c9a8" stroke="#111" stroke-width="2"/>
+<circle cx="150" cy="82" r="44" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3 3"/>
+<ellipse cx="130" cy="86" rx="15" ry="19" fill="#f3a8a0" stroke="#111"/><ellipse cx="170" cy="86" rx="15" ry="19" fill="#f3a8a0" stroke="#111"/>
+<circle cx="150" cy="120" r="8" fill="#fde68a" stroke="#111"/><text x="150" y="152" font-size="10" text-anchor="middle">uretra – ring block bawah</text>
+<circle cx="150" cy="33" r="5" fill="#60a5fa" stroke="#111"/><text x="150" y="20" font-size="10" text-anchor="middle" fill="#b00">jam 12: ELAK (salur darah)</text>
+<circle cx="121" cy="42" r="4.5" fill="#facc15" stroke="#111"/><circle cx="179" cy="42" r="4.5" fill="#facc15" stroke="#111"/>
+<path d="M78 22 L117 40" stroke="#1d4ed8" stroke-width="3.5"/><path d="M222 22 L183 40" stroke="#1d4ed8" stroke-width="3.5"/>
+<text x="62" y="22" font-size="15" fill="#1d4ed8">10</text><text x="226" y="22" font-size="15" fill="#1d4ed8">2</text>
+<text x="40" y="60" font-size="9" fill="#a16207">saraf dorsal</text>
+<text x="150" y="90" font-size="9" text-anchor="middle" fill="#7c3aed">fascia Buck</text>
+</g></svg>`};
+function procHTML(i){const P=PROC[i];if(!P)return"";return `<div class="procc"><div class="ph">${P.ic} <b>${esc(P.n)}</b></div>${P.img.length?`<div class="pimgs">${P.img.map(m=>`<img src="${IMG[m]}" alt="" class="zimg" loading="lazy">`).join("")}</div>`:""}${P.svg?`<div class="pimgs">${PSVG[P.svg]}</div>`:""}
  <table class="itab"><tr><td>💉 Ubat</td><td>${esc(P.drug)}</td></tr><tr class="ielak"><td>📍 Laluan</td><td>${esc(P.route)}</td></tr><tr><td>🧪 Isipadu</td><td>${esc(P.vol)}</td></tr></table>
  <div class="srcl" style="margin-top:6px"><b>Langkah:</b></div><ol class="psteps">${P.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
  ${procMax(P)}<div class="red">⚠ ${esc(P.warn)}</div><div class="srcl">Rujukan umum – ikut SOP hospital & latihan anda.</div></div>`;}
@@ -1839,7 +1872,7 @@ function sedSub(cur){const chips=`<div class="lstep"><span class="pn pny">1</spa
  if(SDP==null)return `<div class="dsub">${chips}</div>`;const P=SEDP[SDP];
  const dl=P.dl.map(id=>DRUGS.find(d=>d.id===id)).filter(D=>D&&D.ind.some(x=>P.re.test(x.l)&&ageOK(x.l)));
  return `<div class="dsub">${chips}${P.emg&&grp!=="Paeds"?`<div class="fld cwf"><label>⚖ Berat pesakit (kg)</label><div class="il"><input id="cw" type="number" inputmode="decimal" min="0.5" max="250" step="0.1" value="${W?W:""}" placeholder="kg"> kg</div></div>`+emgHTML(P.emg):""}${dl.length?`<div class="lstep"><span class="pn pny">2</span><b>Pilih ubat untuk kira dos:</b></div><div class="seg">${dl.map(d=>`<button class="chip${d.id===cdrug?" on":""}" data-d="${d.id}">${esc(d.nm)}</button>`).join("")}</div>`:P.emg?"":`<div class="tip">Tiada ubat dalam senarai untuk kumpulan ini.</div>`}</div>`;}
-function laSub(cur){const chips=`<div class="lstep"><span class="pn pny">1</span><b>Untuk prosedur apa?</b></div><div class="seg">${PROC.map((P,i)=>`<button class="chip lpk${i===LAP?" on":""}" data-lp="${i}" type="button">${P.ic} ${["Jahit luka / biopsi","Gigi","Mata","Tekak / NG","Topikal","Blok jari"][i]}</button>`).join("")}</div>`;
+function laSub(cur){const chips=`<div class="lstep"><span class="pn pny">1</span><b>Untuk prosedur apa?</b></div><div class="seg">${PROC.map((P,i)=>`<button class="chip lpk${i===LAP?" on":""}" data-lp="${i}" type="button">${P.ic} ${["Jahit luka / biopsi","Gigi","Mata","Tekak / NG","Topikal","Blok jari","Sunat"][i]}</button>`).join("")}</div>`;
  if(LAP==null)return `<div class="dsub">${chips}${cdrug?`<div class="srcl" style="margin:8px 0 4px">Atau terus pilih ubat:</div><div class="seg">${cur[4].map(id=>DRUGS.find(d=>d.id===id)).filter(Boolean).map(d=>`<button class="chip${d.id===cdrug?" on":""}" data-d="${d.id}">${esc(d.nm)}</button>`).join("")}</div>`:""}</div>`;
  const P=PROC[LAP],dl=P.dl.map(id=>DRUGS.find(d=>d.id===id)).filter(Boolean);
  return `<div class="dsub">${chips}${procHTML(LAP)}${dl.length?`<div class="lstep"><span class="pn pny">2</span><b>Pilih ubat suntikan untuk kira dos:</b></div><div class="seg">${dl.map(d=>`<button class="chip${d.id===cdrug?" on":""}" data-d="${d.id}">${esc(d.nm)}</button>`).join("")}</div>`:`<div class="tip">Prosedur ini guna ubat topikal / titis – tiada kiraan suntikan. Ikut langkah & isipadu di atas.</div>`}</div>`;}
@@ -1927,13 +1960,31 @@ function drawCalc(){
  }
  if(D.type==="oral")h+=oralBody(D);
  if(D.type==="gen"){
-  const c1=ci("c1",""),c2=ci("c2",""),v2=ci("v2",""),dd=ci("dd","");
-  const v1=(+c1>0&&+c2>0&&+v2>0)?(+c2)*(+v2)/(+c1):null;
-  h+=`<div class="fld"><label>Kepekatan stok (mg/ml)</label><input data-c="c1" type="number" inputmode="decimal" value="${esc(c1)}"></div>
-   <div class="fld"><label>Kepekatan dikehendaki (mg/ml)</label><input data-c="c2" type="number" inputmode="decimal" value="${esc(c2)}"></div>
-   <div class="fld"><label>Isipadu akhir (ml)</label><input data-c="v2" type="number" inputmode="decimal" value="${esc(v2)}"></div>
-   ${v1!=null?(+c2>+c1?`<div class="warn2">Kepekatan dikehendaki lebih tinggi daripada stok – tidak boleh dicairkan.</div>`:`<div class="out2"><div class="k">Cara cairkan</div><div class="v">Ambil ${fx(v1)} ml stok + ${fx(+v2-v1)} ml pencair</div></div>`):""}
-   <div class="fld"><label>Dos (mg) → ml larutan cair</label><div class="il"><input data-c="dd" type="number" inputmode="decimal" value="${esc(dd)}" placeholder="mg"> ${+dd>0&&+c2>0?`= <b>${fx(dd/c2)} ml</b>`:""}</div></div>`;
+  const sm=ci("sm",""),sv=ci("sv",""),dd=ci("dd",""),md=ci("md","auto"),c2o=ci("c2",""),C1=(+sm>0&&+sv>0)?(+sm)/(+sv):0,d=+dd;
+  const chip=(v,l)=>`<button class="chip cpk${md===v?" on":""}" data-c="md" data-v="${v}" type="button">${l}</button>`;
+  h+=`<div class="lstep"><span class="pn pny">1</span><b>Kekuatan ubat – salin dari label vial / ampul</b></div>
+   <div class="il gstk"><input data-c="sm" type="number" inputmode="decimal" value="${esc(sm)}" placeholder="200"> mg dalam <input data-c="sv" type="number" inputmode="decimal" value="${esc(sv)}" placeholder="5"> ml</div>
+   <div class="srcl">Cth label "200 mg/5 ml" → isi <b>200</b> dan <b>5</b>. Label "10 mg/ml" → isi <b>10</b> dan <b>1</b>.${C1?` &nbsp;= <b>${fx(C1)} mg dalam setiap 1 ml</b>`:""}</div>
+   <div class="lstep" style="margin-top:10px"><span class="pn pny">2</span><b>Dos yang nak diberi</b></div>
+   <div class="il"><input data-c="dd" type="number" inputmode="decimal" value="${esc(dd)}" placeholder="mg"> mg</div>`;
+  if(C1&&d>0){
+   const raw=d/C1;let C2=null,why="";
+   if(md==="stok"){C2=null;}
+   else if(md==="one"){C2=1;why="1 ml = 1 mg – senang kira";}
+   else if(md==="own"){C2=+c2o>0?+c2o:null;why="ikut protokol / arahan";}
+   else{ if(raw>=1){C2=null;why="";} else {const L=[20,10,5,2,1,0.5,0.2,0.1];C2=L.find(c=>c<C1&&d/c>=2)||L.find(c=>c<C1&&d/c>=1)||0.1;why=`isipadu dari stok terlalu kecil (${fx(raw)} ml) – susah sukat tepat`;}}
+   h+=`<div class="lstep" style="margin-top:10px"><span class="pn pny">3</span><b>Perlu cairkan?</b> <span class="sub">(app pilih sendiri – tukar jika protokol kata lain)</span></div>
+    <div class="seg">${chip("auto","🤖 Auto (disyorkan)")}${chip("stok","Tak cair – guna stok")}${chip("one","Cair ke 1 mg/ml")}${chip("own","Ikut protokol")}</div>
+    ${md==="own"?`<div class="il" style="margin-top:6px">Kepekatan akhir <input data-c="c2" type="number" inputmode="decimal" value="${esc(c2o)}" placeholder="cth 2"> mg/ml <span class="sub">(dari sisip ubat / protokol)</span></div>`:""}`;
+   if(C2==null||C2>=C1){
+    h+=`<div class="out2"><div class="k">✅ Tak perlu cair</div><div class="v">Sedut <b>${fx(raw)} ml</b> terus dari stok = ${fx(d)} mg</div></div>${raw<1?`<div class="warn2">Isipadu &lt;1 ml – guna picagari 1 ml supaya tepat, atau pilih "Auto".</div>`:""}${C2!=null&&C2>=C1?`<div class="warn2">Kepekatan akhir mesti lebih rendah daripada stok (${fx(C1)} mg/ml).</div>`:""}`;
+   } else {
+    const dv=d/C2;const V2=[5,10,20,50].find(v=>v>=dv&&C2*v/C1>=0.2)||Math.ceil(dv);const V1=C2*V2/C1;
+    h+=`<div class="out2"><div class="k">🧪 Cara bancuh ${why?`<span class="sub">(${why})</span>`:""}</div><div class="v" style="font-size:15px;line-height:1.6">
+     ① Ambil <b>${fx(V1)} ml</b> stok<br>② Tambah <b>${fx(V2-V1)} ml</b> NS / WFI → jumlah <b>${fx(V2)} ml</b> (${fx(C2)} mg/ml)<br>③ Beri <b>${fx(dv)} ml</b> = ${fx(d)} mg</div></div>`;
+   }
+  } else h+=`<div class="srcl" style="margin-top:8px">Isi kekuatan & dos – app akan tentukan sama ada perlu cair dan cara bancuh.</div>`;
+  h+=`<details class="advd"><summary>💡 Macam mana app pilih kepekatan?</summary><div class="srcl">• Jika dos dari stok ≥1 ml → senang disukat, <b>tak perlu cair</b>.<br>• Jika &lt;1 ml → app cairkan supaya dos jadi sekurang-kurangnya 1–2 ml (lebih tepat & selamat).<br>• Jika sisip ubat / protokol tetapkan kepekatan maksimum (cth "cairkan ke ≤2 mg/ml sebelum IV") → pilih <b>Ikut protokol</b> & isi nombor tu.</div></details>`;
  }
  h+=dInfoHTML(D.id,D.type==="dose");
  if(D.type==="fluid")h+=fluidBody();
@@ -1943,7 +1994,7 @@ function drawCalc(){
  h+=`<div class="warn2">Semak semula pengiraan & sediaan sebenar sebelum memberi ubat. Ikut protokol hospital dan arahan pakar.</div></div>`;
  const f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.c:null;
  setHTML($("#cout"),h);
- if(f){const el=$(`#cout [data-c="${f}"]`);if(el&&el.tagName==="INPUT"){el.focus();const v=el.value;el.value="";el.value=v;}}
+ if(f){const el=$(`#cout [data-c="${f}"]`);if(el&&el.tagName==="INPUT"&&el!==document.activeElement){el.focus();const v=el.value;el.value="";el.value=v;}}
 }
 $("#cdrug").addEventListener("click",e=>{const sp=e.target.closest("[data-sp]");if(sp){const v=+sp.dataset.sp;SDP=SDP===v?null:v;cdrug=null;if(SDP!=null){const P=SEDP[SDP];const dl=P.dl.filter(id=>{const D=DRUGS.find(d=>d.id===id);return D&&D.ind.some(x=>P.re.test(x.l)&&ageOK(x.l));});if(dl.length===1&&!P.emg)cdrug=dl[0];}drawCalc();return;}const ew=e.target.closest("[data-ew]");if(ew){const c=document.querySelector(`#grp .chip[data-g="${ew.dataset.ew}"]`);if(c)c.click();drawCalc();return;}const es=e.target.closest("[data-es]");if(es){EMS=EMS===es.dataset.es?null:es.dataset.es;drawCalc();return;}const lp=e.target.closest("[data-lp]");if(lp){const v=+lp.dataset.lp;LAP=LAP===v?null:v;cdrug=null;if(LAP!=null&&PROC[LAP].dl.length===1)cdrug=PROC[LAP].dl[0];drawCalc();return;}if(e.target.closest(".zimg"))return;const g=e.target.closest(".dcard");if(g){cgSel=cgSel===g.dataset.g?null:g.dataset.g;cdrug=null;LAP=null;SDP=null;EMS=null;drawCalc();return;}const b=e.target.closest(".chip");if(!b)return;cdrug=b.dataset.d;const D=DRUGS.find(d=>d.id===cdrug);if(D)addRecent("c:"+cdrug,D.nm,"Kalkulator · "+D.cls);drawCalc();});
 $("#cdrug").addEventListener("input",e=>{if(e.target.id==="cw"){$("#w").value=e.target.value;$("#w").dispatchEvent(new Event("input"));drawCalc();}if(e.target.id==="cage"){$("#sage").value=e.target.value;$("#sage").dispatchEvent(new Event("input"));drawCalc();}});
@@ -1987,6 +2038,11 @@ const SCN=[
  {id:"constip",nm:"Sembelit",kw:"sembelit constipation susah berak keras",
   red:"Rujuk: perut kembung + muntah, darah dalam najis, berat badan turun, bayi baru lahir lambat mekonium.",
   grp:[["Pelawas",["lac"]]]},
+ {id:"dental",nm:"Sakit gigi / gusi (gingivitis, abses, ulser mulut)",kw:"gigi gusi gingivitis gingavitis gingival gum gums tooth toothache dental pulpitis abses abscess bengkak gusi berdarah periodontitis periodontal pericoronitis geraham bongsu wisdom ulser mulut sariawan stomatitis dry socket cabut",
+  red:"RUJUK SEGERA: bengkak muka / bawah rahang merebak, sukar buka mulut (trismus) / telan / bernafas, demam tinggi & lesu (selulitis / Ludwig angina), bengkak dekat mata.",
+  grp:[["Sakit gigi / gusi",["ibu","pcm"]]],
+  nag:[["Pulpitis / dry socket / gingivitis kronik – tiada antibiotik","gingivitis"],["Abses gigi / periodontal","periodontal abscess"],["Pericoronitis (geraham bongsu)","pericoronitis"],["Periodontitis","periodontitis"],["Selulitis asal gigi","cellulitis dental"]],
+  note:"Gingivitis (gusi merah, bengkak, berdarah bila berus) – punca plak: berus gigi 2×/hari dengan berus lembut, floss, ubat kumur klorheksidin 0.12–0.2% 10 ml 2×/hari (max 2 minggu) atau air garam suam, rujuk klinik pergigian untuk scaling. Antibiotik TIDAK diperlukan. ANUG (gusi sangat sakit, ulser kelabu, bau busuk, berdarah): metronidazole (Flagyl) 400 mg tds × 3 hari + klorheksidin + rujuk pergigian. Abses: drainase / cabut di klinik gigi; antibiotik hanya jika merebak / imunokompromi (lihat NAG). Analgesik: ibuprofen paling berkesan untuk sakit gigi (± paracetamol)."},
  {id:"itch",nm:"Gatal / alahan / urtikaria / gigitan serangga",kw:"gatal itch alahan alergi allergy urtikaria urticaria ruam gigitan serangga hives bintat",
   red:"KECEMASAN: bengkak bibir/lidah, sesak nafas, pitam = anafilaksis → adrenaline IM.",
   grp:[["Antihistamin",["cet","lor","cpm"]]],nag:[["Scabies","scabies"],["Impetigo","impetigo"]],
@@ -2260,7 +2316,7 @@ const FM=[
 ];
 /* ---- carian ubat: singkatan / jenama ---- */
 const ABR={propan:"prospan",herbion:"herbion",zecuf:"zecuf",uphadyl:"uphadyl",pcm:"paracetamol",panadol:"paracetamol",cpm:"chlorpheniramine",piriton:"chlorpheniramine",mmt:"antasid",antacid:"antasid",gaviscon:"antasid",ors:"ors",ppi:"ppi",h2:"h2",nsaid:"nsaid",nsaids:"nsaid",abx:"antibiotik",antibiotic:"antibiotik",ab:"antibiotik",brufen:"ibuprofen",ponstan:"mefenamic",voltaren:"diclofenac",motilium:"domperidone",maxolon:"metoclopramide",stemetil:"prochlorperazine",buscopan:"hyoscine",imodium:"loperamide",dulcolax:"bisacodyl",bisolvon:"bromhexine",zyrtec:"cetirizine",ctz:"cetirizine",clarityne:"loratadine",ventolin:"salbutamol",augmentin:"augmentin",amoxil:"amoxicillin",amox:"amoxicillin",zithro:"azithromycin",azith:"azithromycin",cefu:"cefuroxime",keflex:"cephalexin",flagyl:"metronidazole",zovirax:"acyclovir",aciclovir:"acyclovir",valtrex:"valacyclovir",valaciclovir:"valacyclovir",acv:"acyclovir",tamiflu:"oseltamivir",zentel:"albendazole",losec:"omeprazole",pred:"prednisolone",mucolytic:"mukolitik",mukolitik:"mukolitik",kahak:"mukolitik",phlegm:"mukolitik",dmp:"dextromethorphan",nac:"acetylcysteine",gtn:"gtn",hct:"hct",statin:"statin",ocp:"ocp",vit:"vitamin",lasix:"frusemide",kcl:"kcl",lignocaine:"lignocaine",lidocaine:"lignocaine",la:"lignocaine",steroid:"steroid",cream:"topikal",krim:"topikal",salap:"topikal",eye:"mata",ear:"telinga",injection:"suntikan",inj:"suntikan",inhaler:"inhaler",neb:"nebuliser",syrup:"sirap",syr:"sirap",supp:"suppositori",kolik:"kolik",colic:"kolik",lampin:"lampin",cacing:"cacing",worm:"cacing",kutu:"kutu",scabies:"scabies"};
-const SYMX={uti:"urinari",tinggi:"kardiovaskular",kurang:"iron besi",darah:"",migraine:"migrain ergotamine triptan",migrain:"migrain",toothache:"nsaid paracetamol",gigi:"nsaid paracetamol",stomachache:"antispasmodik",perut:"antispasmodik antasid",pening:"vertigo cinnarizine",vertigo:"vertigo cinnarizine",ulser:"ppi antasid",ulcer:"ppi antasid",lelah:"asma",semput:"asma",itchy:"antihistamin",gatal:"antihistamin",kurap:"antifungal clotrimazole",tinea:"antifungal clotrimazole",panau:"antifungal",kudis:"scabies",fungal:"antifungal",kulat:"antifungal",wound:"mupirocin fusidic",luka:"mupirocin fusidic",bisul:"mupirocin fusidic cloxacillin",abscess:"cloxacillin cephalexin",kencing:"urinari",urine:"urinari",keputihan:"pessary clotrimazole metronidazole",discharge:"pessary metronidazole",fits:"diazepam",seizure:"diazepam",sawan:"diazepam",hypertension:"kardiovaskular",ht:"kardiovaskular",bp:"kardiovaskular",manis:"diabetes",dm:"diabetes",kolesterol:"lipid statin",cholesterol:"lipid statin",sendi:"nsaid",arthritis:"nsaid",belakang:"nsaid orphenadrine",backache:"nsaid orphenadrine",otot:"nsaid orphenadrine ketoprofen",myalgia:"nsaid paracetamol",terseliuh:"nsaid ketoprofen",sprain:"nsaid ketoprofen",bengkak:"nsaid",conjunctivitis:"mata",merah:"mata",otitis:"telinga",tidur:"zolpidem zopiclone",insomnia:"zolpidem zopiclone",anxiety:"diazepam bromazepam alprazolam",depression:"fluoxetine ssri amitriptyline",murung:"fluoxetine ssri",anemia:"iron besi",anaemia:"iron besi",period:"norethisterone mefenamic",haid:"norethisterone mefenamic",dysmenorrhea:"mefenamic nsaid",senggugut:"mefenamic nsaid",pregnant:"methyldopa folic",hamil:"methyldopa folic",chickenpox:"acyclovir",cacar:"acyclovir",kayap:"acyclovir",shingles:"acyclovir",zoster:"acyclovir",herpes:"acyclovir",fluconazole:"antifungal",demam:"paracetamol",fever:"paracetamol",dengue:"paracetamol",denggi:"paracetamol",selsema:"antihistamin",flu:"antihistamin oseltamivir",sakit:"",tak:"",boleh:""};
+const SYMX={uti:"urinari",tinggi:"kardiovaskular",kurang:"iron besi",darah:"",migraine:"migrain ergotamine triptan",migrain:"migrain",toothache:"nsaid paracetamol",gigi:"nsaid paracetamol",gusi:"nsaid paracetamol metronidazole",gingivitis:"nsaid paracetamol metronidazole",gingavitis:"nsaid paracetamol metronidazole",stomachache:"antispasmodik",perut:"antispasmodik antasid",pening:"vertigo cinnarizine",vertigo:"vertigo cinnarizine",ulser:"ppi antasid",ulcer:"ppi antasid",lelah:"asma",semput:"asma",itchy:"antihistamin",gatal:"antihistamin",kurap:"antifungal clotrimazole",tinea:"antifungal clotrimazole",panau:"antifungal",kudis:"scabies",fungal:"antifungal",kulat:"antifungal",wound:"mupirocin fusidic",luka:"mupirocin fusidic",bisul:"mupirocin fusidic cloxacillin",abscess:"cloxacillin cephalexin",kencing:"urinari",urine:"urinari",keputihan:"pessary clotrimazole metronidazole",discharge:"pessary metronidazole",fits:"diazepam",seizure:"diazepam",sawan:"diazepam",hypertension:"kardiovaskular",ht:"kardiovaskular",bp:"kardiovaskular",manis:"diabetes",dm:"diabetes",kolesterol:"lipid statin",cholesterol:"lipid statin",sendi:"nsaid",arthritis:"nsaid",belakang:"nsaid orphenadrine",backache:"nsaid orphenadrine",otot:"nsaid orphenadrine ketoprofen",myalgia:"nsaid paracetamol",terseliuh:"nsaid ketoprofen",sprain:"nsaid ketoprofen",bengkak:"nsaid",conjunctivitis:"mata",merah:"mata",otitis:"telinga",tidur:"zolpidem zopiclone",insomnia:"zolpidem zopiclone",anxiety:"diazepam bromazepam alprazolam",depression:"fluoxetine ssri amitriptyline",murung:"fluoxetine ssri",anemia:"iron besi",anaemia:"iron besi",period:"norethisterone mefenamic",haid:"norethisterone mefenamic",dysmenorrhea:"mefenamic nsaid",senggugut:"mefenamic nsaid",pregnant:"methyldopa folic",hamil:"methyldopa folic",chickenpox:"acyclovir",cacar:"acyclovir",kayap:"acyclovir",shingles:"acyclovir",zoster:"acyclovir",herpes:"acyclovir",fluconazole:"antifungal",demam:"paracetamol",fever:"paracetamol",dengue:"paracetamol",denggi:"paracetamol",selsema:"antihistamin",flu:"antihistamin oseltamivir",sakit:"",tak:"",boleh:""};
 const FSTOP=new Set(["ubat","untuk","dan","yang","the","for","of","drug","dos","dose","berapa","nak","bagi","utk"]);
 
 /* ---- kesesuaian kanak-kanak ---- */
@@ -2620,7 +2676,9 @@ function drugHits(q){if(!q)return{fm:[],dr:[]};const t=qTerms(q);if(!t.length)re
  const top=Math.max(a.b,b.b);return{fm:a.b===top?a.r:[],dr:b.b===top?b.r.map(o=>o.x):[]};}
 
 function scnMatch(q){if(!q)return[];let t=q.toLowerCase().split(/\s+/).filter(Boolean);const t2=t.filter(w=>!["sakit","tak","boleh","ubat","untuk"].includes(w));if(t2.length)t=t2;
- const r=SCN.map(x=>({x,n:t.filter(w=>x.kw.includes(w)||x.nm.toLowerCase().includes(w)).length})).filter(o=>o.n>0);const best=Math.max(0,...r.map(o=>o.n));return r.filter(o=>o.n===best).map(o=>o.x);}
+ const fz=(x,w)=>w.length>=5&&x.kw.split(" ").some(k=>Math.abs(k.length-w.length)<=2&&lev(k,w)<=(w.length>=8?2:1));
+ let r=SCN.map(x=>({x,n:t.filter(w=>x.kw.includes(w)||x.nm.toLowerCase().includes(w)).length})).filter(o=>o.n>0);
+ if(!r.length)r=SCN.map(x=>({x,n:t.filter(w=>fz(x,w)).length})).filter(o=>o.n>0);const best=Math.max(0,...r.map(o=>o.n));return r.filter(o=>o.n===best).map(o=>o.x);}
 function drugBox(D){
  if(SPOP==="adult"&&D.ad!=null&&CI[D.id+"ind"]==null)CI[D.id+"ind"]=String(D.ad);
  if(SPOP==="paeds"&&CI[D.id+"ind"]!=null&&D.ad!=null&&CI[D.id+"ind"]===String(D.ad)&&!CI[D.id+"_u"])delete CI[D.id+"ind"];
